@@ -29,3 +29,7 @@ node tools/build.js   # 生成 index.html 和 assets/data.js
 node test/site.js     # 核对题库、正文算式和内联汇编
 node test/run.js      # 跑 code/ 里的程序；设置 SDCC 和 TMPDIR_C 后也测 C51
 ```
+
+## 打不开 GitHub 时
+
+下载 `offline.html`，这一个文件就是完整网页，断网也能用。电脑双击打开，手机用浏览器打开。

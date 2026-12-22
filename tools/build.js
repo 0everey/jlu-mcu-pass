@@ -100,5 +100,12 @@ ${body}
 `;
 fs.writeFileSync(path.join(root, 'index.html'), html);
 fs.writeFileSync(path.join(root, 'assets/data.js'), '// 由 tools/build.js 生成\nwindow.PINS=' + JSON.stringify(PINS) + ';\nwindow.EXAMPLES=' + JSON.stringify(EX.map(e => ({ ...e, src: e.src || rd(`code/${e.id}.asm`) }))) + ';\n');
+// 单文件版：样式和脚本全部写进一个 html，断网双击也能打开
+const asset = p => fs.readFileSync(path.join(root, p), 'utf8');
+const offline = html
+  .replace(/<link rel="stylesheet" href="([^"]+)">/, (_, p) => '<style>\n' + asset(p) + '</style>')
+  .replace(/<script src="([^"]+)"><\/script>/g, (_, p) => '<script>\n' + asset(p).replace(/<\/script/gi, '<\\/script') + '</script>');
+if (/(src|href)="assets\//.test(offline)) throw Error('单文件版还有外部资源');
+fs.writeFileSync(path.join(root, 'offline.html'), offline);
 const unused = fs.readdirSync(path.join(root, 'code')).map(f => f.replace(/\.\w+$/, '')).filter(f => !used.has(f));
 console.log(`${ch.length} 章，index.html ${(html.length / 1024).toFixed(0)}K 字符` + (unused.length ? '；没用到的示例：' + unused.join(' ') : ''));
