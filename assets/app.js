@@ -149,7 +149,7 @@
     return d;
   }
   const more = () => { const b = queue.splice(0, 10); b.forEach(i => ql.append(card(i))); $('#q-more').hidden = !queue.length; };
-  const deal = () => { queue = shuf(QUIZ.map((_, i) => i).filter(i => (!qt.value || QUIZ[i].t === qt.value) && (qm.value === 'all' || (qm.value === 'new' ? !(i in rec) : rec[i] === 0)))); ql.innerHTML = queue.length ? '' : `<p>${qm.value === 'wrong' ? '这里没有错题。' : '这个范围的题都做过了。'}</p>`; more(); stat(); };
+  const deal = () => { queue = shuf(QUIZ.map((_, i) => i).filter(i => (qt.value ? QUIZ[i].t === qt.value : QUIZ[i].t !== 'emb') && (qm.value === 'all' || (qm.value === 'new' ? !(i in rec) : rec[i] === 0)))); ql.innerHTML = queue.length ? '' : `<p>${qm.value === 'wrong' ? '这里没有错题。' : '这个范围的题都做过了。'}</p>`; more(); stat(); };
   qt.onchange = qm.onchange = deal; $('#q-shuffle').onclick = deal; $('#q-more').onclick = more;
   $('#q-clear').onclick = () => { if (confirm('清空刷题记录和错题本？')) { Object.keys(rec).forEach(k => delete rec[k]); store.set('jlu-quiz', rec); deal(); } };
   deal();

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>吉大单片机重修，几小时冲及格</title>
-<meta name="description" content="给零基础的吉林大学单片机正课期末笔试速成：必背一页纸、各题型写法、例题、刷题和模拟卷。">
+<title>吉大南湖通信工程：单片机重修，几小时冲及格</title>
+<meta name="description" content="给零基础的吉林大学通信工程学院《单片机原理及应用》期末笔试速成：必背一页纸、各题型写法、例题、刷题和模拟卷。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='4' width='16' height='24' rx='2' fill='%230b5b3b'/%3E%3Cpath d='M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5' stroke='%23b8893a' stroke-width='3'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('jlu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
@@ -21,21 +21,24 @@
 <main>
 <header class="top">
 <h1>单片机重修，几小时冲及格</h1>
-<p class="lead">按正课期末笔试来准备，从零讲起。每种题都告诉你怎么认、第一步写什么、不会时写什么能拿分。</p>
+<p class="lead">给吉大南湖校区通信工程本科的《单片机原理及应用》，按期末笔试准备，从零讲起。每种题都告诉你怎么认、第一步写什么、不会时写什么能拿分。</p>
 </header>
 <section class="ch" id="start"><h2>1. 先看这里：时间怎么花<small>约 10 分钟</small></h2>
-<div class="box must"><b>现在就做三件事</b><ol class="step"><li>打开课程群、教学平台或课本封面，确认三件事：<strong>考汇编还是 C51</strong>、<strong>开卷还是闭卷</strong>、<strong>用哪本教材</strong>。</li><li>找老师划的重点、往年卷、课后作业。有的话，那些优先级高于本页。</li><li>按下面的时间表开始，学完一章就打个勾，进度会自动记住。</li></ol></div>
-<h3>你是哪种卷</h3>
-<p>吉大不同学院的单片机不是同一门课。我能查到的公开资料里，有这几种：</p>
-<div class="tw"><table><thead><tr><th>情况</th><th>特点</th><th>重点看</th></tr></thead><tbody><tr><td>仪电类大纲（2011）</td><td>48 学时。大纲重点在指令系统、中断、定时器、串口、存储器扩展、8255、A/D；C51 只要求了解</td><td>本页全部，汇编优先</td></tr><tr><td>机械类大纲（2013 修订）</td><td>28 学时，强调用汇编编程和接口</td><td>必背、指令、汇编编程、接口</td></tr><tr><td>2021-2022 期末回忆</td><td>简答＋编程：C51 与标准 C 的区别、中断初始化、画 LED 按键图、PWM、PID，编程考步进电机、点阵、温控</td><td>简答题、C51 编程、画图</td></tr></tbody></table></div>
-<p><strong>不确定时</strong>：先把 1～7 章学完，这部分两种卷都用得上；最后在汇编和 C51 里选老师上课用的那一种。</p>
+<div class="box must"><b>现在就做三件事</b><ol class="step"><li>打开课程群、教学平台或课本封面，确认四件事：<strong>考汇编还是 C51</strong>、<strong>有没有 ARM 或 STM32</strong>、<strong>开卷还是闭卷</strong>、<strong>用哪本教材</strong>。</li><li>找老师划的重点、往年卷、课后作业。有的话，那些优先级高于本页。</li><li>按下面的时间表开始，学完一章就打个勾，进度会自动记住。</li></ol></div>
+<h3>南湖校区通信工程，先看这段</h3>
+<p>这页按<strong>通信工程学院本科正课《单片机原理及应用》</strong>准备，主角就是 51 单片机。它和《微机原理与接口技术》是两门课，<strong>别拿 8086 的资料来背</strong>。</p>
+<div class="tw"><table><thead><tr><th>先后</th><th>学什么</th><th>在哪</th></tr></thead><tbody><tr><td>必学</td><td>存储器、指令、中断、定时器、串口</td><td>第 2～7 章</td></tr><tr><td>必学</td><td>存储器扩展、8255、键盘、数码管、A/D</td><td>第 8 章和第 5 章“接口类”</td></tr><tr><td>必学</td><td>定时器中断程序，能默写</td><td>第 9 或第 10 章</td></tr><tr><td>选看</td><td>嵌入式概念、ARM</td><td>第 5 章“嵌入式系统基础”</td></tr><tr><td>先跳过</td><td>电机、温控、点阵屏</td><td>老师讲过再看</td></tr></tbody></table></div>
+<p>前三行的范围，参考的是吉大仪电学院同名课程《单片机原理及应用》的公开大纲（2011 年）。你们学院自己的大纲没有查到，<strong>老师划的范围和这张表不一样时，听老师的</strong>。</p>
+<p>选看那一行别直接扔：学院官网现在把课名写成《单片机原理与嵌入式系统》。课件里有嵌入式或 ARM，就花二十分钟背那一组。</p>
+<p><strong>汇编还是 C51</strong>：老师上课写哪种就练哪种。实在问不到，就两种各背一个定时器中断程序，大题先练 C51（学过 C 语言的话上手快）。指令题和读程序题考的是汇编，第 6 章不能省。两边都有依据：仪电的旧大纲以汇编为主，你们学院 2022 级的 CAN 生产实习用 89C52 加 C 语言。</p>
+<div class="box trap"><b>网上的“吉大单片机期末题”别照单全收</b><p>搜得到的 2021-2022 回忆题考步进电机、点阵屏、温控和 PID。这些和<strong>计算机学院</strong>《单片机控制与应用》的实验项目几乎一一对应，多半不是你们学院的卷子。本页把这类内容标成了“先跳过”，你们老师讲过再看。</p></div>
 <h3>时间表</h3>
 <div class="seg" role="group" aria-label="选择时间表"><button aria-pressed="true" data-plan="6">有 6 小时</button><button aria-pressed="false" data-plan="3">只有 3 小时</button><button aria-pressed="false" data-plan="1">只有 1 小时</button></div>
 <div data-planbox="6"><table class="plan"><tbody>
 <tr><td>0:00–0:45</td><td>第 2 章，零基础入门。看懂就行，不用背</td></tr>
 <tr><td>0:45–1:30</td><td>第 3 章，必背一页纸。照着抄一遍，再盖住默一遍</td></tr>
 <tr><td>1:30–2:10</td><td>第 4 章，选择、填空、判断</td></tr>
-<tr><td>2:10–2:50</td><td>第 5 章，简答题。先背标“高频”的</td></tr>
+<tr><td>2:10–2:50</td><td>第 5 章，简答题。先背“高频”十题，再看“51 基础类”</td></tr>
 <tr><td>2:50–3:50</td><td>第 6、7 章，读程序和计算题。套路最固定，练会了最稳</td></tr>
 <tr><td>3:50–4:20</td><td>第 8 章，画图题。亲手画三张图</td></tr>
 <tr><td>4:20–5:10</td><td>第 9 或第 10 章，汇编和 C51 二选一。默写五个模板</td></tr>
@@ -45,7 +48,7 @@
 <tr><td>0:00–0:25</td><td>第 2 章只看“进制”“存储器”“一条指令怎么读”</td></tr>
 <tr><td>0:25–1:00</td><td>第 3 章，必背一页纸</td></tr>
 <tr><td>1:00–1:30</td><td>第 7 章，定时初值、波特率、地址范围</td></tr>
-<tr><td>1:30–2:00</td><td>第 5 章标“高频”的简答</td></tr>
+<tr><td>1:30–2:00</td><td>第 5 章“高频”十题</td></tr>
 <tr><td>2:00–2:40</td><td>第 9 或第 10 章，默写定时器和串口模板</td></tr>
 <tr><td>2:40–3:00</td><td>第 11 章刷 20 题，看第 13 章考场写法</td></tr>
 </tbody></table></div>
@@ -56,7 +59,7 @@
 <tr><td>0:50–1:00</td><td>第 13 章，不会写时怎么拿步骤分</td></tr>
 </tbody></table></div>
 <h3>及格线怎么凑</h3>
-<p>没有查到吉大公开的分值。下面按国内常见单片机卷的结构<strong>估算</strong>，只用来帮你决定先学什么：</p>
+<p>没有查到通信工程学院公开的分值。下面按国内常见单片机卷的结构<strong>估算</strong>，只用来帮你决定先学什么：</p>
 <div class="tw"><table><thead><tr><th>题型</th><th>常见分值</th><th>学完本页争取</th><th>靠什么</th></tr></thead><tbody><tr><td>选择、填空、判断</td><td>30～40</td><td>20～26</td><td>必背一页纸＋刷题</td></tr><tr><td>简答</td><td>15～20</td><td>11～14</td><td>背关键词</td></tr><tr><td>读程序、计算</td><td>15～20</td><td>11～14</td><td>固定步骤</td></tr><tr><td>接口画图</td><td>10～15</td><td>6～9</td><td>一张万能扩展图</td></tr><tr><td>编程</td><td>15～25</td><td>8～13</td><td>默写初始化＋写注释</td></tr><tr><td>合计</td><td>100 左右</td><td><strong>56～76</strong></td><td></td></tr></tbody></table></div>
 <div class="box trap"><b>说实话</b><p>这页能让你把力气花在最容易拿分的地方，但没法保证及格：我不知道今年的题，也不知道重修的平时分怎么算。按表学完后，用第 12 章模拟卷给自己打分，<strong>到 70 分再放心</strong>，不到就补错的那几类。</p></div>
 <label class="done"><input type="checkbox" data-done="start">这一章学完了<a href="#basic">下一章：零基础入门</a></label></section>
@@ -201,7 +204,7 @@ T0INT:; 重装初值 → 干活
 <details><summary>7. 串口有几种工作方式，波特率怎么定</summary><div class="in"><p>方式 0：<b class="kw">同步移位寄存器</b>，fosc／12，用来扩展 I/O。方式 1：<b class="kw">10 位异步</b>，波特率由 <b class="kw">T1 溢出率</b>决定。方式 2：<b class="kw">11 位异步</b>，波特率 fosc／64 或 fosc／32。方式 3：<b class="kw">11 位异步</b>，波特率由 T1 决定。方式 2、3 的第 9 位可用于<b class="kw">奇偶校验或多机通信</b>。</p></div></details>
 <details><summary>8. 什么是按键抖动，怎么消除</summary><div class="in"><p>机械触点按下和松开时会<b class="kw">反复通断约 5～10ms</b>，一次按键可能被认成多次。<br><strong>软件</strong>：检测到按下后<b class="kw">延时约 10ms 再读一次</b>，还是按下才算。<strong>硬件</strong>：用 <b class="kw">RS 触发器或 RC 滤波</b>。</p></div></details>
 <details><summary>9. 数码管静态显示和动态显示的区别</summary><div class="in"><p><strong>静态</strong>：每位有独立的锁存口，段码<b class="kw">一直保持</b>；亮度高、程序简单，但<b class="kw">占口线多</b>。<br><strong>动态</strong>：所有位<b class="kw">共用段码线</b>，由位选<b class="kw">轮流点亮</b>，靠<b class="kw">人眼视觉暂留</b>看成同时亮；省口线，但要<b class="kw">不断刷新</b>，亮度稍低。</p></div></details>
-<details><summary>10. 简述 C51 和标准 C 的不同（2021-2022 回忆题）</summary><div class="in"><p>① 增加了<b class="kw">数据类型 bit、sbit、sfr、sfr16</b>，能直接操作位和特殊功能寄存器。<br>② 增加了<b class="kw">存储类型 data、idata、pdata、xdata、code</b>，指定变量放在哪。<br>③ 用 <b class="kw">interrupt n</b> 声明中断函数，用 <b class="kw">using n</b> 选寄存器组。<br>④ 函数默认<b class="kw">不可重入</b>，需要时加 <b class="kw">reentrant</b>。<br>⑤ 有<b class="kw">存储模式 SMALL、COMPACT、LARGE</b>。<br>⑥ 库不同，如 <code>reg51.h</code>、<code>intrins.h</code>；单片机资源少，尽量用 <code>unsigned char</code>。</p></div></details>
+<details><summary>10. 简述 C51 和标准 C 的不同</summary><div class="in"><p>① 增加了<b class="kw">数据类型 bit、sbit、sfr、sfr16</b>，能直接操作位和特殊功能寄存器。<br>② 增加了<b class="kw">存储类型 data、idata、pdata、xdata、code</b>，指定变量放在哪。<br>③ 用 <b class="kw">interrupt n</b> 声明中断函数，用 <b class="kw">using n</b> 选寄存器组。<br>④ 函数默认<b class="kw">不可重入</b>，需要时加 <b class="kw">reentrant</b>。<br>⑤ 有<b class="kw">存储模式 SMALL、COMPACT、LARGE</b>。<br>⑥ 库不同，如 <code>reg51.h</code>、<code>intrins.h</code>；单片机资源少，尽量用 <code>unsigned char</code>。</p></div></details>
 <h3>51 基础类</h3>
 <details><summary>七种寻址方式是什么，各举一例</summary><div class="in"><p>立即 <code>MOV A,#30H</code>；直接 <code>MOV A,30H</code>；寄存器 <code>MOV A,R0</code>；寄存器间接 <code>MOV A,@R0</code>；变址 <code>MOVC A,@A+DPTR</code>；相对 <code>SJMP LOOP</code>；位 <code>SETB P1.0</code>。</p></div></details>
 <details><summary>MOV、MOVX、MOVC 有什么区别</summary><div class="in"><p><code>MOV</code> 访问<b class="kw">片内 RAM 和 SFR</b>；<code>MOVX</code> 访问<b class="kw">片外 RAM 和外部接口</b>，会产生 RD 或 WR 信号，只能和 A 传送；<code>MOVC</code> 读<b class="kw">程序存储器</b>里的常数和表格，只能读。</p></div></details>
@@ -217,18 +220,34 @@ T0INT:; 重装初值 → 干活
 <details><summary>中断请求在什么情况下不会马上响应</summary><div class="in"><p>① <b class="kw">同级或更高级</b>中断正在执行；② <b class="kw">当前指令还没执行完</b>；③ 正在执行 <b class="kw">RETI 或访问 IE、IP 的指令</b>，要再执行一条才响应；④ EA 或对应允许位没开。</p></div></details>
 <details><summary>函数后面的 interrupt n using n 是什么意思</summary><div class="in"><p><code>interrupt n</code> 说明这是<b class="kw">第 n 号中断的服务函数</b>，0～4 依次是 INT0、T0、INT1、T1、串口。<code>using n</code> 表示用<b class="kw">第 n 组工作寄存器</b>，省去压栈 R0～R7 的时间。中断函数不能有参数和返回值，也不能被直接调用。</p></div></details>
 <details><summary>什么是可重入函数</summary><div class="in"><p>一个函数还没执行完又被调用，结果仍然正确，就叫可重入。C51 默认把局部变量放在<b class="kw">固定地址</b>而不是堆栈里，所以<b class="kw">默认不可重入</b>，不能随便递归；需要时加 <b class="kw">reentrant</b> 关键字。</p></div></details>
-<h3>接口和控制类</h3>
+<details><summary>哈佛结构和冯·诺依曼结构有什么区别</summary><div class="in"><p><strong>冯·诺依曼</strong>：程序和数据<b class="kw">放在同一个存储空间、共用总线</b>，结构简单，取指和取数要排队。<strong>哈佛</strong>：程序存储器和数据存储器<b class="kw">分开编址</b>，互不干扰。51 采用<b class="kw">哈佛结构</b>，所以 ROM 和 RAM 地址可以重叠。</p></div></details>
+<details><summary>51 有哪两种省电方式</summary><div class="in"><p>由 <b class="kw">PCON</b> 控制。<strong>空闲方式</strong>（<b class="kw">IDL＝1</b>）：<b class="kw">CPU 停</b>，但中断、定时器、串口还在工作，用<b class="kw">中断或复位</b>唤醒。<strong>掉电方式</strong>（<b class="kw">PD＝1</b>）：<b class="kw">振荡器停</b>，什么都不动，只有片内 RAM 的内容保住，传统 8051 靠<b class="kw">硬件复位</b>唤醒。</p></div></details>
+<details><summary>查询方式和中断方式各有什么优缺点</summary><div class="in"><p><strong>查询</strong>：CPU <b class="kw">反复去读标志位</b>，程序简单，但<b class="kw">浪费 CPU 时间</b>，响应慢。<strong>中断</strong>：平时干别的，<b class="kw">事件来了才去处理</b>，<b class="kw">效率高、实时性好</b>，但程序复杂一点，要保护现场。</p></div></details>
+<h3>接口类</h3>
 <details><summary>什么是线选法和译码法</summary><div class="in"><p><strong>线选法</strong>：直接用高位地址线当片选，<b class="kw">电路简单，但地址不连续、有重叠</b>，适合芯片少的场合。<strong>译码法</strong>：用 74LS138 等译码器产生片选，<b class="kw">地址连续、利用充分</b>，但要多一块芯片。</p></div></details>
 <details><summary>为什么扩展时要用 74LS373</summary><div class="in"><p><b class="kw">P0 口分时传送低 8 位地址和数据</b>。先出地址，ALE 下降沿时用 373 把地址<b class="kw">锁存</b>住，之后 P0 才能改传数据，地址仍保持不变。</p></div></details>
 <details><summary>A/D 转换的三个步骤和采样定理</summary><div class="in"><p><b class="kw">采样、量化、编码</b>。采样定理：采样频率要<b class="kw">不小于信号最高频率的 2 倍</b>，fs≥2fmax，才能还原信号，工程上常取 5～10 倍。</p></div></details>
 <details><summary>逐次逼近型 ADC 怎么工作</summary><div class="in"><p>从<b class="kw">最高位开始逐位试</b>：先把最高位置 1，经内部 DAC 变成电压，和输入比较，输入大就保留 1，否则改 0；再试下一位，直到最低位。像用砝码称重。n 位要比较 n 次。</p></div></details>
+<details><summary>键盘有哪两种，矩阵键盘怎么识别按键</summary><div class="in"><p><strong>独立式</strong>：一个键占一根口线，简单，键少时用。<strong>矩阵式</strong>：键放在行列交叉处，省口线，16 个键只要 8 根线。<br>识别：① <b class="kw">行全输出 0，读列</b>，有 0 说明有键按下；② <b class="kw">延时去抖</b>；③ <b class="kw">逐行输出 0，再读列</b>，确定行号和列号；④ 键号＝<b class="kw">行号×4＋列号</b>；⑤ 等松手。</p></div></details>
+<details><summary>单片机应用系统的开发步骤</summary><div class="in"><p><b class="kw">明确需求 → 总体方案和选型 → 硬件设计（原理图、制板）→ 软件设计 → 仿真调试 → 联机调试 → 烧录、现场运行</b>。用 Keil 时：建工程、选芯片、写程序、编译、生成 HEX、下载。</p></div></details>
+<h3>嵌入式系统基础：选看</h3>
+<p>课件里出现过“嵌入式”或 ARM 才背，没有就跳过。都是概念题，<strong>时间紧只看前三题。</strong></p>
+<details><summary>1. 什么是嵌入式系统，有什么特点</summary><div class="in"><p>嵌入式系统是<b class="kw">以应用为中心、以计算机技术为基础</b>，<b class="kw">软硬件可裁剪</b>，对功能、可靠性、成本、体积、功耗有严格要求的<b class="kw">专用计算机系统</b>。<br>特点：① <b class="kw">专用</b>，为一个具体任务设计；② <b class="kw">资源有限</b>，存储和算力都不多；③ <b class="kw">实时性、可靠性要求高</b>；④ 程序<b class="kw">固化在存储器里</b>，开发时要在电脑上<b class="kw">交叉编译</b>。<br>例子：路由器、空调控制板、共享单车的锁。</p></div></details>
+<details><summary>2. 嵌入式系统由哪几部分组成</summary><div class="in"><p><b class="kw">硬件</b>：嵌入式处理器、存储器、输入输出接口、外围设备。<b class="kw">软件</b>：底层驱动、嵌入式操作系统（<b class="kw">小系统可以没有</b>）、应用程序。<br>处理器分四类：<b class="kw">微控制器 MCU</b>（单片机，如 51）、<b class="kw">微处理器 MPU</b>、<b class="kw">数字信号处理器 DSP</b>、<b class="kw">片上系统 SoC</b>。</p></div></details>
+<details><summary>3. 单片机和嵌入式系统是什么关系，51 和 ARM 有什么区别</summary><div class="in"><p>单片机把 <b class="kw">CPU、存储器、定时器、串口、I/O 做在一块芯片上</b>，是嵌入式处理器的一种；用它做成的专用产品就是嵌入式系统。</p>
+<div class="tw"><table><thead><tr><th>比什么</th><th>51</th><th>ARM（如 STM32）</th></tr></thead><tbody><tr><td>位数</td><td><b class="kw">8 位</b></td><td><b class="kw">32 位</b></td></tr><tr><td>指令集</td><td><b class="kw">CISC</b>，指令长短不一</td><td><b class="kw">RISC</b>，指令少而规整，用<b class="kw">流水线</b></td></tr><tr><td>算术运算</td><td>围着 A 做</td><td>在通用寄存器之间做，访问内存只用装载、存储指令</td></tr><tr><td>速度</td><td>传统 51 是 12 个时钟周期为 1 个机器周期</td><td>主频几十兆赫以上，多数简单指令 1 个周期</td></tr><tr><td>片上资源</td><td>少：2～3 个定时器、1 个串口</td><td>多：常带多路 ADC、SPI、I²C、USB 等</td></tr><tr><td>适合</td><td>简单控制、教学</td><td>联网、显示、复杂运算</td></tr></tbody></table></div></div></details>
+<details><summary>4. UART、SPI、I²C 有什么区别</summary><div class="in"><div class="tw"><table><thead><tr><th>比什么</th><th>UART</th><th>SPI</th><th>I²C</th></tr></thead><tbody><tr><td>同步方式</td><td><b class="kw">异步</b>，没有时钟线</td><td><b class="kw">同步</b></td><td><b class="kw">同步</b></td></tr><tr><td>主要信号线</td><td>TXD、RXD</td><td>SCK、MOSI、MISO、片选</td><td><b class="kw">SCL、SDA 两根</b></td></tr><tr><td>双工</td><td>全双工</td><td><b class="kw">全双工</b></td><td><b class="kw">半双工</b></td></tr><tr><td>怎么选对象</td><td>一般一对一</td><td><b class="kw">每个从机一根片选</b></td><td><b class="kw">靠从机地址</b></td></tr><tr><td>特点</td><td>两边波特率要一致</td><td>快，但占线多</td><td>省线，<b class="kw">要接上拉电阻</b></td></tr></tbody></table></div>
+<p>传统 8051 只有 UART 硬件，SPI 和 I²C 要用 <b class="kw">I/O 口软件模拟时序</b>。</p></div></details>
+<details><summary>5. 看门狗是什么，有什么用</summary><div class="in"><p>看门狗是一个<b class="kw">独立计数的定时器</b>。程序正常时定期把它<b class="kw">清零（喂狗）</b>；程序跑飞或死循环了没人喂，它就<b class="kw">溢出，让单片机复位</b>，重新开始运行。作用是<b class="kw">提高可靠性</b>。传统 8051 没有，89S51、STM32 有。</p></div></details>
+<details><summary>6. 前后台系统和实时操作系统有什么区别</summary><div class="in"><p><strong>前后台</strong>：主程序是一个<b class="kw">大循环（后台）</b>，紧急的事交给<b class="kw">中断（前台）</b>。简单、占资源少，51 常用。<strong>实时操作系统 RTOS</strong>：把工作拆成<b class="kw">多个任务</b>，由内核按<b class="kw">优先级调度</b>，能保证<b class="kw">在规定时间内响应</b>，适合任务多的系统，如 FreeRTOS、μC/OS。</p></div></details>
+<details><summary>7. 老师讲过 STM32 才看：四个常考点</summary><div class="in"><p>① <strong>时钟</strong>：外设<b class="kw">用之前要先开时钟</b>，不开配置就无效。<br>② <strong>GPIO 八种模式</strong>：输入四种（<b class="kw">浮空、上拉、下拉、模拟</b>），输出四种（<b class="kw">推挽、开漏、复用推挽、复用开漏</b>）。推挽能主动输出高低电平；开漏只能拉低，输出高要靠上拉电阻。<br>③ <strong>NVIC</strong>：管理中断优先级，<b class="kw">抢占优先级高的可以打断低的</b>；抢占相同时，子优先级只决定谁先排队，不能打断。<br>④ <strong>定时时间</strong>＝<b class="kw">（PSC＋1）×（ARR＋1）÷定时器时钟</b>。72MHz、PSC＝7199、ARR＝9999：7200×10000÷72000000＝<strong>1 秒</strong>。</p></div></details>
+<h3>电机和温控类：先跳过</h3>
+<p>这几题来自 2021-2022 回忆题和计算机学院的实验，<strong>你们老师讲过再背</strong>。</p>
 <details><summary>简述用 PWM 控制直流电机速度的原理（2021-2022 回忆题）</summary><div class="in"><p>PWM 是<b class="kw">脉冲宽度调制</b>：周期不变，改变高电平的时间。<b class="kw">占空比 D＝高电平时间÷周期</b>，电机得到的平均电压 <b class="kw">U＝D×Us</b>。占空比越大，平均电压越高，转速越快。单片机用<b class="kw">定时器中断</b>产生 PWM，经<b class="kw">驱动电路</b>（三极管、MOS 管或 H 桥）接电机。</p></div></details>
 <details><summary>脉宽调速和改变电压调速相比有什么好处</summary><div class="in"><p>开关管只在<b class="kw">饱和和截止</b>两种状态，<b class="kw">功耗小、效率高</b>；单片机直接输出数字信号，<b class="kw">不需要 D/A</b>；调速范围宽，低速性能好。</p></div></details>
 <details><summary>温控实验里的 PID 是开环还是闭环？P、I、D 是什么意思（2021-2022 回忆题）</summary><div class="in"><p>是<b class="kw">闭环</b>。温度传感器把<b class="kw">实际温度反馈</b>回来，和设定值比较得到<b class="kw">偏差</b>，再决定加热量。<br><b class="kw">P 比例</b>：按现在的偏差大小出力，反应快，但会有静差。<b class="kw">I 积分</b>：把过去的偏差累加，<b class="kw">消除静差</b>，太强会超调。<b class="kw">D 微分</b>：看偏差变化的趋势提前刹车，<b class="kw">减小超调</b>，但怕干扰。</p></div></details>
 <details><summary>步进电机怎么控制转速和方向</summary><div class="in"><p><b class="kw">转速由脉冲频率决定</b>：每来一拍走一步，频率越高越快。<b class="kw">方向由通电顺序决定</b>，把顺序反过来就反转。<b class="kw">转过的角度由脉冲个数决定</b>。<br>转速（转／分）＝60×每秒拍数÷每转步数。</p></div></details>
-<details><summary>键盘有哪两种，矩阵键盘怎么识别按键</summary><div class="in"><p><strong>独立式</strong>：一个键占一根口线，简单，键少时用。<strong>矩阵式</strong>：键放在行列交叉处，省口线，16 个键只要 8 根线。<br>识别：① <b class="kw">行全输出 0，读列</b>，有 0 说明有键按下；② <b class="kw">延时去抖</b>；③ <b class="kw">逐行输出 0，再读列</b>，确定行号和列号；④ 键号＝<b class="kw">行号×4＋列号</b>；⑤ 等松手。</p></div></details>
 <details><summary>DS18B20 怎么读温度</summary><div class="in"><p>单总线数字温度传感器，只用一根数据线。步骤：<b class="kw">复位 → 跳过 ROM（CCH）→ 启动转换（44H）→ 等待 → 复位 → CCH → 读暂存器（BEH）→ 读两个字节</b>。默认 12 位分辨率，<b class="kw">温度＝读数×0.0625℃</b>。</p></div></details>
-<details><summary>单片机应用系统的开发步骤</summary><div class="in"><p><b class="kw">明确需求 → 总体方案和选型 → 硬件设计（原理图、制板）→ 软件设计 → 仿真调试 → 联机调试 → 烧录、现场运行</b>。用 Keil 时：建工程、选芯片、写程序、编译、生成 HEX、下载。</p></div></details>
 <div class="box trap"><b>坑</b><p>2021-2022 回忆题把按键写在 P1.3，却要求进 INT1。INT1 的引脚是 <strong>P3.3</strong>。画图时按键接 P3.3；如果卷面明确要求接 P1.3，就再把这个点连到 P3.3，并写一句说明。</p></div>
 <label class="done"><input type="checkbox" data-done="short">这一章学完了<a href="#read">下一章：读程序和指令题</a></label></section>
 
@@ -735,7 +754,7 @@ MAIN:   <span class="k">MOV</span>   A,<span class="n">31H</span>        <span c
 <label class="done"><input type="checkbox" data-done="asm">这一章学完了<a href="#c51">下一章：编程题：C51</a></label></section>
 
 <section class="ch" id="c51"><h2>10. 编程题：C51<small>约 50 分钟</small></h2>
-<p>你们考汇编就看<a href="#asm">上一章</a>。这里的程序按 Keil 写法写，抄到答题纸上即可。</p>
+<p>通信工程 2022 级的生产实习用 C 语言写 89C52，所以问不到考哪种时，先练这一章。明确考汇编就看<a href="#asm">上一章</a>。这里的程序按 Keil 写法写，抄到答题纸上即可。</p>
 <h3>看懂 C51 只要这几样</h3>
 <div class="tw"><table><thead><tr><th>写法</th><th>意思</th></tr></thead><tbody><tr><td><code>#include &lt;reg51.h&gt;</code></td><td>让程序认识 P1、TMOD 这些名字，第一行必写</td></tr><tr><td><code>sbit LED = P1^0;</code></td><td>给 P1.0 引脚起名叫 LED。<code>^</code> 在这里是“第几位”</td></tr><tr><td><code>unsigned char</code></td><td>0～255，单片机里首选</td></tr><tr><td><code>unsigned int</code></td><td>0～65535</td></tr><tr><td><code>code</code></td><td>放在 ROM 里，适合表格</td></tr><tr><td><code>P1 = 0xFE;</code></td><td>把 1111 1110 送到 P1 口</td></tr><tr><td><code>while (1);</code></td><td>停在这里等中断</td></tr><tr><td><code>void t0(void) interrupt 1</code></td><td>T0 的中断函数</td></tr><tr><td><code>=</code> 和 <code>==</code></td><td>一个是赋值，两个是比较</td></tr></tbody></table></div>
 <p>位运算：<code>&amp;</code> 与，<code>|</code> 或，<code>~</code> 取反，<code>&lt;&lt;</code> 左移，<code>&gt;&gt;</code> 右移。<code>P1 |= 0x01</code> 只把 P1.0 置 1，<code>P1 &amp;= ~0x01</code> 只把它清 0。</p>
@@ -772,7 +791,7 @@ MAIN:   <span class="k">MOV</span>   A,<span class="n">31H</span>        <span c
 }</pre></div>
 <p>初值直接写成 <code>(65536 - 50000) / 256</code> 的形式，<strong>不用自己换算十六进制</strong>，也不容易错。12MHz 时括号里减的数就是微秒数。</p>
 <h3>必背模板二：中断初始化</h3>
-<p>2021-2022 回忆简答题原题：允许 T0、INT0、INT1 中断。</p>
+<p>例题（2021-2022 回忆题里出现过）：允许 T0、INT0、INT1 中断。</p>
 <div class="cd"><div class="hd"><span>中断初始化</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
 
 <span class="k">unsigned</span> <span class="k">char</span> n0 = <span class="n">0</span>, n1 = <span class="n">0</span>, nt = <span class="n">0</span>;
@@ -988,8 +1007,8 @@ MAIN:   <span class="k">MOV</span>   A,<span class="n">31H</span>        <span c
         <span class="k">if</span> (k != <span class="n">0xFF</span>) P2 = k;      <span class="c">/* 键号送 P2 显示 */</span>
     }
 }</pre></div>
-<h3>2021-2022 三道编程题参考答案</h3>
-<p>这三题是一位同学的<a href="https://blog.csdn.net/weixin_52034121/article/details/122204338" target="_blank" rel="noopener">考后回忆</a>，用到了学校实验板。正课考不考这类题看老师，<strong>时间紧就只看每题的思路</strong>，知道分哪几步。</p>
+<h3>先跳过：2021-2022 回忆里的三道编程题</h3>
+<p>这三题是一位同学的<a href="https://blog.csdn.net/weixin_52034121/article/details/122204338" target="_blank" rel="noopener">考后回忆</a>，题目和计算机学院的实验项目对得上，多半不是通信工程的卷子。<strong>你们老师讲过电机、点阵、温控再看</strong>，没讲过直接去刷题。</p>
 <div class="box trap"><b>接线以卷面为准</b><p>下面的引脚来自公开的吉大实验代码。点阵的行列接法在两份公开代码里不一致。考试时卷面会给图，按图改最上面的 <code>sbit</code> 就行。</p></div>
 <details><summary>题 1：步进电机初始 60 转／分顺时针；按 S1 停一秒，数码管显示 000，然后恢复</summary><div class="in"><p><strong>思路</strong></p>
 <ol class="step"><li>每转 24 步，60 转／分就是每秒 24 步，每步 41.67ms，T0 初值 5D3DH。</li><li>T0 中断里走一步：四拍顺序 00 → 10 → 11 → 01。</li><li>主程序查 S1，按下后让变量 <code>stop=24</code>，中断里只倒数不走步，正好约 1 秒。</li><li>停的时候数码管送三个“0”的段码。</li></ol>
@@ -1309,7 +1328,7 @@ MAIN:   <span class="k">MOV</span>   A,<span class="n">31H</span>        <span c
 <label class="done"><input type="checkbox" data-done="quiz">这一章学完了<a href="#mock">下一章：两套模拟卷</a></label></section>
 
 <section class="ch" id="mock"><h2>12. 两套模拟卷<small>约 60 分钟</small></h2>
-<p>这两套是我按大纲和回忆题型<strong>自己出的</strong>，不是真题。拿纸写，写完再展开答案，按给分点给自己打分。</p>
+<p>这两套是我按本校其他学院的公开大纲<strong>自己出的</strong>，不是真题，也没有找到通信工程学院的真题。拿纸写，写完再展开答案，按给分点给自己打分。</p>
 <h3>卷一：传统卷（汇编为主，100 分，建议 60 分钟）</h3>
 <h4>一、填空（每空 2 分，共 30 分）</h4>
 <ol class="step"><li>8051 片内有（　）KB 的 ROM 和（　）字节的 RAM。</li><li>晶振 12MHz 时，一个机器周期是（　）μs，执行一条 <code>DIV AB</code> 要（　）μs。</li><li>复位后 SP＝（　），PC＝（　）。</li><li>PSW 中 RS1RS0＝10 时，R3 的地址是（　）。</li><li>外部中断 1 的入口地址是（　），中断返回指令是（　）。</li><li>扩展存储器时，低 8 位地址由（　）口送出，高 8 位地址由（　）口送出。</li><li>13 根地址线能寻址（　）KB。</li><li>串口工作在方式 1 时，一帧（　）位；波特率由定时器（　）的溢出率决定。</li><li>访问片外 RAM 用（　）指令。</li></ol>
@@ -1361,9 +1380,9 @@ T0INT: <span class="k">MOV</span>   TH0,<span class="n">#0D8H</span>   <span cla
        <span class="k">END</span></pre></div>
 <p>给分点：入口地址和跳转 3 分，TMOD 2 分，装初值 2 分，三个开关 3 分，重装 2 分，翻转 1 分，RETI 2 分。</p></div></details>
 <h3>卷二：简答编程卷（C51 为主，100 分，建议 60 分钟）</h3>
-<p>题型参考 2021-2022 期末回忆。</p>
+<p>考 C51 的做这套。</p>
 <h4>一、简答（每题 10 分，共 50 分）</h4>
-<ol class="step"><li>C51 和标准 C 有哪些不同？至少写四点。</li><li>写出允许 T1、INT0、串口中断的初始化代码，T1 定时、方式 2，INT0 下降沿触发。</li><li>画出电路：P1.0 接 LED，按键接 INT0。写出中断方式让 LED 翻转的程序。</li><li>简述 PWM 调节直流电机速度的原理。</li><li>温度控制用 PID 是开环还是闭环？P、I、D 各起什么作用？</li></ol>
+<ol class="step"><li>C51 和标准 C 有哪些不同？至少写四点。</li><li>写出允许 T1、INT0、串口中断的初始化代码，T1 定时、方式 2，INT0 下降沿触发。</li><li>画出电路：P1.0 接 LED，按键接 INT0。写出中断方式让 LED 翻转的程序。</li><li>串口方式 1 的一帧由哪些位组成？波特率由什么决定？发送完一个字节后，TI 要怎么处理？</li><li>简述中断的响应过程。中断服务程序和子程序有哪两点不同？</li></ol>
 <details><summary>答案和给分点</summary><div class="in"><ol class="step"><li>见第 5 章第 10 题，每点 2.5 分。</li><li>每条约 1～2 分：</li></ol>
 <div class="cd"><div class="hd"><span>C51</span><span><button class="btn" data-copy>复制</button></span></div><pre>TMOD = <span class="n">0x20</span>;     <span class="c">/* T1 定时，方式 2 */</span>
 TH1  = <span class="n">0x9C</span>;     <span class="c">/* 初值，例：12MHz 下 100us */</span>
@@ -1387,7 +1406,7 @@ TR1  = <span class="n">1</span>;        <span class="c">/* 启动 T1 */</span></
 {
     LED = !LED;
 }</pre></div>
-<ol class="step"><li>占空比定义 3 分，平均电压公式 3 分，占空比越大越快 2 分，要驱动电路 2 分。</li><li>闭环 3 分，有温度反馈 1 分，P、I、D 各 2 分。</li></ol></div></details>
+<ol class="step"><li>一帧 10 位：1 个起始位、8 个数据位、1 个停止位，3 分。波特率由 T1 溢出率和 SMOD 决定，T1 常用方式 2，4 分。发送完硬件把 TI 置 1，必须用软件清 0，3 分。</li><li>见第 5 章前两题。请求置标志、CPU 查询并等当前指令结束、断点压栈转入口、执行服务程序、RETI 返回，共 6 分。触发时刻随机、返回指令不同、入口固定，写对两点 4 分。</li></ol></div></details>
 <h4>二、计算（20 分）</h4>
 <ol class="step"><li>晶振 6MHz，T1 方式 1 定时 20ms，求初值。（10 分）</li><li>晶振 11.0592MHz，SMOD＝0，波特率 4800，T1 方式 2，求初值。（10 分）</li></ol>
 <details><summary>答案</summary><div class="in"><ol class="step"><li>机器周期 2μs，N＝10000，X＝65536－10000＝55536＝<strong>D8F0H</strong>，TH1＝D8H，TL1＝F0H。</li><li>X＝256－11059200÷（384×4800）＝256－6＝250＝<strong>FAH</strong>。</li></ol></div></details>
@@ -1469,11 +1488,11 @@ T0INT:  <span class="k">MOV</span>   TH0,<span class="n">#3CH</span>     <span c
 <label class="done"><input type="checkbox" data-done="exam">这一章学完了<a href="#source">下一章：内容从哪来，可信到什么程度</a></label></section>
 
 <section class="ch" id="source"><h2>14. 内容从哪来，可信到什么程度</h2>
-<div class="tw"><table><thead><tr><th>来源</th><th>用在哪</th><th>可信度</th></tr></thead><tbody><tr><td><a href="http://ciee.jlu.edu.cn/info/1024/1456.htm" target="_blank" rel="noopener">仪电学院单片机教学大纲</a>（2011）</td><td>决定哪些章节是重点</td><td>官方，但年份旧</td></tr><tr><td><a href="https://mae.jlu.edu.cn/info/2703/16460.htm" target="_blank" rel="noopener">机械学院单片机课程大纲</a>（2013 修订）</td><td>同上</td><td>官方，但年份旧</td></tr><tr><td><a href="https://blog.csdn.net/weixin_52034121/article/details/122204338" target="_blank" rel="noopener">2021-2022 学年期末题回忆</a></td><td>简答、画图、三道编程题</td><td>个人回忆，没写学院和分值</td></tr><tr><td><a href="https://blog.csdn.net/weixin_45930223/article/details/122225486" target="_blank" rel="noopener">期末复习简答笔记</a></td><td>简答题范围</td><td>个人笔记</td></tr><tr><td>公开的吉大单片机实验代码</td><td>三道附加编程题的接线</td><td>接线要以卷面为准</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>来源</th><th>用在哪</th><th>可信度</th></tr></thead><tbody><tr><td><a href="https://dce.jlu.edu.cn/bkjy/zyjs.htm" target="_blank" rel="noopener">通信工程学院专业介绍</a></td><td>官网现在的课名是《单片机原理与嵌入式系统》，所以保留了嵌入式选看部分</td><td>官方，只有课名，没有考试范围</td></tr><tr><td>通信工程学院 2023 年 3 月教务公告</td><td>2020 级在大三上学期修这门课，有卷面试卷</td><td>官方。页面有同学的个人信息，这里不放链接</td></tr><tr><td><a href="https://github.com/Islatri/mcs51_can_sdcc" target="_blank" rel="noopener">通信工程 2022 级 CAN 生产实习代码</a></td><td>说明这个专业用 51 和 C 语言</td><td>学生公开仓库。是实习，不是这门课的考试</td></tr><tr><td><a href="https://www.icourse163.org/course/JLU-1472354165" target="_blank" rel="noopener">吉大慕课《单片机原理与应用》</a></td><td>对照章节范围。不会的地方可以去听</td><td>吉大的课，教材作者在电子科学与工程学院，不是通信工程学院</td></tr><tr><td><a href="http://ciee.jlu.edu.cn/info/1024/1456.htm" target="_blank" rel="noopener">仪电学院单片机教学大纲</a>（2011）</td><td>同名课程《单片机原理及应用》，决定哪些章节是重点</td><td>官方，但是别的学院，年份旧</td></tr><tr><td><a href="https://mae.jlu.edu.cn/info/2703/16460.htm" target="_blank" rel="noopener">机械学院单片机课程大纲</a>（2013 修订）</td><td>同上</td><td>官方，但年份旧</td></tr><tr><td><a href="https://blog.csdn.net/weixin_52034121/article/details/122204338" target="_blank" rel="noopener">2021-2022 学年期末题回忆</a></td><td>简答、画图、三道编程题</td><td>个人回忆，没写学院。内容与<a href="https://ccst.jlu.edu.cn/syzx/gjjjsjsyjxsfzx/jsjkxyjsfzx/dpjyqrssys.htm" target="_blank" rel="noopener">计算机学院实验项目</a>对得上，已降为“先跳过”</td></tr><tr><td><a href="https://blog.csdn.net/weixin_45930223/article/details/122225486" target="_blank" rel="noopener">期末复习简答笔记</a></td><td>简答题范围</td><td>个人笔记</td></tr><tr><td>公开的吉大单片机实验代码</td><td>三道附加编程题的接线</td><td>接线要以卷面为准</td></tr></tbody></table></div>
 <h3>核对过什么</h3>
 <ul><li>汇编示例全部在本页自带的 8051 仿真器里跑过，结果和预期一致。仿真器又用随机程序和开源的 ucsim 做过对比。</li><li>C51 示例改成 SDCC 的语法后编译、仿真通过。<strong>没有在 Keil 和真实板子上跑过</strong>。</li><li>刷题里能算的答案都由脚本重新算过。</li></ul>
 <h3>没有确认的</h3>
-<ul><li>没查到官方试卷和分值，得分表和模拟卷的分值是估计。</li><li>不知道今年重修用哪本教材、是否开卷、考汇编还是 C51。<strong>以任课老师的说法为准</strong>。</li></ul>
+<ul><li>没查到通信工程学院这门课的公开大纲、教材、试卷和分值。得分表和模拟卷的分值是估计。</li><li><a href="https://dce.jlu.edu.cn/info/1030/10321.htm" target="_blank" rel="noopener">2018 版培养方案</a>的附件要填验证码才能下载，我没有看到正文。你可以自己打开，查这门课的学时、学分和开课学期。</li><li>不知道课里 ARM 或 STM32 占多少。</li><li>不知道今年重修用哪本教材、是否开卷、考汇编还是 C51。<strong>以任课老师的说法为准</strong>。</li></ul>
 <label class="done"><input type="checkbox" data-done="source">这一章学完了</label></section>
 <footer>整理自公开的教学大纲、期末回忆和常见题型，不是官方资料，不保证考题一致。内容有错请到 <a href="https://github.com/0everey/jlu-mcu-pass/issues" target="_blank" rel="noopener">GitHub</a> 指出。</footer>
 </main>

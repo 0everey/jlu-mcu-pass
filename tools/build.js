@@ -67,8 +67,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>吉大单片机重修，几小时冲及格</title>
-<meta name="description" content="给零基础的吉林大学单片机正课期末笔试速成：必背一页纸、各题型写法、例题、刷题和模拟卷。">
+<title>吉大南湖通信工程：单片机重修，几小时冲及格</title>
+<meta name="description" content="给零基础的吉林大学通信工程学院《单片机原理及应用》期末笔试速成：必背一页纸、各题型写法、例题、刷题和模拟卷。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='4' width='16' height='24' rx='2' fill='%230b5b3b'/%3E%3Cpath d='M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5' stroke='%23b8893a' stroke-width='3'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('jlu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
@@ -85,7 +85,7 @@ const html = `<!doctype html>
 <main>
 <header class="top">
 <h1>单片机重修，几小时冲及格</h1>
-<p class="lead">按正课期末笔试来准备，从零讲起。每种题都告诉你怎么认、第一步写什么、不会时写什么能拿分。</p>
+<p class="lead">给吉大南湖校区通信工程本科的《单片机原理及应用》，按期末笔试准备，从零讲起。每种题都告诉你怎么认、第一步写什么、不会时写什么能拿分。</p>
 </header>
 ${body}
 <footer>整理自公开的教学大纲、期末回忆和常见题型，不是官方资料，不保证考题一致。内容有错请到 <a href="https://github.com/0everey/jlu-mcu-pass/issues" target="_blank" rel="noopener">GitHub</a> 指出。</footer>
