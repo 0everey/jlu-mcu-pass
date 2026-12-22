@@ -1,0 +1,150 @@
+read|读程序和指令题|35
+**怎么认**：给一段汇编，问“执行后 A＝？30H＝？CY＝？”或“这段程序的功能是什么”。
+
+## 固定做法：画一张表
+
+1. 在草稿上画一行格子：题里出现的每个寄存器和单元各占一格，填上初值。没给初值的写“？”。
+2. **一条一条执行**，每条只改一格，把旧值划掉写新值。不要跳步。
+3. 碰到 `@R0`，先看 R0 里是几，再去找那个单元。
+4. 碰到 `ADD`、`SUBB`，顺手写出 CY。
+5. 碰到循环，只走前两圈和最后一圈，中间找规律。
+6. 问功能时用一句话答：**从哪取、做什么、放到哪、共几个**。
+
+## 只需要认识这些指令
+
+| 指令 | 干什么 | 影响标志 |
+|---|---|---|
+| `MOV 目的,源` | 复制 | 只有写 A 时变 P |
+| `XCH A,Rn` | 交换两边 | P |
+| `SWAP A` | A 的高低 4 位交换 | 无 |
+| `PUSH x`、`POP x` | 压栈先 SP＋1 再存；出栈先取再 SP－1 | 看写到哪 |
+| `ADD A,x` | A＝A＋x | CY AC OV P |
+| `ADDC A,x` | A＝A＋x＋CY | CY AC OV P |
+| `SUBB A,x` | A＝A－x－CY | CY AC OV P |
+| `INC`、`DEC` | 加 1、减 1 | **不影响 CY** |
+| `MUL AB` | 积的高字节在 B，低字节在 A | CY＝0，积＞255 时 OV＝1 |
+| `DIV AB` | 商在 A，余数在 B | CY＝0，除数为 0 时 OV＝1 |
+| `DA A` | BCD 加法后的调整 | CY |
+| `ANL`、`ORL`、`XRL` | 与、或、异或 | 目的是 A 时只变 P |
+| `CLR A`、`CPL A` | 清 0、取反 | 无 CY |
+| `RL`、`RR` | 循环左移、右移，不带 CY | 无 |
+| `RLC`、`RRC` | 连 CY 一起循环移 | CY P |
+| `JZ`、`JNZ` | A 是 0、不是 0 就跳 | 无 |
+| `JC`、`JNC` | CY 是 1、是 0 就跳 | 无 |
+| `JB`、`JNB` | 某位是 1、是 0 就跳 | 无 |
+| `CJNE a,b,目标` | 不相等就跳 | **a 小于 b 时 CY＝1** |
+| `DJNZ x,目标` | x 减 1，不是 0 就跳 | 无 |
+
+:::must 与、或、异或的用途
+`ANL` 用 0 **清零**某些位，`ORL` 用 1 **置 1** 某些位，`XRL` 用 1 **取反**某些位。
+例：`ANL A,#0FH` 保留低 4 位；`ORL P1,#80H` 把 P1.7 置 1。
+:::
+
+## 例题一：加法后的标志
+
+A＝85H，R0＝30H，（30H）＝AEH，执行 `ADD A,@R0`，求 A、CY、AC、OV、P。
+
+1. R0 是 30H，所以加的是 30H 单元里的 AEH。
+2. 85H＋AEH＝133H。A 只能装两位：**A＝33H**，多出来的 1 是进位：**CY＝1**。
+3. 低 4 位 5＋14＝19，超过 15：**AC＝1**。
+4. 当有符号数看，85H 和 AEH 都是负数，结果 33H 却是正数，不可能：**OV＝1**。
+5. 33H ＝ 0011 0011B，有 4 个 1，偶数：**P＝0**。
+
+:::must OV 快速判断
+正＋正＝负，或负＋负＝正，就溢出，OV＝1。一正一负相加永远不会溢出。
+:::
+
+## 例题二：立即数、直接、间接混用
+
+已知（30H）＝40H，（40H）＝10H，（10H）＝00H，P1＝CAH。
+
+```asm
+      MOV  R0,#30H
+      MOV  A,@R0
+      MOV  R1,A
+      MOV  B,@R1
+      MOV  @R1,P1
+      MOV  P2,P1
+      MOV  10H,#20H
+```
+
+??? 先自己写，再看答案
+| 指令 | 发生了什么 |
+|---|---|
+| `MOV R0,#30H` | R0＝30H |
+| `MOV A,@R0` | 取 30H 单元，A＝40H |
+| `MOV R1,A` | R1＝40H |
+| `MOV B,@R1` | 取 40H 单元，B＝10H |
+| `MOV @R1,P1` | 往 40H 单元写 CAH |
+| `MOV P2,P1` | P2＝CAH |
+| `MOV 10H,#20H` | 10H 单元＝20H |
+
+结果：R0＝30H，A＝40H，R1＝40H，B＝10H，（40H）＝CAH，P2＝CAH，（10H）＝20H。
+???
+
+## 例题三：堆栈
+
+SP＝60H，A＝12H，B＝34H，依次执行 `PUSH ACC`、`PUSH B`、`POP ACC`、`POP B`。
+
+??? 答案
+压栈后（61H）＝12H，（62H）＝34H，SP＝62H。先弹出来的是最后压进去的 34H，给了 A；再弹 12H 给 B。
+结果：**A＝34H，B＝12H，SP＝60H**。功能是交换 A 和 B。
+???
+
+## 例题四：循环
+
+```asm
+      MOV  R2,#5
+      CLR  A
+LOOP: ADD  A,R2
+      DJNZ R2,LOOP
+      MOV  30H,A
+```
+
+??? 答案
+第 1 圈 A＝5，R2 变 4；第 2 圈 A＝9，R2 变 3；一直到 R2 变 0。A＝5＋4＋3＋2＋1＝15＝0FH。
+结果：（30H）＝**0FH**，R2＝0，循环体执行 5 次。功能：求 1 到 5 的和。
+???
+
+## 例题五：移位
+
+A＝0C5H，CY＝0。分别执行 `RL A`、`RLC A`、`SWAP A`，A 各是多少？
+
+??? 答案
+C5H ＝ 1100 0101B。
+`RL A`：最高位 1 转到最低位，1000 1011B＝**8BH**。
+`RLC A`：最低位补进原来的 CY＝0，1000 1010B＝**8AH**，CY＝1。
+`SWAP A`：两个十六进制字对调，**5CH**。
+左移一位相当于乘 2，右移一位相当于除以 2（移出去的是 0 时）。
+???
+
+## 例题六：查表
+
+```asm
+      MOV  A,#03H
+      MOV  DPTR,#TAB
+      MOVC A,@A+DPTR
+      SJMP $
+TAB:  DB   3FH,06H,5BH,4FH,66H
+```
+
+??? 答案
+从 0 开始数第 3 个：3FH 是第 0 个，06H 第 1，5BH 第 2，4FH 第 3。**A＝4FH**，正好是共阴数码管“3”的段码。
+???
+
+## 单步看它怎么跑
+
+看不懂哪条就在这里点一下。橙色格子是这一步刚变的。这个仿真器跑真正的 8051 指令，你也可以把作业题粘进来。
+
+<div class="tool" id="sim">
+<div class="row"><label style="flex:1 1 240px">选一个例子<select id="s-ex" style="width:100%"></select></label><button class="btn" id="s-load">载入框里的程序</button></div>
+<div class="sim" style="margin-top:14px"><textarea id="s-src" spellcheck="false" aria-label="汇编源程序"></textarea><div class="lst" id="s-lst" tabindex="0" aria-label="当前执行位置"></div></div>
+<div class="qbar"><button class="btn main" id="s-step">单步</button><button class="btn" id="s-over">跳过子程序</button><button class="btn" id="s-run">连续运行</button><button class="btn" id="s-reset">复位</button><button class="btn" id="s-i0">按下 INT0</button><button class="btn" id="s-i1">按下 INT1</button></div>
+<div class="out say" id="s-say" aria-live="polite"></div>
+<div class="regs" id="s-regs" style="margin-top:12px"></div>
+<div class="ram" id="s-ram"></div>
+</div>
+
+:::ok 完全看不懂时怎么写
+把每条指令右边都写一句中文注释，最后写一句“功能：对若干个数据进行处理并存入 ×× 单元”。能写对几条就可能拿几条的步骤分。
+:::

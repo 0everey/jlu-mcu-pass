@@ -1,0 +1,104 @@
+// 把 src/*.txt（简化标记）、code/ 里的示例、tools/svg.js 的图拼成 index.html
+const fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..'), rd = p => fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n');
+const { D, PINS } = require('./svg.js');
+const EX = require('../src/examples.js');
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const ASM = 'MOV MOVX MOVC PUSH POP XCH XCHD SWAP ADD ADDC SUBB INC DEC MUL DIV DA ANL ORL XRL CLR CPL SETB RL RLC RR RRC AJMP LJMP SJMP JMP JZ JNZ JC JNC JB JNB JBC CJNE DJNZ ACALL LCALL RET RETI NOP ORG DB DW DS EQU BIT END'.split(' ');
+const CK = 'void unsigned char int long bit sbit sfr code data idata xdata interrupt using if else for while do switch case break return volatile define include'.split(' ');
+function hl(src, lang) {
+  const re = lang === 'c' ? /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|(\b0x[0-9A-Fa-f]+\b|\b\d+\b)|(\b[A-Za-z_]\w*\b)/g : /(;[^\n]*)|(#?\b[0-9][0-9A-Fa-f]*[HBD]?\b)|(\b[A-Za-z_]\w*\b)/g;
+  let o = '', i = 0;
+  for (const m of src.matchAll(re)) {
+    o += esc(src.slice(i, m.index)); i = m.index + m[0].length;
+    const c = m[1] ? 'c' : m[2] ? 'n' : (lang === 'c' ? CK.includes(m[3]) : ASM.includes(m[3].toUpperCase())) ? 'k' : '';
+    o += c ? `<span class="${c}">${esc(m[0])}</span>` : esc(m[0]);
+  }
+  return o + esc(src.slice(i));
+}
+const EXIDS = require('../src/examples.js').map(e => e.id);
+const codeBox = (src, lang, title, id) => `<div class="cd"><div class="hd"><span>${inline(title || (lang === 'c' ? 'C51' : '汇编'))}</span><span>${id && lang === 'asm' && EXIDS.includes(id) ? `<button class="btn" data-sim="${id}">单步看它怎么跑</button> ` : ''}<button class="btn" data-copy>复制</button></span></div><pre>${hl(src.replace(/\n+$/, ''), lang)}</pre></div>`;
+function inline(s) {
+  const keep = []; const k = h => { keep.push(h); return `\u0001${keep.length - 1}\u0002`; };
+  s = s.replace(/`([^`]+)`/g, (_, c) => k(`<code>${esc(c)}</code>`)).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => k(`<a href="${u}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`));
+  s = s.replace(/<(br|\/?sup|\/?sub|\/?small)>/g, m => k(m));
+  s = esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/==(.+?)==/g, '<b class="kw">$1</b>');
+  return s.replace(/\u0001(\d+)\u0002/g, (_, i) => keep[i]);
+}
+const used = new Set();
+function md(lines) {
+  const o = []; let i = 0;
+  const until = (end, open) => { const b = []; let d = 0; for (i++; i < lines.length; i++) { if (lines[i].trim() === end) { if (!d) break; d--; } else if (lines[i].startsWith(open)) d++; b.push(lines[i]); } if (i >= lines.length) throw Error('没有收尾：' + end + ' ' + b[0]); i++; return b; };
+  while (i < lines.length) {
+    const l = lines[i]; let m;
+    if (!l.trim()) { i++; continue; }
+    if ((m = l.match(/^:::(\w+) ?(.*)$/))) { const b = until(':::', ':::'); o.push(`<div class="box ${m[1]}">${m[2] ? `<b>${inline(m[2])}</b>` : ''}${md(b)}</div>`); continue; }
+    if ((m = l.match(/^\?\?\? (.+)$/))) { const b = until('???', '??? '); o.push(`<details><summary>${inline(m[1])}</summary><div class="in">${md(b)}</div></details>`); continue; }
+    if ((m = l.match(/^```(\w+) ?(.*)$/))) { const b = []; for (i++; lines[i] !== '```'; i++) b.push(lines[i]); i++; o.push(m[1] === 'text' ? `<div class="cd"><pre>${esc(b.join('\n'))}</pre></div>` : codeBox(b.join('\n'), m[1], m[2])); continue; }
+    if ((m = l.match(/^\{\{(asm|c):([\w-]+)(?:\|(.*))?\}\}$/))) { used.add(m[2]); o.push(codeBox(rd(`code/${m[2]}.${m[1]}`), m[1], m[3], m[2])); i++; continue; }
+    if ((m = l.match(/^\{\{svg:(\w+)(?:\|(.*))?\}\}$/))) { o.push(m[1] === 'dip' ? D.dip() : `<figure><div class="fw">${D[m[1]]()}</div>${m[2] ? `<figcaption>${inline(m[2])}</figcaption>` : ''}</figure>`); i++; continue; }
+    if ((m = l.match(/^\{\{bits:(.+)\}\}$/))) { o.push('<div class="bits">' + m[1].split(',').map((b, n) => `<span><small>D${7 - n}</small>${esc(b.trim())}</span>`).join('') + '</div>'); i++; continue; }
+    if ((m = l.match(/^(##|###) (.+)$/))) { o.push(`<h${m[1].length + 1}>${inline(m[2])}</h${m[1].length + 1}>`); i++; continue; }
+    if (l[0] === '|') {
+      const r = []; for (; i < lines.length && lines[i][0] === '|'; i++) r.push(lines[i].replace(/^\||\|\s*$/g, '').split(/(?<!\\)\|/).map(x => x.trim().replace(/\\\|/g, '|')));
+      const head = r[1] && r[1].every(x => /^:?-+:?$/.test(x)); const body = head ? r.slice(2) : r;
+      if (head) body.forEach(x => { if (x.length !== r[0].length) throw Error('表格列数不齐：' + x.join('|')); });
+      o.push(`<div class="tw"><table>${head ? `<thead><tr>${r[0].map(x => `<th>${inline(x)}</th>`).join('')}</tr></thead>` : ''}<tbody>${body.map(x => `<tr>${x.map(y => `<td>${inline(y)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue;
+    }
+    if (/^- /.test(l)) { const b = []; for (; i < lines.length && /^- /.test(lines[i]); i++) b.push(`<li>${inline(lines[i].slice(2))}</li>`); o.push(`<ul>${b.join('')}</ul>`); continue; }
+    if (/^\d+\. /.test(l)) { const b = []; for (; i < lines.length && /^\d+\. /.test(lines[i]); i++) b.push(`<li>${inline(lines[i].replace(/^\d+\. /, ''))}</li>`); o.push(`<ol class="step">${b.join('')}</ol>`); continue; }
+    if (l[0] === '<') { const b = []; for (; i < lines.length && lines[i].trim(); i++) b.push(lines[i]); o.push(b.join('\n').replace('{{DIP}}', () => D.dip())); continue; }
+    const b = []; for (; i < lines.length && lines[i].trim() && !/^(:::|\?\?\?|```|\{\{|##|\||- |\d+\. |<)/.test(lines[i]); i++) b.push(inline(lines[i]));
+    if (!b.length) throw Error('看不懂的行：' + l);
+    o.push(`<p>${b.join('<br>')}</p>`);
+  }
+  return o.join('\n');
+}
+
+const ch = fs.readdirSync(path.join(root, 'src')).filter(f => /^\d\d-.*\.txt$/.test(f)).sort().map(f => {
+  const [h, ...b] = rd('src/' + f).split('\n'); const [id, title, min] = h.split('|');
+  try { return { id, title, min: +min, html: md(b) }; } catch (e) { e.message = f + '：' + e.message; throw e; }
+});
+const nav = ch.map((c, i) => `<li><input type="checkbox" data-done="${c.id}" aria-label="学完：${c.title}"><a href="#${c.id}">${i + 1}. ${c.title}</a>${c.min ? `<small>${c.min} 分</small>` : ''}</li>`).join('');
+const body = ch.map((c, i) => `<section class="ch" id="${c.id}"><h2>${i + 1}. ${c.title}${c.min ? `<small>约 ${c.min} 分钟</small>` : ''}</h2>\n${c.html}\n<label class="done"><input type="checkbox" data-done="${c.id}">这一章学完了${ch[i + 1] ? `<a href="#${ch[i + 1].id}">下一章：${ch[i + 1].title}</a>` : ''}</label></section>`).join('\n\n');
+const html = `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>吉大单片机重修，几小时冲及格</title>
+<meta name="description" content="给零基础的吉林大学单片机正课期末笔试速成：必背一页纸、各题型写法、例题、刷题和模拟卷。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='4' width='16' height='24' rx='2' fill='%230b5b3b'/%3E%3Cpath d='M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5' stroke='%23b8893a' stroke-width='3'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('jlu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="mtop"><b>吉大单片机重修</b><button class="btn" id="menu" aria-expanded="false" aria-controls="side">目录</button></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="目录">
+<b class="t">吉大单片机重修<br>几小时冲及格</b>
+<div class="bar"><i id="bar"></i></div><div class="pct" id="pct">勾选已学完的章节</div>
+<ol>${nav}</ol>
+<div class="tools"><button class="btn" id="theme">切换深浅色</button><button class="btn" data-print>打印一页纸</button></div>
+</nav>
+<main>
+<header class="top">
+<h1>单片机重修，几小时冲及格</h1>
+<p class="lead">按正课期末笔试来准备，从零讲起。每种题都告诉你怎么认、第一步写什么、不会时写什么能拿分。</p>
+</header>
+${body}
+<footer>整理自公开的教学大纲、期末回忆和常见题型，不是官方资料，不保证考题一致。内容有错请到 <a href="https://github.com/0everey/jlu-mcu-pass/issues" target="_blank" rel="noopener">GitHub</a> 指出。</footer>
+</main>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/questions.js"></script>
+<script src="assets/mcs51.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
+`;
+fs.writeFileSync(path.join(root, 'index.html'), html);
+fs.writeFileSync(path.join(root, 'assets/data.js'), '// 由 tools/build.js 生成\nwindow.PINS=' + JSON.stringify(PINS) + ';\nwindow.EXAMPLES=' + JSON.stringify(EX.map(e => ({ ...e, src: e.src || rd(`code/${e.id}.asm`) }))) + ';\n');
+const unused = fs.readdirSync(path.join(root, 'code')).map(f => f.replace(/\.\w+$/, '')).filter(f => !used.has(f));
+console.log(`${ch.length} 章，index.html ${(html.length / 1024).toFixed(0)}K 字符` + (unused.length ? '；没用到的示例：' + unused.join(' ') : ''));
