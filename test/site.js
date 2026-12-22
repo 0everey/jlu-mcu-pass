@@ -7,7 +7,7 @@ let ok = 0, bad = 0; const eq = (n, g, w) => { if (JSON.stringify(g) === JSON.st
 QUIZ.forEach(q => { eq('选项不重复 ' + q.q, new Set(q.o).size, q.o.length); eq('主题存在 ' + q.q, !!TOPICS[q.t], true); if (q.v) eq(q.q, q.v(), q.o[0]); });
 console.log(`题库 ${QUIZ.length} 题，其中 ${QUIZ.filter(q => q.v).length} 题由算式复核`);
 
-const html = rd('index.html'), ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
+const html = rd('51.html'), ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
 [...html.matchAll(/href="#([^"]+)"/g)].forEach(m => eq('站内链接 #' + m[1], ids.has(m[1]), true));
 
 // 正文里的算式

@@ -1,4 +1,5 @@
-// 把 src/*.txt（简化标记）、code/ 里的示例、tools/svg.js 的图拼成 index.html
+// 把正文（简化标记）、code/ 里的示例、tools/svg.js 的图拼成网页
+// stm32/ → index.html 和 offline.html（主页）；src/ → 51.html（备用页）
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), rd = p => fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n');
 const { D, PINS } = require('./svg.js');
@@ -6,7 +7,7 @@ const EX = require('../src/examples.js');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const ASM = 'MOV MOVX MOVC PUSH POP XCH XCHD SWAP ADD ADDC SUBB INC DEC MUL DIV DA ANL ORL XRL CLR CPL SETB RL RLC RR RRC AJMP LJMP SJMP JMP JZ JNZ JC JNC JB JNB JBC CJNE DJNZ ACALL LCALL RET RETI NOP ORG DB DW DS EQU BIT END'.split(' ');
-const CK = 'void unsigned char int long bit sbit sfr code data idata xdata interrupt using if else for while do switch case break return volatile define include'.split(' ');
+const CK = 'void unsigned char int long bit sbit sfr code data idata xdata interrupt using if else for while do switch case break return volatile define include uint8_t uint16_t uint32_t float sizeof'.split(' ');
 function hl(src, lang) {
   const re = lang === 'c' ? /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|(\b0x[0-9A-Fa-f]+\b|\b\d+\b)|(\b[A-Za-z_]\w*\b)/g : /(;[^\n]*)|(#?\b[0-9][0-9A-Fa-f]*[HBD]?\b)|(\b[A-Za-z_]\w*\b)/g;
   let o = '', i = 0;
@@ -18,7 +19,7 @@ function hl(src, lang) {
   return o + esc(src.slice(i));
 }
 const EXIDS = require('../src/examples.js').map(e => e.id);
-const codeBox = (src, lang, title, id) => `<div class="cd"><div class="hd"><span>${inline(title || (lang === 'c' ? 'C51' : '汇编'))}</span><span>${id && lang === 'asm' && EXIDS.includes(id) ? `<button class="btn" data-sim="${id}">单步看它怎么跑</button> ` : ''}<button class="btn" data-copy>复制</button></span></div><pre>${hl(src.replace(/\n+$/, ''), lang)}</pre></div>`;
+const codeBox = (src, lang, title, id) => `<div class="cd"><div class="hd"><span>${inline(title || (lang === 'c' ? 'C 语言' : '汇编'))}</span><span>${id && lang === 'asm' && EXIDS.includes(id) ? `<button class="btn" data-sim="${id}">单步看它怎么跑</button> ` : ''}<button class="btn" data-copy>复制</button></span></div><pre>${hl(src.replace(/\n+$/, ''), lang)}</pre></div>`;
 function inline(s) {
   const keep = []; const k = h => { keep.push(h); return `\u0001${keep.length - 1}\u0002`; };
   s = s.replace(/`([^`]+)`/g, (_, c) => k(`<code>${esc(c)}</code>`)).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => k(`<a href="${u}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`));
@@ -56,8 +57,9 @@ function md(lines) {
   return o.join('\n');
 }
 
-const ch = fs.readdirSync(path.join(root, 'src')).filter(f => /^\d\d-.*\.txt$/.test(f)).sort().map(f => {
-  const [h, ...b] = rd('src/' + f).split('\n'); const [id, title, min] = h.split('|');
+function page(k) {
+const ch = fs.readdirSync(path.join(root, k.dir)).filter(f => /^\d\d-.*\.txt$/.test(f)).sort().map(f => {
+  const [h, ...b] = rd(k.dir + '/' + f).split('\n'); const [id, title, min] = h.split('|');
   try { return { id, title, min: +min, html: md(b) }; } catch (e) { e.message = f + '：' + e.message; throw e; }
 });
 const nav = ch.map((c, i) => `<li><input type="checkbox" data-done="${c.id}" aria-label="学完：${c.title}"><a href="#${c.id}">${i + 1}. ${c.title}</a>${c.min ? `<small>${c.min} 分</small>` : ''}</li>`).join('');
@@ -67,45 +69,61 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>吉大南湖通信工程：单片机重修，几小时冲及格</title>
-<meta name="description" content="给零基础的吉林大学通信工程学院《单片机原理及应用》期末笔试速成：必背一页纸、各题型写法、例题、刷题和模拟卷。">
+<title>${k.title}</title>
+<meta name="description" content="${k.desc}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='4' width='16' height='24' rx='2' fill='%230b5b3b'/%3E%3Cpath d='M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5' stroke='%23b8893a' stroke-width='3'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('jlu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-<div class="mtop"><b>吉大单片机重修</b><button class="btn" id="menu" aria-expanded="false" aria-controls="side">目录</button></div>
+<body data-book="${k.book}">
+<div class="mtop"><b>${k.short}</b><button class="btn" id="menu" aria-expanded="false" aria-controls="side">目录</button></div>
 <div class="layout">
 <nav class="side" id="side" aria-label="目录">
-<b class="t">吉大单片机重修<br>几小时冲及格</b>
+<b class="t">${k.side}</b>
 <div class="bar"><i id="bar"></i></div><div class="pct" id="pct">勾选已学完的章节</div>
 <ol>${nav}</ol>
 <div class="tools"><button class="btn" id="theme">切换深浅色</button><button class="btn" data-print>打印一页纸</button></div>
 </nav>
 <main>
 <header class="top">
-<h1>单片机重修，几小时冲及格</h1>
-<p class="lead">给吉大南湖校区通信工程本科的《单片机原理及应用》，按期末笔试准备，从零讲起。每种题都告诉你怎么认、第一步写什么、不会时写什么能拿分。</p>
+<h1>${k.h1}</h1>
+<p class="lead">${k.lead}</p>
 </header>
 ${body}
-<footer>整理自公开的教学大纲、期末回忆和常见题型，不是官方资料，不保证考题一致。内容有错请到 <a href="https://github.com/0everey/jlu-mcu-pass/issues" target="_blank" rel="noopener">GitHub</a> 指出。</footer>
+<footer>${k.foot}内容有错请到 <a href="https://github.com/0everey/jlu-mcu-pass/issues" target="_blank" rel="noopener">GitHub</a> 指出。</footer>
 </main>
 </div>
-<script src="assets/data.js"></script>
-<script src="assets/questions.js"></script>
-<script src="assets/mcs51.js"></script>
-<script src="assets/app.js"></script>
+${k.js.map(j => `<script src="assets/${j}.js"></script>`).join('\n')}
 </body>
 </html>
 `;
-fs.writeFileSync(path.join(root, 'index.html'), html);
+fs.writeFileSync(path.join(root, k.out), html);
+console.log(`${k.out}：${ch.length} 章，${(html.length / 1024).toFixed(0)}K 字符`);
+return html;
+}
+
+const stm = page({
+  dir: 'stm32', out: 'index.html', book: 'stm32', js: ['questions32', 'app', 'app32'],
+  title: '吉大单片机重修：STM32 期末速成', desc: '给零基础的吉林大学通信工程本科生：STM32、CubeMX、HAL 库期末笔试速成。按复习题讲选择、问答、代码注释和时钟树，带刷题和模拟卷。',
+  short: '单片机重修·STM32', side: '单片机重修<br>STM32 速成', h1: '单片机重修，几小时冲及格',
+  lead: '给吉大南湖校区通信工程本科的《单片机原理及其应用》，按《单片机复习题2》准备，考的是 STM32。从零讲起，每种题都告诉你写什么能拿分。',
+  foot: '按学生手里的复习题整理，不是官方资料，不保证考题一致。'
+});
+page({
+  dir: 'src', out: '51.html', book: '51', js: ['data', 'questions', 'mcs51', 'app', 'app51'],
+  title: '备用页：51 单片机期末速成', desc: '8051 单片机期末笔试速成：必背一页纸、各题型写法、例题、刷题和模拟卷。',
+  short: '备用页·51 单片机', side: '备用页<br>51 单片机', h1: '备用页：51 单片机',
+  lead: '<strong>先确认你考不考这个。</strong>手里的《单片机复习题2》考的是 STM32，一道 51 的题都没有，请先看 <a href="index.html">STM32 主页</a>。老师明确说考 51，才需要看这一页。',
+  foot: '整理自公开的教学大纲、期末回忆和常见题型，不是官方资料，不保证考题一致。'
+});
 fs.writeFileSync(path.join(root, 'assets/data.js'), '// 由 tools/build.js 生成\nwindow.PINS=' + JSON.stringify(PINS) + ';\nwindow.EXAMPLES=' + JSON.stringify(EX.map(e => ({ ...e, src: e.src || rd(`code/${e.id}.asm`) }))) + ';\n');
-// 单文件版：样式和脚本全部写进一个 html，断网双击也能打开
+// 单文件版：样式和脚本全部写进一个 html，断网双击也能打开；备用页指到线上
 const asset = p => fs.readFileSync(path.join(root, p), 'utf8');
-const offline = html
+const offline = stm
   .replace(/<link rel="stylesheet" href="([^"]+)">/, (_, p) => '<style>\n' + asset(p) + '</style>')
-  .replace(/<script src="([^"]+)"><\/script>/g, (_, p) => '<script>\n' + asset(p).replace(/<\/script/gi, '<\\/script') + '</script>');
+  .replace(/<script src="([^"]+)"><\/script>/g, (_, p) => '<script>\n' + asset(p).replace(/<\/script/gi, '<\\/script') + '</script>')
+  .replace(/href="51\.html"/g, 'href="https://0everey.github.io/jlu-mcu-pass/51.html" target="_blank" rel="noopener"');
 if (/(src|href)="assets\//.test(offline)) throw Error('单文件版还有外部资源');
 fs.writeFileSync(path.join(root, 'offline.html'), offline);
 const unused = fs.readdirSync(path.join(root, 'code')).map(f => f.replace(/\.\w+$/, '')).filter(f => !used.has(f));
-console.log(`${ch.length} 章，index.html ${(html.length / 1024).toFixed(0)}K 字符` + (unused.length ? '；没用到的示例：' + unused.join(' ') : ''));
+if (unused.length) console.log('没用到的示例：' + unused.join(' '));

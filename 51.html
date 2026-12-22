@@ -1,0 +1,1506 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>备用页：51 单片机期末速成</title>
+<meta name="description" content="8051 单片机期末笔试速成：必背一页纸、各题型写法、例题、刷题和模拟卷。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='4' width='16' height='24' rx='2' fill='%230b5b3b'/%3E%3Cpath d='M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5' stroke='%23b8893a' stroke-width='3'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('jlu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-book="51">
+<div class="mtop"><b>备用页·51 单片机</b><button class="btn" id="menu" aria-expanded="false" aria-controls="side">目录</button></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="目录">
+<b class="t">备用页<br>51 单片机</b>
+<div class="bar"><i id="bar"></i></div><div class="pct" id="pct">勾选已学完的章节</div>
+<ol><li><input type="checkbox" data-done="start" aria-label="学完：先看这里：时间怎么花"><a href="#start">1. 先看这里：时间怎么花</a><small>10 分</small></li><li><input type="checkbox" data-done="basic" aria-label="学完：零基础入门"><a href="#basic">2. 零基础入门</a><small>45 分</small></li><li><input type="checkbox" data-done="sheet" aria-label="学完：必背一页纸"><a href="#sheet">3. 必背一页纸</a><small>45 分</small></li><li><input type="checkbox" data-done="choice" aria-label="学完：选择、填空、判断"><a href="#choice">4. 选择、填空、判断</a><small>40 分</small></li><li><input type="checkbox" data-done="short" aria-label="学完：简答题背诵版"><a href="#short">5. 简答题背诵版</a><small>45 分</small></li><li><input type="checkbox" data-done="read" aria-label="学完：读程序和指令题"><a href="#read">6. 读程序和指令题</a><small>35 分</small></li><li><input type="checkbox" data-done="calc" aria-label="学完：计算题"><a href="#calc">7. 计算题</a><small>45 分</small></li><li><input type="checkbox" data-done="wire" aria-label="学完：接口画图题"><a href="#wire">8. 接口画图题</a><small>35 分</small></li><li><input type="checkbox" data-done="asm" aria-label="学完：编程题：汇编"><a href="#asm">9. 编程题：汇编</a><small>50 分</small></li><li><input type="checkbox" data-done="c51" aria-label="学完：编程题：C51"><a href="#c51">10. 编程题：C51</a><small>50 分</small></li><li><input type="checkbox" data-done="quiz" aria-label="学完：刷题自测"><a href="#quiz">11. 刷题自测</a><small>40 分</small></li><li><input type="checkbox" data-done="mock" aria-label="学完：两套模拟卷"><a href="#mock">12. 两套模拟卷</a><small>60 分</small></li><li><input type="checkbox" data-done="exam" aria-label="学完：考场策略"><a href="#exam">13. 考场策略</a><small>10 分</small></li><li><input type="checkbox" data-done="source" aria-label="学完：内容从哪来，可信到什么程度"><a href="#source">14. 内容从哪来，可信到什么程度</a></li></ol>
+<div class="tools"><button class="btn" id="theme">切换深浅色</button><button class="btn" data-print>打印一页纸</button></div>
+</nav>
+<main>
+<header class="top">
+<h1>备用页：51 单片机</h1>
+<p class="lead"><strong>先确认你考不考这个。</strong>手里的《单片机复习题2》考的是 STM32，一道 51 的题都没有，请先看 <a href="index.html">STM32 主页</a>。老师明确说考 51，才需要看这一页。</p>
+</header>
+<section class="ch" id="start"><h2>1. 先看这里：时间怎么花<small>约 10 分钟</small></h2>
+<div class="box must"><b>现在就做三件事</b><ol class="step"><li>打开课程群、教学平台或课本封面，确认四件事：<strong>考汇编还是 C51</strong>、<strong>有没有 ARM 或 STM32</strong>、<strong>开卷还是闭卷</strong>、<strong>用哪本教材</strong>。</li><li>找老师划的重点、往年卷、课后作业。有的话，那些优先级高于本页。</li><li>按下面的时间表开始，学完一章就打个勾，进度会自动记住。</li></ol></div>
+<h3>南湖校区通信工程，先看这段</h3>
+<p>这页按<strong>通信工程学院本科正课《单片机原理及应用》</strong>准备，主角就是 51 单片机。它和《微机原理与接口技术》是两门课，<strong>别拿 8086 的资料来背</strong>。</p>
+<div class="tw"><table><thead><tr><th>先后</th><th>学什么</th><th>在哪</th></tr></thead><tbody><tr><td>必学</td><td>存储器、指令、中断、定时器、串口</td><td>第 2～7 章</td></tr><tr><td>必学</td><td>存储器扩展、8255、键盘、数码管、A/D</td><td>第 8 章和第 5 章“接口类”</td></tr><tr><td>必学</td><td>定时器中断程序，能默写</td><td>第 9 或第 10 章</td></tr><tr><td>选看</td><td>嵌入式概念、ARM</td><td>第 5 章“嵌入式系统基础”</td></tr><tr><td>先跳过</td><td>电机、温控、点阵屏</td><td>老师讲过再看</td></tr></tbody></table></div>
+<p>前三行的范围，参考的是吉大仪电学院同名课程《单片机原理及应用》的公开大纲（2011 年）。你们学院自己的大纲没有查到，<strong>老师划的范围和这张表不一样时，听老师的</strong>。</p>
+<p>选看那一行别直接扔：学院官网现在把课名写成《单片机原理与嵌入式系统》。课件里有嵌入式或 ARM，就花二十分钟背那一组。</p>
+<p><strong>汇编还是 C51</strong>：老师上课写哪种就练哪种。实在问不到，就两种各背一个定时器中断程序，大题先练 C51（学过 C 语言的话上手快）。指令题和读程序题考的是汇编，第 6 章不能省。两边都有依据：仪电的旧大纲以汇编为主，你们学院 2022 级的 CAN 生产实习用 89C52 加 C 语言。</p>
+<div class="box trap"><b>网上的“吉大单片机期末题”别照单全收</b><p>搜得到的 2021-2022 回忆题考步进电机、点阵屏、温控和 PID。这些和<strong>计算机学院</strong>《单片机控制与应用》的实验项目几乎一一对应，多半不是你们学院的卷子。本页把这类内容标成了“先跳过”，你们老师讲过再看。</p></div>
+<h3>时间表</h3>
+<div class="seg" role="group" aria-label="选择时间表"><button aria-pressed="true" data-plan="6">有 6 小时</button><button aria-pressed="false" data-plan="3">只有 3 小时</button><button aria-pressed="false" data-plan="1">只有 1 小时</button></div>
+<div data-planbox="6"><table class="plan"><tbody>
+<tr><td>0:00–0:45</td><td>第 2 章，零基础入门。看懂就行，不用背</td></tr>
+<tr><td>0:45–1:30</td><td>第 3 章，必背一页纸。照着抄一遍，再盖住默一遍</td></tr>
+<tr><td>1:30–2:10</td><td>第 4 章，选择、填空、判断</td></tr>
+<tr><td>2:10–2:50</td><td>第 5 章，简答题。先背“高频”十题，再看“51 基础类”</td></tr>
+<tr><td>2:50–3:50</td><td>第 6、7 章，读程序和计算题。套路最固定，练会了最稳</td></tr>
+<tr><td>3:50–4:20</td><td>第 8 章，画图题。亲手画三张图</td></tr>
+<tr><td>4:20–5:10</td><td>第 9 或第 10 章，汇编和 C51 二选一。默写五个模板</td></tr>
+<tr><td>5:10–6:00</td><td>第 11、12 章，刷题加一套模拟卷，错的回头补</td></tr>
+</tbody></table></div>
+<div data-planbox="3"><table class="plan"><tbody>
+<tr><td>0:00–0:25</td><td>第 2 章只看“进制”“存储器”“一条指令怎么读”</td></tr>
+<tr><td>0:25–1:00</td><td>第 3 章，必背一页纸</td></tr>
+<tr><td>1:00–1:30</td><td>第 7 章，定时初值、波特率、地址范围</td></tr>
+<tr><td>1:30–2:00</td><td>第 5 章“高频”十题</td></tr>
+<tr><td>2:00–2:40</td><td>第 9 或第 10 章，默写定时器和串口模板</td></tr>
+<tr><td>2:40–3:00</td><td>第 11 章刷 20 题，看第 13 章考场写法</td></tr>
+</tbody></table></div>
+<div data-planbox="1"><table class="plan"><tbody>
+<tr><td>0:00–0:25</td><td>第 3 章，必背一页纸，抄一遍</td></tr>
+<tr><td>0:25–0:40</td><td>第 7 章，只看定时器初值和波特率两道例题</td></tr>
+<tr><td>0:40–0:50</td><td>第 9 章或第 10 章，只背定时器中断模板</td></tr>
+<tr><td>0:50–1:00</td><td>第 13 章，不会写时怎么拿步骤分</td></tr>
+</tbody></table></div>
+<h3>及格线怎么凑</h3>
+<p>没有查到通信工程学院公开的分值。下面按国内常见单片机卷的结构<strong>估算</strong>，只用来帮你决定先学什么：</p>
+<div class="tw"><table><thead><tr><th>题型</th><th>常见分值</th><th>学完本页争取</th><th>靠什么</th></tr></thead><tbody><tr><td>选择、填空、判断</td><td>30～40</td><td>20～26</td><td>必背一页纸＋刷题</td></tr><tr><td>简答</td><td>15～20</td><td>11～14</td><td>背关键词</td></tr><tr><td>读程序、计算</td><td>15～20</td><td>11～14</td><td>固定步骤</td></tr><tr><td>接口画图</td><td>10～15</td><td>6～9</td><td>一张万能扩展图</td></tr><tr><td>编程</td><td>15～25</td><td>8～13</td><td>默写初始化＋写注释</td></tr><tr><td>合计</td><td>100 左右</td><td><strong>56～76</strong></td><td></td></tr></tbody></table></div>
+<div class="box trap"><b>说实话</b><p>这页能让你把力气花在最容易拿分的地方，但没法保证及格：我不知道今年的题，也不知道重修的平时分怎么算。按表学完后，用第 12 章模拟卷给自己打分，<strong>到 70 分再放心</strong>，不到就补错的那几类。</p></div>
+<label class="done"><input type="checkbox" data-done="start">这一章学完了<a href="#basic">下一章：零基础入门</a></label></section>
+
+<section class="ch" id="basic"><h2>2. 零基础入门<small>约 45 分钟</small></h2>
+<p>目标是看得懂后面的话。不用背，读懂一遍就往下走。</p>
+<h3>单片机是什么</h3>
+<p>一块芯片里装了一台小电脑：CPU（干活的）、ROM（放程序，断电不丢）、RAM（放临时数据，断电就没）、I/O 口（和外面接线的引脚）、定时器、串口、中断系统。</p>
+<p>我们考的是 <strong>MCS-51 系列</strong>，常写作 8051、80C51、89C51、STC89C52，用法基本一样。</p>
+<p>它做的事只有一件：<strong>从程序存储器里取一条指令，执行，再取下一条</strong>，一直到断电。</p>
+<h3>进制：先把这个弄熟</h3>
+<p>单片机里只有 0 和 1。4 个二进制位正好写成 1 个十六进制字，所以书上到处是十六进制。</p>
+<ul><li>1 <strong>位</strong>（bit）＝一个 0 或 1</li><li>1 <strong>字节</strong>（Byte）＝8 位，能表示 0～255，也就是 <code>00H</code>～<code>FFH</code></li><li>末尾 <code>H</code> 是十六进制，<code>B</code> 是二进制，没有字母是十进制。C 语言里 <code>0x3C</code> 就是 <code>3CH</code></li></ul>
+<div class="tw"><table><thead><tr><th>十进制</th><th>二进制</th><th>十六进制</th><th>十进制</th><th>二进制</th><th>十六进制</th></tr></thead><tbody><tr><td>0</td><td>0000</td><td>0</td><td>8</td><td>1000</td><td>8</td></tr><tr><td>1</td><td>0001</td><td>1</td><td>9</td><td>1001</td><td>9</td></tr><tr><td>2</td><td>0010</td><td>2</td><td>10</td><td>1010</td><td>A</td></tr><tr><td>3</td><td>0011</td><td>3</td><td>11</td><td>1011</td><td>B</td></tr><tr><td>4</td><td>0100</td><td>4</td><td>12</td><td>1100</td><td>C</td></tr><tr><td>5</td><td>0101</td><td>5</td><td>13</td><td>1101</td><td>D</td></tr><tr><td>6</td><td>0110</td><td>6</td><td>14</td><td>1110</td><td>E</td></tr><tr><td>7</td><td>0111</td><td>7</td><td>15</td><td>1111</td><td>F</td></tr></tbody></table></div>
+<p><strong>二进制和十六进制</strong>：从右往左每 4 位一组，查表。<code>1011 0100B</code> ＝ <code>B4H</code>。</p>
+<p><strong>十六进制变十进制</strong>：<code>B4H</code> ＝ 11×16＋4 ＝ 180。四位的 <code>3CB0H</code> ＝ 3×4096＋12×256＋11×16＋0 ＝ 15536。</p>
+<p><strong>十进制变十六进制</strong>：不断除以 16，余数从下往上写。180÷16＝11 余 4，11 就是 B，所以是 <code>B4H</code>。</p>
+<div class="box trap"><b>坑：字母开头要补 0</b><p>汇编里 <code>A</code> 到 <code>F</code> 开头的十六进制数前面必须加 0，写 <code>#0FEH</code>，不能写 <code>#FEH</code>。编程题里漏了会扣分。</p></div>
+<h4>负数：补码</h4>
+<p>8 位有符号数用最高位表示正负：最高位 0 是正，1 是负。负数写法是<strong>绝对值按位取反再加 1</strong>。</p>
+<p>例：−5。5 是 <code>0000 0101</code>，取反 <code>1111 1010</code>，加 1 得 <code>1111 1011</code>，也就是 <code>FBH</code>。</p>
+<p>更快的算法：256−5＝251＝<code>FBH</code>。8 位有符号数范围是 −128～+127。</p>
+<h4>BCD 码</h4>
+<p>用 4 位二进制表示一个十进制数字，<code>86</code> 的 BCD 码就写成 <code>1000 0110B</code>，即 <code>86H</code>。一个字节放两个数字叫压缩 BCD 码。</p>
+<div class="tool" id="t-base"><h4>进制换算，顺手核对答案</h4><div class="row"><label>十进制<input type="text" inputmode="numeric" data-b="10" value="180"></label><label>十六进制<input type="text" data-b="16" value="B4"></label><label>二进制<input type="text" data-b="2" value="10110100"></label></div><div class="out" aria-live="polite"></div></div>
+<h3>40 个引脚</h3>
+<p>不用全背，先认四类。点引脚看用途。</p>
+<div class="dipw">
+<svg class="dip" viewBox="0 0 400 530" aria-label="80C51 引脚图"><rect class="body" x="120" y="10" width="160" height="510" rx="4"/><path class="notch" d="M185 10a15 15 0 0 0 30 0"/><text x="200" y="262" text-anchor="middle" class="big">80C51</text><text x="200" y="284" text-anchor="middle" class="big2">40 脚双列直插</text><g class="pin io" data-pin="0" tabindex="0" role="button" aria-label="第 1 脚 P1.0"><rect class="hit" x="0" y="15" width="120" height="24"/><rect class="leg" x="100" y="21" width="20" height="12"/><text x="94" y="31" text-anchor="end">P1.0</text><text x="127" y="31" text-anchor="start" class="num">1</text></g><g class="pin io" data-pin="1" tabindex="0" role="button" aria-label="第 2 脚 P1.1"><rect class="hit" x="0" y="40" width="120" height="24"/><rect class="leg" x="100" y="46" width="20" height="12"/><text x="94" y="56" text-anchor="end">P1.1</text><text x="127" y="56" text-anchor="start" class="num">2</text></g><g class="pin io" data-pin="2" tabindex="0" role="button" aria-label="第 3 脚 P1.2"><rect class="hit" x="0" y="65" width="120" height="24"/><rect class="leg" x="100" y="71" width="20" height="12"/><text x="94" y="81" text-anchor="end">P1.2</text><text x="127" y="81" text-anchor="start" class="num">3</text></g><g class="pin io" data-pin="3" tabindex="0" role="button" aria-label="第 4 脚 P1.3"><rect class="hit" x="0" y="90" width="120" height="24"/><rect class="leg" x="100" y="96" width="20" height="12"/><text x="94" y="106" text-anchor="end">P1.3</text><text x="127" y="106" text-anchor="start" class="num">4</text></g><g class="pin io" data-pin="4" tabindex="0" role="button" aria-label="第 5 脚 P1.4"><rect class="hit" x="0" y="115" width="120" height="24"/><rect class="leg" x="100" y="121" width="20" height="12"/><text x="94" y="131" text-anchor="end">P1.4</text><text x="127" y="131" text-anchor="start" class="num">5</text></g><g class="pin io" data-pin="5" tabindex="0" role="button" aria-label="第 6 脚 P1.5"><rect class="hit" x="0" y="140" width="120" height="24"/><rect class="leg" x="100" y="146" width="20" height="12"/><text x="94" y="156" text-anchor="end">P1.5</text><text x="127" y="156" text-anchor="start" class="num">6</text></g><g class="pin io" data-pin="6" tabindex="0" role="button" aria-label="第 7 脚 P1.6"><rect class="hit" x="0" y="165" width="120" height="24"/><rect class="leg" x="100" y="171" width="20" height="12"/><text x="94" y="181" text-anchor="end">P1.6</text><text x="127" y="181" text-anchor="start" class="num">7</text></g><g class="pin io" data-pin="7" tabindex="0" role="button" aria-label="第 8 脚 P1.7"><rect class="hit" x="0" y="190" width="120" height="24"/><rect class="leg" x="100" y="196" width="20" height="12"/><text x="94" y="206" text-anchor="end">P1.7</text><text x="127" y="206" text-anchor="start" class="num">8</text></g><g class="pin ctl" data-pin="8" tabindex="0" role="button" aria-label="第 9 脚 RST"><rect class="hit" x="0" y="215" width="120" height="24"/><rect class="leg" x="100" y="221" width="20" height="12"/><text x="94" y="231" text-anchor="end">RST</text><text x="127" y="231" text-anchor="start" class="num">9</text></g><g class="pin fn" data-pin="9" tabindex="0" role="button" aria-label="第 10 脚 P3.0 RXD"><rect class="hit" x="0" y="240" width="120" height="24"/><rect class="leg" x="100" y="246" width="20" height="12"/><text x="94" y="256" text-anchor="end">P3.0 RXD</text><text x="127" y="256" text-anchor="start" class="num">10</text></g><g class="pin fn" data-pin="10" tabindex="0" role="button" aria-label="第 11 脚 P3.1 TXD"><rect class="hit" x="0" y="265" width="120" height="24"/><rect class="leg" x="100" y="271" width="20" height="12"/><text x="94" y="281" text-anchor="end">P3.1 TXD</text><text x="127" y="281" text-anchor="start" class="num">11</text></g><g class="pin fn" data-pin="11" tabindex="0" role="button" aria-label="第 12 脚 P3.2 INT0"><rect class="hit" x="0" y="290" width="120" height="24"/><rect class="leg" x="100" y="296" width="20" height="12"/><text x="94" y="306" text-anchor="end">P3.2 INT0</text><text x="127" y="306" text-anchor="start" class="num">12</text></g><g class="pin fn" data-pin="12" tabindex="0" role="button" aria-label="第 13 脚 P3.3 INT1"><rect class="hit" x="0" y="315" width="120" height="24"/><rect class="leg" x="100" y="321" width="20" height="12"/><text x="94" y="331" text-anchor="end">P3.3 INT1</text><text x="127" y="331" text-anchor="start" class="num">13</text></g><g class="pin fn" data-pin="13" tabindex="0" role="button" aria-label="第 14 脚 P3.4 T0"><rect class="hit" x="0" y="340" width="120" height="24"/><rect class="leg" x="100" y="346" width="20" height="12"/><text x="94" y="356" text-anchor="end">P3.4 T0</text><text x="127" y="356" text-anchor="start" class="num">14</text></g><g class="pin fn" data-pin="14" tabindex="0" role="button" aria-label="第 15 脚 P3.5 T1"><rect class="hit" x="0" y="365" width="120" height="24"/><rect class="leg" x="100" y="371" width="20" height="12"/><text x="94" y="381" text-anchor="end">P3.5 T1</text><text x="127" y="381" text-anchor="start" class="num">15</text></g><g class="pin fn" data-pin="15" tabindex="0" role="button" aria-label="第 16 脚 P3.6 WR"><rect class="hit" x="0" y="390" width="120" height="24"/><rect class="leg" x="100" y="396" width="20" height="12"/><text x="94" y="406" text-anchor="end">P3.6 WR</text><text x="127" y="406" text-anchor="start" class="num">16</text></g><g class="pin fn" data-pin="16" tabindex="0" role="button" aria-label="第 17 脚 P3.7 RD"><rect class="hit" x="0" y="415" width="120" height="24"/><rect class="leg" x="100" y="421" width="20" height="12"/><text x="94" y="431" text-anchor="end">P3.7 RD</text><text x="127" y="431" text-anchor="start" class="num">17</text></g><g class="pin ctl" data-pin="17" tabindex="0" role="button" aria-label="第 18 脚 XTAL2"><rect class="hit" x="0" y="440" width="120" height="24"/><rect class="leg" x="100" y="446" width="20" height="12"/><text x="94" y="456" text-anchor="end">XTAL2</text><text x="127" y="456" text-anchor="start" class="num">18</text></g><g class="pin ctl" data-pin="18" tabindex="0" role="button" aria-label="第 19 脚 XTAL1"><rect class="hit" x="0" y="465" width="120" height="24"/><rect class="leg" x="100" y="471" width="20" height="12"/><text x="94" y="481" text-anchor="end">XTAL1</text><text x="127" y="481" text-anchor="start" class="num">19</text></g><g class="pin pw" data-pin="19" tabindex="0" role="button" aria-label="第 20 脚 GND"><rect class="hit" x="0" y="490" width="120" height="24"/><rect class="leg" x="100" y="496" width="20" height="12"/><text x="94" y="506" text-anchor="end">GND</text><text x="127" y="506" text-anchor="start" class="num">20</text></g><g class="pin bus" data-pin="20" tabindex="0" role="button" aria-label="第 21 脚 P2.0"><rect class="hit" x="280" y="490" width="120" height="24"/><rect class="leg" x="280" y="496" width="20" height="12"/><text x="306" y="506" text-anchor="start">P2.0</text><text x="273" y="506" text-anchor="end" class="num">21</text></g><g class="pin bus" data-pin="21" tabindex="0" role="button" aria-label="第 22 脚 P2.1"><rect class="hit" x="280" y="465" width="120" height="24"/><rect class="leg" x="280" y="471" width="20" height="12"/><text x="306" y="481" text-anchor="start">P2.1</text><text x="273" y="481" text-anchor="end" class="num">22</text></g><g class="pin bus" data-pin="22" tabindex="0" role="button" aria-label="第 23 脚 P2.2"><rect class="hit" x="280" y="440" width="120" height="24"/><rect class="leg" x="280" y="446" width="20" height="12"/><text x="306" y="456" text-anchor="start">P2.2</text><text x="273" y="456" text-anchor="end" class="num">23</text></g><g class="pin bus" data-pin="23" tabindex="0" role="button" aria-label="第 24 脚 P2.3"><rect class="hit" x="280" y="415" width="120" height="24"/><rect class="leg" x="280" y="421" width="20" height="12"/><text x="306" y="431" text-anchor="start">P2.3</text><text x="273" y="431" text-anchor="end" class="num">24</text></g><g class="pin bus" data-pin="24" tabindex="0" role="button" aria-label="第 25 脚 P2.4"><rect class="hit" x="280" y="390" width="120" height="24"/><rect class="leg" x="280" y="396" width="20" height="12"/><text x="306" y="406" text-anchor="start">P2.4</text><text x="273" y="406" text-anchor="end" class="num">25</text></g><g class="pin bus" data-pin="25" tabindex="0" role="button" aria-label="第 26 脚 P2.5"><rect class="hit" x="280" y="365" width="120" height="24"/><rect class="leg" x="280" y="371" width="20" height="12"/><text x="306" y="381" text-anchor="start">P2.5</text><text x="273" y="381" text-anchor="end" class="num">26</text></g><g class="pin bus" data-pin="26" tabindex="0" role="button" aria-label="第 27 脚 P2.6"><rect class="hit" x="280" y="340" width="120" height="24"/><rect class="leg" x="280" y="346" width="20" height="12"/><text x="306" y="356" text-anchor="start">P2.6</text><text x="273" y="356" text-anchor="end" class="num">27</text></g><g class="pin bus" data-pin="27" tabindex="0" role="button" aria-label="第 28 脚 P2.7"><rect class="hit" x="280" y="315" width="120" height="24"/><rect class="leg" x="280" y="321" width="20" height="12"/><text x="306" y="331" text-anchor="start">P2.7</text><text x="273" y="331" text-anchor="end" class="num">28</text></g><g class="pin ctl" data-pin="28" tabindex="0" role="button" aria-label="第 29 脚 PSEN"><rect class="hit" x="280" y="290" width="120" height="24"/><rect class="leg" x="280" y="296" width="20" height="12"/><text x="306" y="306" text-anchor="start">PSEN</text><text x="273" y="306" text-anchor="end" class="num">29</text></g><g class="pin ctl" data-pin="29" tabindex="0" role="button" aria-label="第 30 脚 ALE"><rect class="hit" x="280" y="265" width="120" height="24"/><rect class="leg" x="280" y="271" width="20" height="12"/><text x="306" y="281" text-anchor="start">ALE</text><text x="273" y="281" text-anchor="end" class="num">30</text></g><g class="pin ctl" data-pin="30" tabindex="0" role="button" aria-label="第 31 脚 EA"><rect class="hit" x="280" y="240" width="120" height="24"/><rect class="leg" x="280" y="246" width="20" height="12"/><text x="306" y="256" text-anchor="start">EA</text><text x="273" y="256" text-anchor="end" class="num">31</text></g><g class="pin bus" data-pin="31" tabindex="0" role="button" aria-label="第 32 脚 P0.7"><rect class="hit" x="280" y="215" width="120" height="24"/><rect class="leg" x="280" y="221" width="20" height="12"/><text x="306" y="231" text-anchor="start">P0.7</text><text x="273" y="231" text-anchor="end" class="num">32</text></g><g class="pin bus" data-pin="32" tabindex="0" role="button" aria-label="第 33 脚 P0.6"><rect class="hit" x="280" y="190" width="120" height="24"/><rect class="leg" x="280" y="196" width="20" height="12"/><text x="306" y="206" text-anchor="start">P0.6</text><text x="273" y="206" text-anchor="end" class="num">33</text></g><g class="pin bus" data-pin="33" tabindex="0" role="button" aria-label="第 34 脚 P0.5"><rect class="hit" x="280" y="165" width="120" height="24"/><rect class="leg" x="280" y="171" width="20" height="12"/><text x="306" y="181" text-anchor="start">P0.5</text><text x="273" y="181" text-anchor="end" class="num">34</text></g><g class="pin bus" data-pin="34" tabindex="0" role="button" aria-label="第 35 脚 P0.4"><rect class="hit" x="280" y="140" width="120" height="24"/><rect class="leg" x="280" y="146" width="20" height="12"/><text x="306" y="156" text-anchor="start">P0.4</text><text x="273" y="156" text-anchor="end" class="num">35</text></g><g class="pin bus" data-pin="35" tabindex="0" role="button" aria-label="第 36 脚 P0.3"><rect class="hit" x="280" y="115" width="120" height="24"/><rect class="leg" x="280" y="121" width="20" height="12"/><text x="306" y="131" text-anchor="start">P0.3</text><text x="273" y="131" text-anchor="end" class="num">36</text></g><g class="pin bus" data-pin="36" tabindex="0" role="button" aria-label="第 37 脚 P0.2"><rect class="hit" x="280" y="90" width="120" height="24"/><rect class="leg" x="280" y="96" width="20" height="12"/><text x="306" y="106" text-anchor="start">P0.2</text><text x="273" y="106" text-anchor="end" class="num">37</text></g><g class="pin bus" data-pin="37" tabindex="0" role="button" aria-label="第 38 脚 P0.1"><rect class="hit" x="280" y="65" width="120" height="24"/><rect class="leg" x="280" y="71" width="20" height="12"/><text x="306" y="81" text-anchor="start">P0.1</text><text x="273" y="81" text-anchor="end" class="num">38</text></g><g class="pin bus" data-pin="38" tabindex="0" role="button" aria-label="第 39 脚 P0.0"><rect class="hit" x="280" y="40" width="120" height="24"/><rect class="leg" x="280" y="46" width="20" height="12"/><text x="306" y="56" text-anchor="start">P0.0</text><text x="273" y="56" text-anchor="end" class="num">39</text></g><g class="pin pw" data-pin="39" tabindex="0" role="button" aria-label="第 40 脚 VCC"><rect class="hit" x="280" y="15" width="120" height="24"/><rect class="leg" x="280" y="21" width="20" height="12"/><text x="306" y="31" text-anchor="start">VCC</text><text x="273" y="31" text-anchor="end" class="num">40</text></g></svg>
+<div class="pinfo" id="pinfo" aria-live="polite"><b>点一个引脚</b>铜色是普通 I/O，橙色有第二功能，绿色在扩展时当总线，红色是控制脚，灰色是电源。</div>
+</div>
+<div class="box must"><b>四个口的分工</b><ul><li><strong>P0</strong>：扩展时分时送低 8 位地址和数据；当普通口用要<strong>外接上拉电阻</strong>。</li><li><strong>P1</strong>：普通 I/O，没有第二功能（指 8051）。</li><li><strong>P2</strong>：扩展时送高 8 位地址。</li><li><strong>P3</strong>：每个脚都有第二功能：串口、外部中断、计数输入、读写信号。</li></ul></div>
+<h3>存储器：三块地，三种说法</h3>
+<p>这是全课最容易混的地方，也几乎必考。</p>
+<figure><div class="fw"><svg class="cir" viewBox="0 0 720 380" role="img" aria-label="51 单片机存储器分布图：程序存储器、片内 RAM、特殊功能寄存器、片外 RAM"><text x="120" y="24" text-anchor="middle" class="nm">程序存储器 ROM</text><text x="120" y="42" text-anchor="middle" class="sm">用 MOVC 读</text><rect class="mem " x="60" y="55" width="120" height="200"/><text x="120" y="152" text-anchor="middle" class="nm">片外 ROM</text><text x="120" y="170" text-anchor="middle" class="sm">EA=1：1000H 起</text><rect class="mem hot" x="60" y="255" width="120" height="80"/><text x="120" y="292" text-anchor="middle" class="nm">片内 4KB</text><text x="120" y="310" text-anchor="middle" class="sm">EA=1 时用</text><text x="54" y="66" text-anchor="end" class="no">FFFFH</text><text x="54" y="252" text-anchor="end" class="no">1000H</text><text x="54" y="268" text-anchor="end" class="no">0FFFH</text><text x="54" y="335" text-anchor="end" class="no">0000H</text><text x="370" y="24" text-anchor="middle" class="nm">片内数据存储器</text><text x="370" y="42" text-anchor="middle" class="sm">用 MOV 访问</text><rect class="mem hot" x="280" y="55" width="180" height="90"/><text x="370" y="97" text-anchor="middle" class="nm">SFR 特殊功能寄存器</text><text x="370" y="115" text-anchor="middle" class="sm">只能直接寻址</text><rect class="mem " x="280" y="145" width="180" height="80"/><text x="370" y="182" text-anchor="middle" class="nm">用户区 80 字节</text><text x="370" y="200" text-anchor="middle" class="sm">数据、堆栈</text><rect class="mem hot" x="280" y="225" width="180" height="50"/><text x="370" y="247" text-anchor="middle" class="nm">位寻址区 16 字节</text><text x="370" y="265" text-anchor="middle" class="sm">位地址 00H~7FH</text><rect class="mem " x="280" y="275" width="180" height="60"/><text x="370" y="302" text-anchor="middle" class="nm">4 组 R0~R7</text><text x="370" y="320" text-anchor="middle" class="sm">每组 8 字节</text><text x="274" y="66" text-anchor="end" class="no">FFH</text><text x="274" y="143" text-anchor="end" class="no">80H</text><text x="274" y="158" text-anchor="end" class="no">7FH</text><text x="274" y="223" text-anchor="end" class="no">30H</text><text x="274" y="238" text-anchor="end" class="no">2FH</text><text x="274" y="273" text-anchor="end" class="no">20H</text><text x="274" y="288" text-anchor="end" class="no">1FH</text><text x="274" y="335" text-anchor="end" class="no">00H</text><text x="610" y="24" text-anchor="middle" class="nm">片外数据存储器</text><text x="610" y="42" text-anchor="middle" class="sm">用 MOVX 访问</text><rect class="mem " x="550" y="55" width="120" height="280"/><text x="610" y="192" text-anchor="middle" class="nm">最大 64KB</text><text x="610" y="210" text-anchor="middle" class="sm">也接外部接口</text><text x="544" y="66" text-anchor="end" class="no">FFFFH</text><text x="544" y="335" text-anchor="end" class="no">0000H</text><text x="360" y="364" text-anchor="middle" class="sm">三块空间地址会重复，靠指令区分：MOVC / MOV / MOVX</text></svg></div><figcaption>同一个地址 30H，在不同的块里是不同的单元。</figcaption></figure>
+<ul><li><strong>程序存储器</strong>放程序和表格，用 <code>MOVC</code> 读。</li><li><strong>片内 RAM</strong> 只有 128 字节（8052 是 256 字节），用 <code>MOV</code>。</li><li><strong>片外 RAM</strong> 最大 64KB，用 <code>MOVX</code>。</li></ul>
+<p>片内 RAM 再分成三段：<code>00H～1FH</code> 是 4 组工作寄存器 R0～R7；<code>20H～2FH</code> 可以按位操作；<code>30H～7FH</code> 随便用，堆栈一般也放这。</p>
+<p><strong>特殊功能寄存器 SFR</strong> 在 <code>80H～FFH</code>，是控制各个部件的开关和仪表。定时器、中断、串口都靠往里面写数来设置。</p>
+<h3>几个反复出现的寄存器</h3>
+<div class="tw"><table><thead><tr><th>名字</th><th>干什么</th><th>你可以这样想</th></tr></thead><tbody><tr><td><code>A</code>（ACC）</td><td>累加器，运算和传送的中转站</td><td>手里正拿着的数</td></tr><tr><td><code>B</code></td><td>乘除法时配合 A</td><td>另一只手</td></tr><tr><td><code>R0</code>～<code>R7</code></td><td>工作寄存器，放临时数</td><td>桌上的八个小盒子</td></tr><tr><td><code>DPTR</code></td><td>16 位，放片外地址或表格地址</td><td>写着门牌号的纸条</td></tr><tr><td><code>PC</code></td><td>16 位，下一条要执行的指令在哪</td><td>书签</td></tr><tr><td><code>SP</code></td><td>堆栈指针，指向栈顶</td><td>一摞盘子最上面那个</td></tr><tr><td><code>PSW</code></td><td>状态字，记进位、溢出等</td><td>上次运算的小票</td></tr></tbody></table></div>
+<h3>一条指令怎么读</h3>
+<p><code>MOV A,#30H</code> 读作：把右边的送到左边。<strong>左边是目的，右边是来源</strong>。</p>
+<p>区别最大的是右边怎么写：</p>
+<div class="tw"><table><thead><tr><th>写法</th><th>意思</th><th>假设 R0＝30H，30H 单元里是 55H</th></tr></thead><tbody><tr><td><code>MOV A,#30H</code></td><td>把数 30H 本身给 A</td><td>A＝30H</td></tr><tr><td><code>MOV A,30H</code></td><td>把 30H 号单元里的内容给 A</td><td>A＝55H</td></tr><tr><td><code>MOV A,R0</code></td><td>把 R0 里的数给 A</td><td>A＝30H</td></tr><tr><td><code>MOV A,@R0</code></td><td>R0 里是地址，去那个地址取数</td><td>A＝55H</td></tr></tbody></table></div>
+<div class="box must"><b>记住两个符号</b><p><code>#</code> 表示“就是这个数”。<code>@</code> 表示“里面是地址，再去找一次”。读程序题最爱在这两个符号上设坑。</p></div>
+<h3>时间：晶振和机器周期</h3>
+<ul><li><strong>晶振</strong>给出节拍，常见 12MHz、6MHz、11.0592MHz。</li><li><strong>1 个机器周期＝12 个时钟周期</strong>。12MHz 时是 1μs，6MHz 时是 2μs。</li><li>一条指令要 1、2 或 4 个机器周期。只有乘法和除法是 4 个。</li></ul>
+<h3>中断、定时器、串口，一句话版</h3>
+<ul><li><strong>中断</strong>：正在写作业，电话响了，记下写到哪，接完电话回来接着写。电话是中断源，接电话是中断服务程序。</li><li><strong>定时器</strong>：一个会自己加 1 的计数器，加满溢出时喊你一声。想让它早点喊，就从大一点的数开始数，这个起点叫<strong>初值</strong>。</li><li><strong>串口</strong>：一根线上一位一位地传数据。两边传得一样快才能听懂，这个快慢叫<strong>波特率</strong>。</li></ul>
+<label class="done"><input type="checkbox" data-done="basic">这一章学完了<a href="#sheet">下一章：必背一页纸</a></label></section>
+
+<section class="ch" id="sheet"><h2>3. 必背一页纸<small>约 45 分钟</small></h2>
+<p><strong>抄一遍，盖住默一遍，考前十分钟再看一遍。</strong> 如果开卷且允许带资料，就打印带进去。</p>
+<p><button class="btn" data-print>打印这一页</button></p>
+<h3>存储器</h3>
+<div class="tw"><table><thead><tr><th>地方</th><th>地址</th><th>用什么指令</th><th>大小</th></tr></thead><tbody><tr><td>程序存储器（片内）</td><td>0000H～0FFFH</td><td><code>MOVC</code></td><td>4KB</td></tr><tr><td>程序存储器（总共）</td><td>0000H～FFFFH</td><td><code>MOVC</code></td><td>64KB</td></tr><tr><td>片内 RAM</td><td>00H～7FH</td><td><code>MOV</code></td><td>128 字节</td></tr><tr><td>特殊功能寄存器</td><td>80H～FFH</td><td><code>MOV</code>，只能直接寻址</td><td>21 个</td></tr><tr><td>片外 RAM 和外部接口</td><td>0000H～FFFFH</td><td><code>MOVX</code></td><td>64KB</td></tr></tbody></table></div>
+<ul><li>工作寄存器区 <code>00H～1FH</code>，4 组，每组 8 个；位寻址区 <code>20H～2FH</code>，位地址 <code>00H～7FH</code>。</li><li>位地址＝（字节地址－20H）×8＋第几位。例：<code>25H.3</code> ＝ 5×8＋3 ＝ 43 ＝ <code>2BH</code>。</li><li>SFR 地址末位是 <strong>0 或 8</strong> 的才能位寻址。</li></ul>
+<h3>复位后的值</h3>
+<p><code>PC=0000H</code>，<code>SP=07H</code>，<code>P0～P3=FFH</code>，其余常考的 <code>A</code>、<code>B</code>、<code>PSW</code>、<code>DPTR</code>、<code>TMOD</code>、<code>TCON</code>、<code>IE</code>、<code>IP</code>、<code>SCON</code> 都是 0。RST 要<strong>高电平至少 2 个机器周期</strong>。</p>
+<h3>PSW（D0H）</h3>
+<div class="bits"><span><small>D7</small>CY</span><span><small>D6</small>AC</span><span><small>D5</small>F0</span><span><small>D4</small>RS1</span><span><small>D3</small>RS0</span><span><small>D2</small>OV</span><span><small>D1</small>—</span><span><small>D0</small>P</span></div>
+<ul><li><code>CY</code> 进位或借位；<code>AC</code> 低 4 位向高 4 位的进位；<code>OV</code> 有符号数溢出；<code>P</code> 看 A 里 1 的个数，<strong>奇数个为 1</strong>。</li><li><code>RS1 RS0</code> 选寄存器组：00 是 00H～07H，01 是 08H～0FH，10 是 10H～17H，11 是 18H～1FH。</li></ul>
+<h3>中断</h3>
+<div class="tw"><table><thead><tr><th>中断源</th><th>入口地址</th><th>C51 编号</th><th>标志</th><th>允许位</th><th>标志怎么清</th></tr></thead><tbody><tr><td>INT0</td><td>0003H</td><td>0</td><td>IE0</td><td>EX0</td><td>边沿方式硬件自动清</td></tr><tr><td>T0</td><td>000BH</td><td>1</td><td>TF0</td><td>ET0</td><td>硬件自动清</td></tr><tr><td>INT1</td><td>0013H</td><td>2</td><td>IE1</td><td>EX1</td><td>边沿方式硬件自动清</td></tr><tr><td>T1</td><td>001BH</td><td>3</td><td>TF1</td><td>ET1</td><td>硬件自动清</td></tr><tr><td>串口</td><td>0023H</td><td>4</td><td>RI、TI</td><td>ES</td><td><strong>必须软件清</strong></td></tr></tbody></table></div>
+<p>入口从 0003H 起，每个隔 8。这张表的顺序就是同级时的优先顺序，从高到低。</p>
+<p><strong>IE（A8H）</strong>，中断允许：</p>
+<div class="bits"><span><small>D7</small>EA</span><span><small>D6</small>—</span><span><small>D5</small>—</span><span><small>D4</small>ES</span><span><small>D3</small>ET1</span><span><small>D2</small>EX1</span><span><small>D1</small>ET0</span><span><small>D0</small>EX0</span></div>
+<p><strong>IP（B8H）</strong>，优先级，写 1 是高级：</p>
+<div class="bits"><span><small>D7</small>—</span><span><small>D6</small>—</span><span><small>D5</small>—</span><span><small>D4</small>PS</span><span><small>D3</small>PT1</span><span><small>D2</small>PX1</span><span><small>D1</small>PT0</span><span><small>D0</small>PX0</span></div>
+<p><strong>TCON（88H）</strong>，TF 溢出标志，TR 启动，IE 外部中断标志，IT 触发方式（1 下降沿，0 低电平）：</p>
+<div class="bits"><span><small>D7</small>TF1</span><span><small>D6</small>TR1</span><span><small>D5</small>TF0</span><span><small>D4</small>TR0</span><span><small>D3</small>IE1</span><span><small>D2</small>IT1</span><span><small>D1</small>IE0</span><span><small>D0</small>IT0</span></div>
+<h3>定时器</h3>
+<p><strong>TMOD（89H）</strong>，不能位寻址，高 4 位管 T1，低 4 位管 T0：</p>
+<div class="bits"><span><small>D7</small>GATE</span><span><small>D6</small>C/T</span><span><small>D5</small>M1</span><span><small>D4</small>M0</span><span><small>D3</small>GATE</span><span><small>D2</small>C/T</span><span><small>D1</small>M1</span><span><small>D0</small>M0</span></div>
+<ul><li><code>C/T</code>：0 定时，1 计数。<code>GATE</code>：0 时只由 TR 控制启停。</li></ul>
+<div class="tw"><table><thead><tr><th>M1 M0</th><th>方式</th><th>位数</th><th>最大计数</th><th>12MHz 最长定时</th></tr></thead><tbody><tr><td>00</td><td>0</td><td>13 位</td><td>8192</td><td>8.192ms</td></tr><tr><td>01</td><td>1</td><td>16 位</td><td>65536</td><td>65.536ms</td></tr><tr><td>10</td><td>2</td><td>8 位，自动重装</td><td>256</td><td>256μs</td></tr><tr><td>11</td><td>3</td><td>T0 拆成两个 8 位，T1 停</td><td>256</td><td>256μs</td></tr></tbody></table></div>
+<div class="box must"><b>初值公式</b><p>初值 X ＝ 最大计数 － 定时时间 ÷ 机器周期</p>
+<p>12MHz 方式 1 定时 50ms：65536－50000＝15536＝<code>3CB0H</code>，<code>TH0=3CH</code>，<code>TL0=B0H</code>。<br>12MHz 方式 1 定时 10ms：65536－10000＝55536＝<code>D8F0H</code>。<br>12MHz 方式 1 定时 1ms：65536－1000＝64536＝<code>FC18H</code>。</p></div>
+<h3>串口</h3>
+<p><strong>SCON（98H）</strong>：</p>
+<div class="bits"><span><small>D7</small>SM0</span><span><small>D6</small>SM1</span><span><small>D5</small>SM2</span><span><small>D4</small>REN</span><span><small>D3</small>TB8</span><span><small>D2</small>RB8</span><span><small>D1</small>TI</span><span><small>D0</small>RI</span></div>
+<div class="tw"><table><thead><tr><th>SM0 SM1</th><th>方式</th><th>一帧</th><th>波特率</th></tr></thead><tbody><tr><td>00</td><td>0 同步移位寄存器</td><td>8 位</td><td>fosc／12</td></tr><tr><td>01</td><td>1</td><td>10 位</td><td>可变，由 T1 决定</td></tr><tr><td>10</td><td>2</td><td>11 位</td><td>fosc／64 或 fosc／32</td></tr><tr><td>11</td><td>3</td><td>11 位</td><td>可变，由 T1 决定</td></tr></tbody></table></div>
+<div class="box must"><b>波特率公式（方式 1、3，T1 用方式 2）</b><p>波特率 ＝ 2<sup>SMOD</sup>÷32 × fosc ÷（12×（256－X））</p>
+<p>11.0592MHz、SMOD＝0：9600 → <code>FDH</code>，4800 → <code>FAH</code>，2400 → <code>F4H</code>，1200 → <code>E8H</code>。<br>方式 1 允许接收：<code>SCON=50H</code>。SMOD 是 PCON 的最高位。</p></div>
+<h3>共阴数码管段码</h3>
+<div class="tw"><table><thead><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead><tbody><tr><td>3F</td><td>06</td><td>5B</td><td>4F</td><td>66</td><td>6D</td><td>7D</td><td>07</td><td>7F</td><td>6F</td></tr></tbody></table></div>
+<p>共阳的把共阴按位取反，也就是 <code>FFH</code> 减去它：0 是 <code>C0H</code>，1 是 <code>F9H</code>。</p>
+<h3>扩展</h3>
+<ul><li>片外低 8 位地址走 <strong>P0</strong>，由 <code>ALE</code> 下降沿锁进 <strong>74LS373</strong>；高 8 位走 <strong>P2</strong>；数据也走 P0。</li><li>读程序用 <code>PSEN</code>，读片外 RAM 用 <code>RD</code>（P3.7），写用 <code>WR</code>（P3.6）。</li><li>n 根地址线能选 2<sup>n</sup> 个单元：10 根 1KB，11 根 2KB，12 根 4KB，13 根 8KB，15 根 32KB，16 根 64KB。</li><li>8255 有 PA、PB、PC 三个 8 位口和一个控制口，A1A0 为 00、01、10、11 依次对应。</li><li>8255 控制字：D7＝1；D6D5 是 A 口方式；D4 是 A 口；D3 是 C 口高 4 位；D2 是 B 口方式；D1 是 B 口；D0 是 C 口低 4 位。<strong>1 输入，0 输出</strong>。</li></ul>
+<h3>编程骨架</h3>
+<div class="cd"><pre>      ORG  0000H
+      LJMP MAIN
+      ORG  000BH      ; 换成你用的那个入口
+      LJMP T0INT
+      ORG  0100H
+MAIN: MOV  SP,#60H
+      ; TMOD → 初值 → ETx/EXx → EA → TRx
+      SJMP $
+T0INT:; 重装初值 → 干活
+      RETI
+      END</pre></div>
+<p>初始化顺序背成一句：<strong>方式、初值、分开关、总开关、启动</strong>。</p>
+<label class="done"><input type="checkbox" data-done="sheet">这一章学完了<a href="#choice">下一章：选择、填空、判断</a></label></section>
+
+<section class="ch" id="choice"><h2>4. 选择、填空、判断<small>约 40 分钟</small></h2>
+<h3>怎么认，怎么做</h3>
+<p>这类题考的全是固定数字和一句话概念，大多出在下面七个主题。拿到题先看<strong>问的是哪个主题</strong>，再去脑子里找那张表。</p>
+<ol class="step"><li>看到地址，先想它是哪一块：ROM、片内 RAM、SFR 还是片外。</li><li>看到指令，先看两边有没有 <code>#</code>、<code>@</code>，再看合不合法。</li><li>看到“复位后”“最大”“几个”，直接套数字。</li><li>选择题不会就先排除。带“只能”“一定”“任何”的说法多半有问题，但要逐条想，不能只靠这个。</li><li>填空一定写点什么。单位别漏，十六进制的 <code>H</code> 别漏。</li></ol>
+<h3>主题一：组成和引脚</h3>
+<details><summary>高频句子，遮住右边考自己</summary><div class="in"><div class="tw"><table><thead><tr><th>题面</th><th>答案</th></tr></thead><tbody><tr><td>8051 的 CPU 是几位的</td><td>8 位</td></tr><tr><td>片内 ROM、RAM 各多大</td><td>4KB、128B</td></tr><tr><td>有几个 I/O 口，每个几位</td><td>4 个，8 位，共 32 根</td></tr><tr><td>有几个定时器</td><td>2 个 16 位（8052 有 3 个）</td></tr><tr><td>有几个中断源，几级优先级</td><td>5 个，2 级</td></tr><tr><td>8031 和 8051 的区别</td><td>8031 没有片内 ROM，EA 必须接地</td></tr><tr><td>当普通 I/O 用必须外接上拉的口</td><td>P0</td></tr><tr><td>读引脚前要先做什么</td><td>向该口写 1</td></tr><tr><td>1 个机器周期等于多少</td><td>6 个状态，12 个时钟周期</td></tr><tr><td>ALE 平时的频率</td><td>晶振的 1/6</td></tr><tr><td>复位条件</td><td>RST 高电平保持 2 个机器周期以上</td></tr><tr><td>程序计数器 PC</td><td>16 位，不能直接用指令读写，不属于 SFR</td></tr></tbody></table></div></div></details>
+<h3>主题二：存储器</h3>
+<details><summary>高频句子</summary><div class="in"><div class="tw"><table><thead><tr><th>题面</th><th>答案</th></tr></thead><tbody><tr><td>片内 RAM 分成哪三段</td><td>工作寄存器区、位寻址区、用户区</td></tr><tr><td>位寻址区字节地址</td><td>20H～2FH</td></tr><tr><td>位地址 00H 在哪</td><td>20H 单元的 D0</td></tr><tr><td>PSW＝18H 时用第几组，R0 地址是</td><td>第 3 组，18H</td></tr><tr><td>PSW＝10H 时 R2 的地址</td><td>第 2 组，12H</td></tr><tr><td>复位后 SP 的值，第一个压栈数放在</td><td>07H，08H</td></tr><tr><td>为什么要改 SP</td><td>08H 起是工作寄存器区，会冲突</td></tr><tr><td>堆栈的原则和生长方向</td><td>先进后出，向地址大的方向生长</td></tr><tr><td>80H～FFH 的 SFR 只能用</td><td>直接寻址</td></tr></tbody></table></div></div></details>
+<div class="box trap"><b>三个网上常见的错答案</b><ul><li>片外 RAM 是 <code>0000H～FFFFH</code>，不是 <code>80H～FFH</code>。</li><li>共阴数码管的“8”是 <code>7FH</code>，不是 <code>00H</code>（<code>00H</code> 是共阳且小数点也亮）。</li><li><code>2000H～27FFH</code> 是 2KB，不是 4KB。</li></ul></div>
+<h3>主题三：寻址方式</h3>
+<p>七种，看<strong>源操作数</strong>（逗号右边）的写法判断：</p>
+<div class="tw"><table><thead><tr><th>寻址方式</th><th>长相</th><th>例子</th></tr></thead><tbody><tr><td>立即寻址</td><td>有 <code>#</code></td><td><code>MOV A,#30H</code></td></tr><tr><td>直接寻址</td><td>直接写地址或 SFR 名</td><td><code>MOV A,30H</code>、<code>MOV A,P1</code></td></tr><tr><td>寄存器寻址</td><td>R0～R7、A、B、DPTR</td><td><code>MOV A,R3</code></td></tr><tr><td>寄存器间接寻址</td><td>有 <code>@</code>，<code>@R0 @R1 @DPTR</code></td><td><code>MOV A,@R0</code>、<code>MOVX A,@DPTR</code></td></tr><tr><td>变址寻址</td><td><code>@A+DPTR</code>、<code>@A+PC</code></td><td><code>MOVC A,@A+DPTR</code></td></tr><tr><td>相对寻址</td><td>转移指令的目标</td><td><code>SJMP LOOP</code>、<code>JZ NEXT</code></td></tr><tr><td>位寻址</td><td>操作的是一位</td><td><code>SETB P1.0</code>、<code>MOV C,20H</code></td></tr></tbody></table></div>
+<div class="box trap"><b>坑</b><p><code>MOV A,20H</code> 里 20H 是<strong>字节</strong>地址，<code>MOV C,20H</code> 里 20H 是<strong>位</strong>地址。看另一边是 A 还是 C。</p></div>
+<h3>主题四：指令合不合法</h3>
+<p>判断题常给一条错指令。违反下面任何一条就是错的：</p>
+<ul><li>间接寻址只能用 <code>@R0</code>、<code>@R1</code>、<code>@DPTR</code>。<code>MOV A,@R2</code> 错。</li><li>Rn 之间不能直接传。<code>MOV R1,R2</code> 错，要经过 A。</li><li>片外 RAM 只能和 A 来往。<code>MOVX 30H,@DPTR</code> 错。</li><li><code>PUSH</code>、<code>POP</code> 后面只能是直接地址。标准写法 <code>PUSH ACC</code>，<code>PUSH A</code> 错，<code>PUSH R0</code> 错。</li><li>立即数不能当目的。<code>MOV #30H,A</code> 错。</li><li><code>ADD</code>、<code>SUBB</code> 的目的只能是 A。<code>ADD R0,A</code> 错。</li><li>没有 <code>SUB</code>，只有带借位的 <code>SUBB</code>，所以第一次减之前要 <code>CLR C</code>。</li><li>没有 <code>DEC DPTR</code>，只有 <code>INC DPTR</code>。</li><li><code>DJNZ</code> 只能用 Rn 或直接地址，<code>DJNZ A,LOOP</code> 错。</li><li>循环移位只对 A：<code>RL R0</code> 错。</li><li><code>CPL</code>、<code>CLR</code>、<code>SETB</code> 用于位时，位必须可位寻址。<code>SETB TMOD.0</code> 错，因为 TMOD 不能位寻址。</li></ul>
+<h3>主题五：转移范围</h3>
+<div class="tw"><table><thead><tr><th>指令</th><th>能跳多远</th><th>字节数</th></tr></thead><tbody><tr><td><code>LJMP</code>、<code>LCALL</code></td><td>64KB 任意</td><td>3</td></tr><tr><td><code>AJMP</code>、<code>ACALL</code></td><td>2KB 之内</td><td>2</td></tr><tr><td><code>SJMP</code>、<code>JZ</code>、<code>JC</code> 等</td><td>－128～+127</td><td>2</td></tr><tr><td><code>CJNE</code>、<code>JB</code> 等</td><td>－128～+127</td><td>3</td></tr></tbody></table></div>
+<h3>主题六：中断、定时器</h3>
+<details><summary>高频句子</summary><div class="in"><div class="tw"><table><thead><tr><th>题面</th><th>答案</th></tr></thead><tbody><tr><td>同级同时来，谁先响应</td><td>INT0 → T0 → INT1 → T1 → 串口</td></tr><tr><td>高优先级能打断低优先级吗</td><td>能，叫中断嵌套；同级不能互相打断</td></tr><tr><td>中断返回指令，子程序返回指令</td><td><code>RETI</code>，<code>RET</code></td></tr><tr><td>外部中断两种触发方式</td><td>低电平（IT＝0）、下降沿（IT＝1）</td></tr><tr><td>T0 定时时数的是什么，计数时呢</td><td>机器周期；P3.4 引脚的下降沿</td></tr><tr><td>外部计数最高频率</td><td>晶振的 1/24</td></tr><tr><td>自动重装的是方式几</td><td>方式 2</td></tr><tr><td>方式 1 溢出后要做什么</td><td>软件重装初值</td></tr><tr><td>查询方式下 TF0 要不要软件清</td><td>要；中断方式由硬件清</td></tr><tr><td>开 T0 中断并开总中断，IE 等于</td><td>82H</td></tr><tr><td>开 INT0 和 INT1，IE 等于</td><td>85H</td></tr></tbody></table></div></div></details>
+<div class="box must"><b>IE 怎么拼</b><p>先写 1（EA），再依次填 <code>0 0 ES ET1 EX1 ET0 EX0</code>。例：开 T0、串口：<code>1 0 0 1 0 0 1 0</code> ＝ <code>92H</code>。</p></div>
+<h3>主题七：串口、扩展、接口</h3>
+<details><summary>高频句子</summary><div class="in"><div class="tw"><table><thead><tr><th>题面</th><th>答案</th></tr></thead><tbody><tr><td>单工、半双工、全双工</td><td>只能单向；双向但不同时；双向同时。51 串口是全双工</td></tr><tr><td>方式 1 一帧 10 位是哪些</td><td>1 个起始位、8 个数据位、1 个停止位</td></tr><tr><td>收发共用的缓冲器</td><td>SBUF，地址 99H，物理上是两个</td></tr><tr><td>多机通信用哪几种方式，哪一位</td><td>方式 2、3，SM2</td></tr><tr><td>RS-232 的逻辑 1</td><td>－3～－15V，和 TTL 不通，要用 MAX232 转换</td></tr><tr><td>6264 是什么，多大，几根地址线</td><td>RAM，8KB，13 根</td></tr><tr><td>2764 是什么，多大</td><td>EPROM，8KB</td></tr><tr><td>扩展 16KB 要几片 6264</td><td>2 片</td></tr><tr><td>线选法和译码法</td><td>线选简单但地址不连续、有重叠；译码能充分利用空间</td></tr><tr><td>ADC0809</td><td>8 位、8 路、逐次逼近型</td></tr><tr><td>DAC0832</td><td>8 位、电流输出，有直通、单缓冲、双缓冲三种接法</td></tr><tr><td>8 位 ADC、参考 5V，分辨率</td><td>5÷256≈19.5mV</td></tr><tr><td>键盘去抖延时</td><td>约 10ms</td></tr><tr><td>静态显示和动态显示</td><td>静态占口多、亮度稳；动态省口线、要不断扫描</td></tr></tbody></table></div></div></details>
+<div class="box ok"><b>没时间就只看这些</b><p>上面的主题二、主题三、主题四，加第 3 章的中断表。</p></div>
+<label class="done"><input type="checkbox" data-done="choice">这一章学完了<a href="#short">下一章：简答题背诵版</a></label></section>
+
+<section class="ch" id="short"><h2>5. 简答题背诵版<small>约 45 分钟</small></h2>
+<h3>简答怎么写才有分</h3>
+<p>阅卷看<strong>关键词</strong>。写成两三句话，分成①②③，把铜色的词写进去。</p>
+<p>万能结构：<b class="kw">是什么</b> → <b class="kw">有什么特点或步骤</b> → <b class="kw">举一个 51 里的例子</b>。完全没印象时，也按这个结构把沾边的寄存器名写上。</p>
+<h3>高频：先背这十题</h3>
+<details><summary>1. 简述中断的响应过程</summary><div class="in"><p>① 中断源发出请求，<b class="kw">标志位置 1</b>。<br>② CPU 在每个机器周期查询标志；若<b class="kw">总允许 EA 和分允许位都开</b>，且没有同级或更高级中断正在处理，<b class="kw">当前指令执行完</b>后响应。<br>③ 硬件自动把 <b class="kw">PC 压栈保护断点</b>，转到对应的<b class="kw">入口地址</b>。<br>④ 执行中断服务程序：<b class="kw">保护现场、处理、恢复现场</b>。<br>⑤ 执行 <b class="kw">RETI</b>，弹出断点，回到原处继续。</p></div></details>
+<details><summary>2. 子程序和中断服务程序有什么异同</summary><div class="in"><p><strong>相同</strong>：都要保护断点、保护现场，用堆栈，执行完返回。<br><strong>不同</strong>：① 子程序由 <b class="kw">CALL 指令主动调用，时刻已知</b>；中断由<b class="kw">外部或内部事件触发，时刻随机</b>。② 子程序返回用 <b class="kw">RET</b>，中断返回用 <b class="kw">RETI</b>，RETI 还会清除优先级状态。③ 中断入口地址<b class="kw">固定</b>，子程序可以放在任意位置。</p></div></details>
+<details><summary>3. 51 单片机有几个中断源，入口地址是多少</summary><div class="in"><p>5 个：外部中断 0（<b class="kw">0003H</b>）、定时器 T0（<b class="kw">000BH</b>）、外部中断 1（<b class="kw">0013H</b>）、定时器 T1（<b class="kw">001BH</b>）、串行口（<b class="kw">0023H</b>）。分两个优先级，由 <b class="kw">IP</b> 设置；同级时按上面的顺序响应。</p></div></details>
+<details><summary>4. 定时器有几种工作方式，各有什么特点</summary><div class="in"><p>由 <b class="kw">TMOD 的 M1M0</b> 选择。方式 0：<b class="kw">13 位</b>。方式 1：<b class="kw">16 位</b>，定时最长。方式 2：<b class="kw">8 位自动重装初值</b>，定时准，适合做波特率发生器。方式 3：<b class="kw">T0 拆成两个 8 位</b>定时器，T1 不能用方式 3。</p></div></details>
+<details><summary>5. 51 的存储器结构有什么特点</summary><div class="in"><p>采用<b class="kw">哈佛结构</b>，程序存储器和数据存储器分开。物理上有 4 个空间：片内 ROM、片外 ROM、片内 RAM、片外 RAM。逻辑上有 3 个：<b class="kw">64KB 程序存储器</b>（MOVC）、<b class="kw">片内数据存储器</b>（MOV）、<b class="kw">64KB 片外数据存储器</b>（MOVX）。用不同指令和不同控制信号（PSEN、RD、WR）区分，所以<b class="kw">地址重叠也不会冲突</b>。</p></div></details>
+<details><summary>6. EA、ALE、PSEN、RD、WR 的作用</summary><div class="in"><p><b class="kw">EA</b>：接高电平先访问片内 ROM，接低电平只访问片外 ROM。<br><b class="kw">ALE</b>：地址锁存允许，把 P0 的低 8 位地址锁进 74LS373。<br><b class="kw">PSEN</b>：片外程序存储器读选通。<br><b class="kw">RD、WR</b>：片外数据存储器的读、写选通。除 ALE 外都是低电平有效（EA 是电平选择）。</p></div></details>
+<details><summary>7. 串口有几种工作方式，波特率怎么定</summary><div class="in"><p>方式 0：<b class="kw">同步移位寄存器</b>，fosc／12，用来扩展 I/O。方式 1：<b class="kw">10 位异步</b>，波特率由 <b class="kw">T1 溢出率</b>决定。方式 2：<b class="kw">11 位异步</b>，波特率 fosc／64 或 fosc／32。方式 3：<b class="kw">11 位异步</b>，波特率由 T1 决定。方式 2、3 的第 9 位可用于<b class="kw">奇偶校验或多机通信</b>。</p></div></details>
+<details><summary>8. 什么是按键抖动，怎么消除</summary><div class="in"><p>机械触点按下和松开时会<b class="kw">反复通断约 5～10ms</b>，一次按键可能被认成多次。<br><strong>软件</strong>：检测到按下后<b class="kw">延时约 10ms 再读一次</b>，还是按下才算。<strong>硬件</strong>：用 <b class="kw">RS 触发器或 RC 滤波</b>。</p></div></details>
+<details><summary>9. 数码管静态显示和动态显示的区别</summary><div class="in"><p><strong>静态</strong>：每位有独立的锁存口，段码<b class="kw">一直保持</b>；亮度高、程序简单，但<b class="kw">占口线多</b>。<br><strong>动态</strong>：所有位<b class="kw">共用段码线</b>，由位选<b class="kw">轮流点亮</b>，靠<b class="kw">人眼视觉暂留</b>看成同时亮；省口线，但要<b class="kw">不断刷新</b>，亮度稍低。</p></div></details>
+<details><summary>10. 简述 C51 和标准 C 的不同</summary><div class="in"><p>① 增加了<b class="kw">数据类型 bit、sbit、sfr、sfr16</b>，能直接操作位和特殊功能寄存器。<br>② 增加了<b class="kw">存储类型 data、idata、pdata、xdata、code</b>，指定变量放在哪。<br>③ 用 <b class="kw">interrupt n</b> 声明中断函数，用 <b class="kw">using n</b> 选寄存器组。<br>④ 函数默认<b class="kw">不可重入</b>，需要时加 <b class="kw">reentrant</b>。<br>⑤ 有<b class="kw">存储模式 SMALL、COMPACT、LARGE</b>。<br>⑥ 库不同，如 <code>reg51.h</code>、<code>intrins.h</code>；单片机资源少，尽量用 <code>unsigned char</code>。</p></div></details>
+<h3>51 基础类</h3>
+<details><summary>七种寻址方式是什么，各举一例</summary><div class="in"><p>立即 <code>MOV A,#30H</code>；直接 <code>MOV A,30H</code>；寄存器 <code>MOV A,R0</code>；寄存器间接 <code>MOV A,@R0</code>；变址 <code>MOVC A,@A+DPTR</code>；相对 <code>SJMP LOOP</code>；位 <code>SETB P1.0</code>。</p></div></details>
+<details><summary>MOV、MOVX、MOVC 有什么区别</summary><div class="in"><p><code>MOV</code> 访问<b class="kw">片内 RAM 和 SFR</b>；<code>MOVX</code> 访问<b class="kw">片外 RAM 和外部接口</b>，会产生 RD 或 WR 信号，只能和 A 传送；<code>MOVC</code> 读<b class="kw">程序存储器</b>里的常数和表格，只能读。</p></div></details>
+<details><summary>怎么从指令和引脚上区分访问的是 ROM 还是 RAM</summary><div class="in"><p>指令上，ROM 用 <code>MOVC</code> 或取指，RAM 用 <code>MOVX</code>。引脚上，读 ROM 时 <b class="kw">PSEN 有效</b>，读写 RAM 时 <b class="kw">RD 或 WR 有效</b>。地址线和数据线共用也不冲突。</p></div></details>
+<details><summary>P0 口当普通 I/O 时为什么要接上拉电阻</summary><div class="in"><p>P0 当 I/O 时输出级是<b class="kw">漏极开路</b>，上面的管子不工作，输出 1 时是<b class="kw">高阻</b>，要靠外接上拉电阻（约 10kΩ）拉到高电平。</p></div></details>
+<details><summary>读引脚和读锁存器有什么区别</summary><div class="in"><p><strong>读引脚</strong>：读外部实际电平，如 <code>MOV A,P1</code>，读之前要<b class="kw">先写 1</b>，让内部下拉管截止。<strong>读锁存器</strong>：<b class="kw">读—改—写</b>指令用，如 <code>ANL P1,A</code>、<code>CPL P1.0</code>，读的是上次写进去的值，避免外部负载拉低引脚造成误读。</p></div></details>
+<details><summary>为什么复位后要重新设置 SP</summary><div class="in"><p>复位后 <b class="kw">SP＝07H</b>，压栈从 08H 开始，而 <b class="kw">08H～1FH 是工作寄存器 1～3 组，20H～2FH 是位寻址区</b>，会互相破坏。所以一般设 <code>MOV SP,#60H</code>。</p></div></details>
+<details><summary>什么是单片机最小系统</summary><div class="in"><p>能让单片机工作的最少电路：<b class="kw">单片机、电源、时钟电路（晶振和两个 30pF 电容）、复位电路</b>，并把 <b class="kw">EA 接高电平</b>使用片内 ROM。</p></div></details>
+<details><summary>CLR A 和 MOV A,#00H 有什么不同</summary><div class="in"><p>结果一样，A 都是 0，都用 1 个机器周期。不同在长度：<code>CLR A</code> 是 <b class="kw">1 字节</b>，<code>MOV A,#00H</code> 是 <b class="kw">2 字节</b>。</p></div></details>
+<details><summary>中断服务程序为什么要保护现场，怎么写</summary><div class="in"><p>主程序正在用的 A、PSW 等可能<b class="kw">被中断程序改掉</b>，返回后结果就错了。进来时 <code>PUSH ACC</code>、<code>PUSH PSW</code>，退出前按<b class="kw">相反顺序</b> <code>POP PSW</code>、<code>POP ACC</code>。</p></div></details>
+<details><summary>电平触发和边沿触发怎么选</summary><div class="in"><p><b class="kw">低电平触发（IT＝0）</b>：低电平要一直保持到响应，并在返回前撤掉，否则会<b class="kw">重复中断</b>。<b class="kw">下降沿触发（IT＝1）</b>：高低电平各保持至少 1 个机器周期，来一次响应一次。按键、脉冲用边沿更合适。</p></div></details>
+<details><summary>外部中断源不够用怎么办</summary><div class="in"><p>① <b class="kw">多个请求经与门接到一个 INT 引脚</b>，同时分别接到 I/O 口，进中断后<b class="kw">逐个查询</b>是谁。② 把定时器设成<b class="kw">计数方式、初值为最大值</b>（如方式 2 初值 FFH），来一个脉冲就溢出，当作外部中断用。</p></div></details>
+<details><summary>中断请求在什么情况下不会马上响应</summary><div class="in"><p>① <b class="kw">同级或更高级</b>中断正在执行；② <b class="kw">当前指令还没执行完</b>；③ 正在执行 <b class="kw">RETI 或访问 IE、IP 的指令</b>，要再执行一条才响应；④ EA 或对应允许位没开。</p></div></details>
+<details><summary>函数后面的 interrupt n using n 是什么意思</summary><div class="in"><p><code>interrupt n</code> 说明这是<b class="kw">第 n 号中断的服务函数</b>，0～4 依次是 INT0、T0、INT1、T1、串口。<code>using n</code> 表示用<b class="kw">第 n 组工作寄存器</b>，省去压栈 R0～R7 的时间。中断函数不能有参数和返回值，也不能被直接调用。</p></div></details>
+<details><summary>什么是可重入函数</summary><div class="in"><p>一个函数还没执行完又被调用，结果仍然正确，就叫可重入。C51 默认把局部变量放在<b class="kw">固定地址</b>而不是堆栈里，所以<b class="kw">默认不可重入</b>，不能随便递归；需要时加 <b class="kw">reentrant</b> 关键字。</p></div></details>
+<details><summary>哈佛结构和冯·诺依曼结构有什么区别</summary><div class="in"><p><strong>冯·诺依曼</strong>：程序和数据<b class="kw">放在同一个存储空间、共用总线</b>，结构简单，取指和取数要排队。<strong>哈佛</strong>：程序存储器和数据存储器<b class="kw">分开编址</b>，互不干扰。51 采用<b class="kw">哈佛结构</b>，所以 ROM 和 RAM 地址可以重叠。</p></div></details>
+<details><summary>51 有哪两种省电方式</summary><div class="in"><p>由 <b class="kw">PCON</b> 控制。<strong>空闲方式</strong>（<b class="kw">IDL＝1</b>）：<b class="kw">CPU 停</b>，但中断、定时器、串口还在工作，用<b class="kw">中断或复位</b>唤醒。<strong>掉电方式</strong>（<b class="kw">PD＝1</b>）：<b class="kw">振荡器停</b>，什么都不动，只有片内 RAM 的内容保住，传统 8051 靠<b class="kw">硬件复位</b>唤醒。</p></div></details>
+<details><summary>查询方式和中断方式各有什么优缺点</summary><div class="in"><p><strong>查询</strong>：CPU <b class="kw">反复去读标志位</b>，程序简单，但<b class="kw">浪费 CPU 时间</b>，响应慢。<strong>中断</strong>：平时干别的，<b class="kw">事件来了才去处理</b>，<b class="kw">效率高、实时性好</b>，但程序复杂一点，要保护现场。</p></div></details>
+<h3>接口类</h3>
+<details><summary>什么是线选法和译码法</summary><div class="in"><p><strong>线选法</strong>：直接用高位地址线当片选，<b class="kw">电路简单，但地址不连续、有重叠</b>，适合芯片少的场合。<strong>译码法</strong>：用 74LS138 等译码器产生片选，<b class="kw">地址连续、利用充分</b>，但要多一块芯片。</p></div></details>
+<details><summary>为什么扩展时要用 74LS373</summary><div class="in"><p><b class="kw">P0 口分时传送低 8 位地址和数据</b>。先出地址，ALE 下降沿时用 373 把地址<b class="kw">锁存</b>住，之后 P0 才能改传数据，地址仍保持不变。</p></div></details>
+<details><summary>A/D 转换的三个步骤和采样定理</summary><div class="in"><p><b class="kw">采样、量化、编码</b>。采样定理：采样频率要<b class="kw">不小于信号最高频率的 2 倍</b>，fs≥2fmax，才能还原信号，工程上常取 5～10 倍。</p></div></details>
+<details><summary>逐次逼近型 ADC 怎么工作</summary><div class="in"><p>从<b class="kw">最高位开始逐位试</b>：先把最高位置 1，经内部 DAC 变成电压，和输入比较，输入大就保留 1，否则改 0；再试下一位，直到最低位。像用砝码称重。n 位要比较 n 次。</p></div></details>
+<details><summary>键盘有哪两种，矩阵键盘怎么识别按键</summary><div class="in"><p><strong>独立式</strong>：一个键占一根口线，简单，键少时用。<strong>矩阵式</strong>：键放在行列交叉处，省口线，16 个键只要 8 根线。<br>识别：① <b class="kw">行全输出 0，读列</b>，有 0 说明有键按下；② <b class="kw">延时去抖</b>；③ <b class="kw">逐行输出 0，再读列</b>，确定行号和列号；④ 键号＝<b class="kw">行号×4＋列号</b>；⑤ 等松手。</p></div></details>
+<details><summary>单片机应用系统的开发步骤</summary><div class="in"><p><b class="kw">明确需求 → 总体方案和选型 → 硬件设计（原理图、制板）→ 软件设计 → 仿真调试 → 联机调试 → 烧录、现场运行</b>。用 Keil 时：建工程、选芯片、写程序、编译、生成 HEX、下载。</p></div></details>
+<h3>嵌入式系统基础：选看</h3>
+<p>课件里出现过“嵌入式”或 ARM 才背，没有就跳过。都是概念题，<strong>时间紧只看前三题。</strong></p>
+<details><summary>1. 什么是嵌入式系统，有什么特点</summary><div class="in"><p>嵌入式系统是<b class="kw">以应用为中心、以计算机技术为基础</b>，<b class="kw">软硬件可裁剪</b>，对功能、可靠性、成本、体积、功耗有严格要求的<b class="kw">专用计算机系统</b>。<br>特点：① <b class="kw">专用</b>，为一个具体任务设计；② <b class="kw">资源有限</b>，存储和算力都不多；③ <b class="kw">实时性、可靠性要求高</b>；④ 程序<b class="kw">固化在存储器里</b>，开发时要在电脑上<b class="kw">交叉编译</b>。<br>例子：路由器、空调控制板、共享单车的锁。</p></div></details>
+<details><summary>2. 嵌入式系统由哪几部分组成</summary><div class="in"><p><b class="kw">硬件</b>：嵌入式处理器、存储器、输入输出接口、外围设备。<b class="kw">软件</b>：底层驱动、嵌入式操作系统（<b class="kw">小系统可以没有</b>）、应用程序。<br>处理器分四类：<b class="kw">微控制器 MCU</b>（单片机，如 51）、<b class="kw">微处理器 MPU</b>、<b class="kw">数字信号处理器 DSP</b>、<b class="kw">片上系统 SoC</b>。</p></div></details>
+<details><summary>3. 单片机和嵌入式系统是什么关系，51 和 ARM 有什么区别</summary><div class="in"><p>单片机把 <b class="kw">CPU、存储器、定时器、串口、I/O 做在一块芯片上</b>，是嵌入式处理器的一种；用它做成的专用产品就是嵌入式系统。</p>
+<div class="tw"><table><thead><tr><th>比什么</th><th>51</th><th>ARM（如 STM32）</th></tr></thead><tbody><tr><td>位数</td><td><b class="kw">8 位</b></td><td><b class="kw">32 位</b></td></tr><tr><td>指令集</td><td><b class="kw">CISC</b>，指令长短不一</td><td><b class="kw">RISC</b>，指令少而规整，用<b class="kw">流水线</b></td></tr><tr><td>算术运算</td><td>围着 A 做</td><td>在通用寄存器之间做，访问内存只用装载、存储指令</td></tr><tr><td>速度</td><td>传统 51 是 12 个时钟周期为 1 个机器周期</td><td>主频几十兆赫以上，多数简单指令 1 个周期</td></tr><tr><td>片上资源</td><td>少：2～3 个定时器、1 个串口</td><td>多：常带多路 ADC、SPI、I²C、USB 等</td></tr><tr><td>适合</td><td>简单控制、教学</td><td>联网、显示、复杂运算</td></tr></tbody></table></div></div></details>
+<details><summary>4. UART、SPI、I²C 有什么区别</summary><div class="in"><div class="tw"><table><thead><tr><th>比什么</th><th>UART</th><th>SPI</th><th>I²C</th></tr></thead><tbody><tr><td>同步方式</td><td><b class="kw">异步</b>，没有时钟线</td><td><b class="kw">同步</b></td><td><b class="kw">同步</b></td></tr><tr><td>主要信号线</td><td>TXD、RXD</td><td>SCK、MOSI、MISO、片选</td><td><b class="kw">SCL、SDA 两根</b></td></tr><tr><td>双工</td><td>全双工</td><td><b class="kw">全双工</b></td><td><b class="kw">半双工</b></td></tr><tr><td>怎么选对象</td><td>一般一对一</td><td><b class="kw">每个从机一根片选</b></td><td><b class="kw">靠从机地址</b></td></tr><tr><td>特点</td><td>两边波特率要一致</td><td>快，但占线多</td><td>省线，<b class="kw">要接上拉电阻</b></td></tr></tbody></table></div>
+<p>传统 8051 只有 UART 硬件，SPI 和 I²C 要用 <b class="kw">I/O 口软件模拟时序</b>。</p></div></details>
+<details><summary>5. 看门狗是什么，有什么用</summary><div class="in"><p>看门狗是一个<b class="kw">独立计数的定时器</b>。程序正常时定期把它<b class="kw">清零（喂狗）</b>；程序跑飞或死循环了没人喂，它就<b class="kw">溢出，让单片机复位</b>，重新开始运行。作用是<b class="kw">提高可靠性</b>。传统 8051 没有，89S51、STM32 有。</p></div></details>
+<details><summary>6. 前后台系统和实时操作系统有什么区别</summary><div class="in"><p><strong>前后台</strong>：主程序是一个<b class="kw">大循环（后台）</b>，紧急的事交给<b class="kw">中断（前台）</b>。简单、占资源少，51 常用。<strong>实时操作系统 RTOS</strong>：把工作拆成<b class="kw">多个任务</b>，由内核按<b class="kw">优先级调度</b>，能保证<b class="kw">在规定时间内响应</b>，适合任务多的系统，如 FreeRTOS、μC/OS。</p></div></details>
+<details><summary>7. 老师讲过 STM32 才看：四个常考点</summary><div class="in"><p>① <strong>时钟</strong>：外设<b class="kw">用之前要先开时钟</b>，不开配置就无效。<br>② <strong>GPIO 八种模式</strong>：输入四种（<b class="kw">浮空、上拉、下拉、模拟</b>），输出四种（<b class="kw">推挽、开漏、复用推挽、复用开漏</b>）。推挽能主动输出高低电平；开漏只能拉低，输出高要靠上拉电阻。<br>③ <strong>NVIC</strong>：管理中断优先级，<b class="kw">抢占优先级高的可以打断低的</b>；抢占相同时，子优先级只决定谁先排队，不能打断。<br>④ <strong>定时时间</strong>＝<b class="kw">（PSC＋1）×（ARR＋1）÷定时器时钟</b>。72MHz、PSC＝7199、ARR＝9999：7200×10000÷72000000＝<strong>1 秒</strong>。</p></div></details>
+<h3>电机和温控类：先跳过</h3>
+<p>这几题来自 2021-2022 回忆题和计算机学院的实验，<strong>你们老师讲过再背</strong>。</p>
+<details><summary>简述用 PWM 控制直流电机速度的原理（2021-2022 回忆题）</summary><div class="in"><p>PWM 是<b class="kw">脉冲宽度调制</b>：周期不变，改变高电平的时间。<b class="kw">占空比 D＝高电平时间÷周期</b>，电机得到的平均电压 <b class="kw">U＝D×Us</b>。占空比越大，平均电压越高，转速越快。单片机用<b class="kw">定时器中断</b>产生 PWM，经<b class="kw">驱动电路</b>（三极管、MOS 管或 H 桥）接电机。</p></div></details>
+<details><summary>脉宽调速和改变电压调速相比有什么好处</summary><div class="in"><p>开关管只在<b class="kw">饱和和截止</b>两种状态，<b class="kw">功耗小、效率高</b>；单片机直接输出数字信号，<b class="kw">不需要 D/A</b>；调速范围宽，低速性能好。</p></div></details>
+<details><summary>温控实验里的 PID 是开环还是闭环？P、I、D 是什么意思（2021-2022 回忆题）</summary><div class="in"><p>是<b class="kw">闭环</b>。温度传感器把<b class="kw">实际温度反馈</b>回来，和设定值比较得到<b class="kw">偏差</b>，再决定加热量。<br><b class="kw">P 比例</b>：按现在的偏差大小出力，反应快，但会有静差。<b class="kw">I 积分</b>：把过去的偏差累加，<b class="kw">消除静差</b>，太强会超调。<b class="kw">D 微分</b>：看偏差变化的趋势提前刹车，<b class="kw">减小超调</b>，但怕干扰。</p></div></details>
+<details><summary>步进电机怎么控制转速和方向</summary><div class="in"><p><b class="kw">转速由脉冲频率决定</b>：每来一拍走一步，频率越高越快。<b class="kw">方向由通电顺序决定</b>，把顺序反过来就反转。<b class="kw">转过的角度由脉冲个数决定</b>。<br>转速（转／分）＝60×每秒拍数÷每转步数。</p></div></details>
+<details><summary>DS18B20 怎么读温度</summary><div class="in"><p>单总线数字温度传感器，只用一根数据线。步骤：<b class="kw">复位 → 跳过 ROM（CCH）→ 启动转换（44H）→ 等待 → 复位 → CCH → 读暂存器（BEH）→ 读两个字节</b>。默认 12 位分辨率，<b class="kw">温度＝读数×0.0625℃</b>。</p></div></details>
+<div class="box trap"><b>坑</b><p>2021-2022 回忆题把按键写在 P1.3，却要求进 INT1。INT1 的引脚是 <strong>P3.3</strong>。画图时按键接 P3.3；如果卷面明确要求接 P1.3，就再把这个点连到 P3.3，并写一句说明。</p></div>
+<label class="done"><input type="checkbox" data-done="short">这一章学完了<a href="#read">下一章：读程序和指令题</a></label></section>
+
+<section class="ch" id="read"><h2>6. 读程序和指令题<small>约 35 分钟</small></h2>
+<p><strong>怎么认</strong>：给一段汇编，问“执行后 A＝？30H＝？CY＝？”或“这段程序的功能是什么”。</p>
+<h3>固定做法：画一张表</h3>
+<ol class="step"><li>在草稿上画一行格子：题里出现的每个寄存器和单元各占一格，填上初值。没给初值的写“？”。</li><li><strong>一条一条执行</strong>，每条只改一格，把旧值划掉写新值。不要跳步。</li><li>碰到 <code>@R0</code>，先看 R0 里是几，再去找那个单元。</li><li>碰到 <code>ADD</code>、<code>SUBB</code>，顺手写出 CY。</li><li>碰到循环，只走前两圈和最后一圈，中间找规律。</li><li>问功能时用一句话答：<strong>从哪取、做什么、放到哪、共几个</strong>。</li></ol>
+<h3>只需要认识这些指令</h3>
+<div class="tw"><table><thead><tr><th>指令</th><th>干什么</th><th>影响标志</th></tr></thead><tbody><tr><td><code>MOV 目的,源</code></td><td>复制</td><td>只有写 A 时变 P</td></tr><tr><td><code>XCH A,Rn</code></td><td>交换两边</td><td>P</td></tr><tr><td><code>SWAP A</code></td><td>A 的高低 4 位交换</td><td>无</td></tr><tr><td><code>PUSH x</code>、<code>POP x</code></td><td>压栈先 SP＋1 再存；出栈先取再 SP－1</td><td>看写到哪</td></tr><tr><td><code>ADD A,x</code></td><td>A＝A＋x</td><td>CY AC OV P</td></tr><tr><td><code>ADDC A,x</code></td><td>A＝A＋x＋CY</td><td>CY AC OV P</td></tr><tr><td><code>SUBB A,x</code></td><td>A＝A－x－CY</td><td>CY AC OV P</td></tr><tr><td><code>INC</code>、<code>DEC</code></td><td>加 1、减 1</td><td><strong>不影响 CY</strong></td></tr><tr><td><code>MUL AB</code></td><td>积的高字节在 B，低字节在 A</td><td>CY＝0，积＞255 时 OV＝1</td></tr><tr><td><code>DIV AB</code></td><td>商在 A，余数在 B</td><td>CY＝0，除数为 0 时 OV＝1</td></tr><tr><td><code>DA A</code></td><td>BCD 加法后的调整</td><td>CY</td></tr><tr><td><code>ANL</code>、<code>ORL</code>、<code>XRL</code></td><td>与、或、异或</td><td>目的是 A 时只变 P</td></tr><tr><td><code>CLR A</code>、<code>CPL A</code></td><td>清 0、取反</td><td>无 CY</td></tr><tr><td><code>RL</code>、<code>RR</code></td><td>循环左移、右移，不带 CY</td><td>无</td></tr><tr><td><code>RLC</code>、<code>RRC</code></td><td>连 CY 一起循环移</td><td>CY P</td></tr><tr><td><code>JZ</code>、<code>JNZ</code></td><td>A 是 0、不是 0 就跳</td><td>无</td></tr><tr><td><code>JC</code>、<code>JNC</code></td><td>CY 是 1、是 0 就跳</td><td>无</td></tr><tr><td><code>JB</code>、<code>JNB</code></td><td>某位是 1、是 0 就跳</td><td>无</td></tr><tr><td><code>CJNE a,b,目标</code></td><td>不相等就跳</td><td><strong>a 小于 b 时 CY＝1</strong></td></tr><tr><td><code>DJNZ x,目标</code></td><td>x 减 1，不是 0 就跳</td><td>无</td></tr></tbody></table></div>
+<div class="box must"><b>与、或、异或的用途</b><p><code>ANL</code> 用 0 <strong>清零</strong>某些位，<code>ORL</code> 用 1 <strong>置 1</strong> 某些位，<code>XRL</code> 用 1 <strong>取反</strong>某些位。<br>例：<code>ANL A,#0FH</code> 保留低 4 位；<code>ORL P1,#80H</code> 把 P1.7 置 1。</p></div>
+<h3>例题一：加法后的标志</h3>
+<p>A＝85H，R0＝30H，（30H）＝AEH，执行 <code>ADD A,@R0</code>，求 A、CY、AC、OV、P。</p>
+<ol class="step"><li>R0 是 30H，所以加的是 30H 单元里的 AEH。</li><li>85H＋AEH＝133H。A 只能装两位：<strong>A＝33H</strong>，多出来的 1 是进位：<strong>CY＝1</strong>。</li><li>低 4 位 5＋14＝19，超过 15：<strong>AC＝1</strong>。</li><li>当有符号数看，85H 和 AEH 都是负数，结果 33H 却是正数，不可能：<strong>OV＝1</strong>。</li><li>33H ＝ 0011 0011B，有 4 个 1，偶数：<strong>P＝0</strong>。</li></ol>
+<div class="box must"><b>OV 快速判断</b><p>正＋正＝负，或负＋负＝正，就溢出，OV＝1。一正一负相加永远不会溢出。</p></div>
+<h3>例题二：立即数、直接、间接混用</h3>
+<p>已知（30H）＝40H，（40H）＝10H，（10H）＝00H，P1＝CAH。</p>
+<div class="cd"><div class="hd"><span>汇编</span><span><button class="btn" data-copy>复制</button></span></div><pre>      <span class="k">MOV</span>  R0,<span class="n">#30H</span>
+      <span class="k">MOV</span>  A,@R0
+      <span class="k">MOV</span>  R1,A
+      <span class="k">MOV</span>  B,@R1
+      <span class="k">MOV</span>  @R1,P1
+      <span class="k">MOV</span>  P2,P1
+      <span class="k">MOV</span>  <span class="n">10H</span>,<span class="n">#20H</span></pre></div>
+<details><summary>先自己写，再看答案</summary><div class="in"><div class="tw"><table><thead><tr><th>指令</th><th>发生了什么</th></tr></thead><tbody><tr><td><code>MOV R0,#30H</code></td><td>R0＝30H</td></tr><tr><td><code>MOV A,@R0</code></td><td>取 30H 单元，A＝40H</td></tr><tr><td><code>MOV R1,A</code></td><td>R1＝40H</td></tr><tr><td><code>MOV B,@R1</code></td><td>取 40H 单元，B＝10H</td></tr><tr><td><code>MOV @R1,P1</code></td><td>往 40H 单元写 CAH</td></tr><tr><td><code>MOV P2,P1</code></td><td>P2＝CAH</td></tr><tr><td><code>MOV 10H,#20H</code></td><td>10H 单元＝20H</td></tr></tbody></table></div>
+<p>结果：R0＝30H，A＝40H，R1＝40H，B＝10H，（40H）＝CAH，P2＝CAH，（10H）＝20H。</p></div></details>
+<h3>例题三：堆栈</h3>
+<p>SP＝60H，A＝12H，B＝34H，依次执行 <code>PUSH ACC</code>、<code>PUSH B</code>、<code>POP ACC</code>、<code>POP B</code>。</p>
+<details><summary>答案</summary><div class="in"><p>压栈后（61H）＝12H，（62H）＝34H，SP＝62H。先弹出来的是最后压进去的 34H，给了 A；再弹 12H 给 B。<br>结果：<strong>A＝34H，B＝12H，SP＝60H</strong>。功能是交换 A 和 B。</p></div></details>
+<h3>例题四：循环</h3>
+<div class="cd"><div class="hd"><span>汇编</span><span><button class="btn" data-copy>复制</button></span></div><pre>      <span class="k">MOV</span>  R2,<span class="n">#5</span>
+      <span class="k">CLR</span>  A
+LOOP: <span class="k">ADD</span>  A,R2
+      <span class="k">DJNZ</span> R2,LOOP
+      <span class="k">MOV</span>  <span class="n">30H</span>,A</pre></div>
+<details><summary>答案</summary><div class="in"><p>第 1 圈 A＝5，R2 变 4；第 2 圈 A＝9，R2 变 3；一直到 R2 变 0。A＝5＋4＋3＋2＋1＝15＝0FH。<br>结果：（30H）＝<strong>0FH</strong>，R2＝0，循环体执行 5 次。功能：求 1 到 5 的和。</p></div></details>
+<h3>例题五：移位</h3>
+<p>A＝0C5H，CY＝0。分别执行 <code>RL A</code>、<code>RLC A</code>、<code>SWAP A</code>，A 各是多少？</p>
+<details><summary>答案</summary><div class="in"><p>C5H ＝ 1100 0101B。<br><code>RL A</code>：最高位 1 转到最低位，1000 1011B＝<strong>8BH</strong>。<br><code>RLC A</code>：最低位补进原来的 CY＝0，1000 1010B＝<strong>8AH</strong>，CY＝1。<br><code>SWAP A</code>：两个十六进制字对调，<strong>5CH</strong>。<br>左移一位相当于乘 2，右移一位相当于除以 2（移出去的是 0 时）。</p></div></details>
+<h3>例题六：查表</h3>
+<div class="cd"><div class="hd"><span>汇编</span><span><button class="btn" data-copy>复制</button></span></div><pre>      <span class="k">MOV</span>  A,<span class="n">#03H</span>
+      <span class="k">MOV</span>  DPTR,#TAB
+      <span class="k">MOVC</span> A,@A+DPTR
+      <span class="k">SJMP</span> $
+TAB:  <span class="k">DB</span>   <span class="n">3FH</span>,<span class="n">06H</span>,<span class="n">5BH</span>,<span class="n">4FH</span>,<span class="n">66H</span></pre></div>
+<details><summary>答案</summary><div class="in"><p>从 0 开始数第 3 个：3FH 是第 0 个，06H 第 1，5BH 第 2，4FH 第 3。<strong>A＝4FH</strong>，正好是共阴数码管“3”的段码。</p></div></details>
+<h3>单步看它怎么跑</h3>
+<p>看不懂哪条就在这里点一下。橙色格子是这一步刚变的。这个仿真器跑真正的 8051 指令，你也可以把作业题粘进来。</p>
+<div class="tool" id="sim">
+<div class="row"><label style="flex:1 1 240px">选一个例子<select id="s-ex" style="width:100%"></select></label><button class="btn" id="s-load">载入框里的程序</button></div>
+<div class="sim" style="margin-top:14px"><textarea id="s-src" spellcheck="false" aria-label="汇编源程序"></textarea><div class="lst" id="s-lst" tabindex="0" aria-label="当前执行位置"></div></div>
+<div class="qbar"><button class="btn main" id="s-step">单步</button><button class="btn" id="s-over">跳过子程序</button><button class="btn" id="s-run">连续运行</button><button class="btn" id="s-reset">复位</button><button class="btn" id="s-i0">按下 INT0</button><button class="btn" id="s-i1">按下 INT1</button></div>
+<div class="out say" id="s-say" aria-live="polite"></div>
+<div class="regs" id="s-regs" style="margin-top:12px"></div>
+<div class="ram" id="s-ram"></div>
+</div>
+<div class="box ok"><b>完全看不懂时怎么写</b><p>把每条指令右边都写一句中文注释，最后写一句“功能：对若干个数据进行处理并存入 ×× 单元”。能写对几条就可能拿几条的步骤分。</p></div>
+<label class="done"><input type="checkbox" data-done="read">这一章学完了<a href="#calc">下一章：计算题</a></label></section>
+
+<section class="ch" id="calc"><h2>7. 计算题<small>约 45 分钟</small></h2>
+<p>计算题步骤固定，最适合突击。<strong>每题都先写公式，再代数字</strong>，最后算错也可能有步骤分。</p>
+<h3>一、机器周期和指令时间</h3>
+<p>机器周期 ＝ 12 ÷ 晶振频率</p>
+<div class="tw"><table><thead><tr><th>晶振</th><th>机器周期</th></tr></thead><tbody><tr><td>12MHz</td><td>1μs</td></tr><tr><td>6MHz</td><td>2μs</td></tr><tr><td>11.0592MHz</td><td>约 1.085μs</td></tr></tbody></table></div>
+<p><strong>例</strong>：晶振 6MHz，<code>MUL AB</code> 要多久？<br>机器周期＝12÷6MHz＝2μs，乘法 4 个机器周期，4×2＝<strong>8μs</strong>。</p>
+<h4>延时子程序算时间</h4>
+<div class="cd"><div class="hd"><span>汇编</span><span><button class="btn" data-copy>复制</button></span></div><pre>DELAY: <span class="k">MOV</span>  R7,<span class="n">#200</span>    <span class="c">; 1 个周期</span>
+D1:    <span class="k">MOV</span>  R6,<span class="n">#250</span>    <span class="c">; 1 个周期，执行 200 次</span>
+D2:    <span class="k">DJNZ</span> R6,D2      <span class="c">; 2 个周期，每轮 250 次</span>
+       <span class="k">DJNZ</span> R7,D1      <span class="c">; 2 个周期，执行 200 次</span>
+       <span class="k">RET</span>             <span class="c">; 2 个周期</span></pre></div>
+<ol class="step"><li>从最里层算：250×2＝500 个周期。</li><li>往外一层：每轮 1＋500＋2＝503，共 200 轮，503×200＝100600。</li><li>加头尾：1＋100600＋2＝100603 个机器周期。</li><li>12MHz 时约 <strong>100.6ms</strong>。</li></ol>
+<p>考试一般允许近似：200×250×2μs＝100ms，写上“约”。</p>
+<h3>二、定时器初值（最常考）</h3>
+<div class="box must"><b>四步</b><ol class="step"><li>算机器周期：12÷晶振。</li><li>算要数几下：N＝定时时间÷机器周期。</li><li>选方式：N≤256 用方式 2，N≤65536 用方式 1（N≤8192 也可用方式 0），再大就用方式 1 加软件计数。</li><li>初值 X＝最大计数－N，换成十六进制，高两位给 TH，低两位给 TL。</li></ol></div>
+<p><strong>例 1</strong>：晶振 6MHz，T0 方式 1，定时 100ms，求初值。<br>机器周期 2μs；N＝100ms÷2μs＝50000；X＝65536－50000＝15536＝<strong>3CB0H</strong>。<br>所以 <code>TH0=3CH</code>，<code>TL0=0B0H</code>，<code>TMOD=01H</code>。</p>
+<p><strong>例 2</strong>：晶振 12MHz，在 P1.0 输出<strong>频率 1kHz</strong> 的方波，用 T0 方式 1，求初值。<br>频率 1kHz，周期 1ms，高低各一半，所以<strong>定时 0.5ms</strong> 翻转一次。N＝500；X＝65536－500＝65036＝<strong>FE0CH</strong>。</p>
+<div class="box trap"><b>坑</b><p>题目给的是方波<strong>周期或频率</strong>时，定时时间是<strong>半个周期</strong>。很多人直接拿整个周期去算。</p></div>
+<p><strong>例 3</strong>：12MHz，要定时 1 秒。<br>方式 1 最长 65.536ms，不够。取定时 50ms，中断 20 次就是 1 秒，用一个变量计数。</p>
+<p><strong>例 4</strong>：T1 对外部脉冲计数，每 100 个脉冲中断一次，用方式 2。<br>计数和晶振无关：X＝256－100＝156＝<strong>9CH</strong>，<code>TMOD=60H</code>（T1 计数、方式 2）。</p>
+<h4>TMOD 怎么拼</h4>
+<div class="bits"><span><small>D7</small>GATE</span><span><small>D6</small>C/T</span><span><small>D5</small>M1</span><span><small>D4</small>M0</span><span><small>D3</small>GATE</span><span><small>D2</small>C/T</span><span><small>D1</small>M1</span><span><small>D0</small>M0</span></div>
+<p>左边四位是 T1，右边四位是 T0，不用的那半边填 0。</p>
+<div class="tw"><table><thead><tr><th>要求</th><th>二进制</th><th>TMOD</th></tr></thead><tbody><tr><td>T0 定时，方式 1</td><td>0000 0001</td><td>01H</td></tr><tr><td>T0 定时，方式 2</td><td>0000 0010</td><td>02H</td></tr><tr><td>T0 计数，方式 1</td><td>0000 0101</td><td>05H</td></tr><tr><td>T1 定时，方式 1</td><td>0001 0000</td><td>10H</td></tr><tr><td>T1 定时，方式 2（串口用）</td><td>0010 0000</td><td>20H</td></tr><tr><td>T1 方式 2，T0 方式 1，都定时</td><td>0010 0001</td><td>21H</td></tr></tbody></table></div>
+<div class="tool" id="t-timer"><h4>定时初值计算器，带步骤</h4><div class="row"><label>晶振 MHz<input type="number" data-f value="12" step="any" min="0.1"></label><label>方式<select data-m><option value="1">方式 1（16 位）</option><option value="2">方式 2（8 位）</option><option value="0">方式 0（13 位）</option></select></label><label>定时时间<input type="number" data-t value="50" step="any" min="0"></label><label>单位<select data-u><option value="1000">毫秒 ms</option><option value="1">微秒 μs</option></select></label></div><div class="out" aria-live="polite"></div></div>
+<div class="box trap"><b>方式 0 的 TL 只有 5 位</b><p>方式 0 是 13 位：初值换成 13 位二进制后，<strong>高 8 位给 TH，低 5 位给 TL</strong>，不能按普通十六进制拆。计算器选方式 0 会帮你拆好。</p></div>
+<h3>三、串口波特率</h3>
+<div class="box must"><b>直接背反解公式（T1 方式 2，SMOD＝0）</b><p>X ＝ 256 － fosc ÷（384 × 波特率）<br>SMOD＝1 时，384 换成 192。</p></div>
+<p><strong>例</strong>：fosc＝11.0592MHz，波特率 9600，SMOD＝0，求 T1 初值。<br>X＝256－11059200÷（384×9600）＝256－3＝253＝<strong>FDH</strong>。<code>TH1=TL1=0FDH</code>。</p>
+<p><strong>为什么用 11.0592MHz</strong>：算出来正好是整数，波特率没有误差。12MHz 算 9600 得 3.26，取 3 后误差约 8.5%，通信会出错。</p>
+<div class="tool" id="t-baud"><h4>波特率计算器</h4><div class="row"><label>晶振 MHz<input type="number" data-f value="11.0592" step="any" min="0.1"></label><label>波特率<select data-b><option>9600</option><option>4800</option><option>2400</option><option>1200</option><option>19200</option></select></label><label>SMOD<select data-s><option>0</option><option>1</option></select></label></div><div class="out" aria-live="polite"></div></div>
+<p><strong>传多少数据要多久</strong>：方式 1 一帧 10 位。9600 波特率每秒最多传 9600÷10＝960 个字节。</p>
+<h3>四、存储器地址范围</h3>
+<p><strong>怎么认</strong>：给一张扩展图或片选接法，问地址范围；或者问要几片芯片。</p>
+<ol class="step"><li>看容量，定地址线根数。8KB＝2<sup>13</sup>，13 根，A0～A12。</li><li>列 A15～A0 共 16 格，剩下的高位里，片选线填有效值，没接的线一般填 1（题目说填 0 就填 0）。</li><li>芯片自己的地址线全填 0，得<strong>首地址</strong>；全填 1，得<strong>末地址</strong>。</li></ol>
+<p><strong>例 1</strong>：一片 6264（8KB），CE 接 P2.7，A13、A14 没接、取 1，求地址范围。</p>
+<div class="tw"><table><thead><tr><th>A15</th><th>A14</th><th>A13</th><th>A12～A0</th><th>地址</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>1</td><td>全 0</td><td>6000H</td></tr><tr><td>0</td><td>1</td><td>1</td><td>全 1</td><td>7FFFH</td></tr></tbody></table></div>
+<p>范围是 <strong>6000H～7FFFH</strong>。A14、A13 没接，所以还有别的重叠地址，如 0000H～1FFFH。</p>
+<p><strong>例 2</strong>：74LS138 的 C、B、A 接 A15、A14、A13，Y2 接一片 8KB 芯片，求范围。<br>Y2 有效说明 A15A14A13＝010，首地址 0100 0000 0000 0000B＝<strong>4000H</strong>，末地址 <strong>5FFFH</strong>。</p>
+<p><strong>由范围求容量</strong>：（末地址－首地址＋1）。2000H～27FFH：27FFH－2000H＋1＝800H＝2048＝<strong>2KB</strong>。记住 400H 是 1KB，1000H 是 4KB，2000H 是 8KB。</p>
+<p><strong>要几片</strong>：用 2114（1K×4 位）组成 4K×8 位：先凑位数 8÷4＝2 片一组，再凑容量 4÷1＝4 组，共 <strong>8 片</strong>。</p>
+<h3>五、相对转移的偏移量</h3>
+<p>rel ＝ 目标地址 －（本指令地址＋本指令字节数）</p>
+<p><strong>例</strong>：<code>SJMP</code> 在 2000H，目标 2010H。SJMP 是 2 字节，rel＝2010H－2002H＝<strong>0EH</strong>。<br>往回跳得负数，写补码：目标 1FF0H 时，1FF0H－2002H＝－12H，补码 <strong>EEH</strong>。<br><code>SJMP $</code> 的 rel 是 －2，也就是 <strong>FEH</strong>，机器码 <code>80 FE</code>。</p>
+<h3>六、A/D、D/A</h3>
+<ul><li>分辨率＝参考电压÷2<sup>n</sup>。8 位、5V：约 19.5mV。</li><li>数字量＝输入电压÷参考电压×2<sup>n</sup>。8 位、5V、输入 2V：2÷5×256＝102.4，取 102＝<strong>66H</strong>。</li><li>D/A 输出电压大小＝数字量÷256×参考电压。80H、5V：2.5V（单级运放输出时带负号）。</li></ul>
+<h3>七、PWM 和电机</h3>
+<ul><li>占空比＝高电平时间÷周期×100%；平均电压＝占空比×电源电压。周期 10ms、高电平 3ms、12V 电源：占空比 30%，平均 3.6V。</li><li>步进电机：每拍时间＝60÷（转速×每转步数）秒。60 转／分、每转 24 步：60÷（60×24）＝41.67ms。12MHz 方式 1 的初值是 65536－41667＝23869＝<strong>5D3DH</strong>。</li></ul>
+<div class="box ok"><b>没时间就只练</b><p>初值例 1、例 2，波特率例题，地址范围例 1。每题在纸上重算一遍。</p></div>
+<label class="done"><input type="checkbox" data-done="calc">这一章学完了<a href="#wire">下一章：接口画图题</a></label></section>
+
+<section class="ch" id="wire"><h2>8. 接口画图题<small>约 35 分钟</small></h2>
+<p><strong>怎么认</strong>：“画出……的连接图”“扩展一片……”“设计……接口电路”。</p>
+<h3>画图题怎么拿分</h3>
+<ol class="step"><li>左边画一个大方框写 80C51，右边画芯片方框，中间留空。</li><li>先写引脚名，再连线。<strong>引脚名和方向对了，线画得丑也不要紧</strong>。</li><li>电源、地、限流电阻、上拉电阻记得画。</li><li>多根线画一条粗线，旁边写 8，表示总线。</li><li>图旁写一行说明，比如“P1.1 输出 0 时 LED 亮”。没画完，说明也能帮阅卷人看懂。</li></ol>
+<h3>图一：最小系统</h3>
+<figure><div class="fw"><svg class="cir" viewBox="0 0 640 330" role="img" aria-label="51 单片机最小系统电路图：电源、晶振、复位、EA 接高电平"><rect class="chip" x="300" y="40" width="170" height="250" rx="3"/><text x="385" y="60" text-anchor="middle" class="nm">80C51</text><text x="307" y="94" text-anchor="start">XTAL1</text><text x="296" y="86" text-anchor="end" class="no">19</text><text x="307" y="154" text-anchor="start">XTAL2</text><text x="296" y="146" text-anchor="end" class="no">18</text><text x="307" y="234" text-anchor="start">RST</text><text x="296" y="226" text-anchor="end" class="no">9</text><text x="463" y="94" text-anchor="end">VCC</text><text x="474" y="86" text-anchor="start" class="no">40</text><text x="463" y="154" text-anchor="end">EA</text><text x="474" y="146" text-anchor="start" class="no">31</text><text x="463" y="234" text-anchor="end">GND</text><text x="474" y="226" text-anchor="start" class="no">20</text><path class="ovl" d="M448.2 142h14.8"/><polyline class="w" points="300,90 130,90"/><polyline class="w" points="300,150 130,150"/><path class="w" d="M240 90v18M229 108h22M229 132h22M240 132v18"/><rect class="part" x="229" y="113" width="22" height="14"/><text x="222" y="118" text-anchor="end" class="sm">晶振</text><text x="222" y="133" text-anchor="end" class="sm">12MHz</text><circle class="dot" cx="240" cy="90" r="3.5"/><circle class="dot" cx="240" cy="150" r="3.5"/><path class="w" d="M86 90h18M104 79v22M111 79v22M111 90h19"/><text x="108" y="74" text-anchor="middle" class="sm">30pF</text><path class="w" d="M86 150h18M104 139v22M111 139v22M111 150h19"/><text x="108" y="134" text-anchor="middle" class="sm">30pF</text><polyline class="w" points="86,90 60,90 60,166"/><polyline class="w" points="86,150 60,150"/><circle class="dot" cx="60" cy="150" r="3.5"/><path class="w" d="M60 166v8M50 174h20M54 178h12M58 182h4"/><polyline class="w" points="300,230 190,230"/><circle class="dot" cx="190" cy="230" r="3.5"/><path class="w" d="M190 186v18M179 204h22M179 211h22M190 211v19"/><text x="206" y="213" text-anchor="start" class="sm">10μF</text><path class="w" d="M190 186v-8M182 178h16"/><text x="190" y="173" text-anchor="middle" class="pw">+5V</text><path class="w" d="M190 230v8M190 266v8"/><rect class="part" x="184" y="238" width="12" height="28"/><text x="202" y="257" text-anchor="start" class="sm">10kΩ</text><path class="w" d="M190 274v8M180 282h20M184 286h12M188 290h4"/><polyline class="w" points="190,230 130,230"/><path class="w" d="M130 186v12M130 220v10M130 220l-13 -20"/><circle class="node" cx="130" cy="198" r="2.5"/><circle class="node" cx="130" cy="220" r="2.5"/><text x="118" y="214" text-anchor="end" class="sm">复位键</text><polyline class="w" points="130,186 190,186"/><circle class="dot" cx="190" cy="186" r="3.5"/><polyline class="w" points="470,90 540,90"/><path class="w" d="M540 90v-8M532 82h16"/><text x="540" y="77" text-anchor="middle" class="pw">+5V</text><polyline class="w" points="470,150 540,150 540,90"/><circle class="dot" cx="540" cy="90" r="3.5"/><polyline class="w" points="470,230 540,230"/><path class="w" d="M540 230v8M530 238h20M534 242h12M538 246h4"/><text x="556" y="154" text-anchor="start" class="sm">用片内 ROM</text></svg></div><figcaption>上电瞬间电容相当于短路，RST 是高电平；充满后变低，复位结束。</figcaption></figure>
+<p>记四块：<strong>电源、晶振（两个 30pF）、复位（10μF 加 10kΩ）、EA 接高</strong>。</p>
+<h3>图二：LED 加按键中断</h3>
+<p>2021-2022 回忆题：每按一次 S1，进 INT1 中断点亮 LED。</p>
+<figure><div class="fw"><svg class="cir" viewBox="0 0 620 270" role="img" aria-label="按键接 P3.3 触发 INT1，P1.1 低电平点亮 LED"><rect class="chip" x="220" y="40" width="180" height="190" rx="3"/><text x="310" y="60" text-anchor="middle" class="nm">80C51</text><text x="227" y="134" text-anchor="start">P3.3/INT1</text><text x="216" y="126" text-anchor="end" class="no">13</text><text x="393" y="134" text-anchor="end">P1.1</text><text x="404" y="126" text-anchor="start" class="no">2</text><polyline class="w" points="220,130 120,130"/><circle class="dot" cx="120" cy="130" r="3.5"/><path class="w" d="M120 86v8M120 122v8"/><rect class="part" x="114" y="94" width="12" height="28"/><text x="108" y="113" text-anchor="end" class="sm">10kΩ</text><path class="w" d="M120 86v-8M112 78h16"/><text x="120" y="73" text-anchor="middle" class="pw">+5V</text><path class="w" d="M120 130v12M120 164v10M120 164l-13 -20"/><circle class="node" cx="120" cy="142" r="2.5"/><circle class="node" cx="120" cy="164" r="2.5"/><text x="108" y="158" text-anchor="end" class="sm">S1</text><path class="w" d="M120 174v8M110 182h20M114 186h12M118 190h4"/><polyline class="w" points="400,130 480,130"/><path class="w" d="M480 130h8M516 130h8"/><rect class="part" x="488" y="124" width="28" height="12"/><text x="502" y="119" text-anchor="middle" class="sm">470Ω</text><polyline class="w" points="524,130 560,130"/><polyline class="w" points="560,130 560,104"/><path class="w" d="M560 60v10M560 90v14M550 90h20"/><path class="led" d="M550 70h20l-10 20z"/><path class="w" d="M573 74l9 -7M575 82l9 -7"/><text x="546" y="84" text-anchor="end" class="sm">LED</text><path class="w" d="M560 60v-8M552 52h16"/><text x="560" y="47" text-anchor="middle" class="pw">+5V</text><text x="20" y="256" text-anchor="start" class="sm">按下 → P3.3 由高变低 → 触发 INT1</text><text x="420" y="176" text-anchor="start" class="sm">P1.1 输出 0，LED 亮</text></svg></div><figcaption>按键接 P3.3 才能进 INT1。LED 用低电平点亮，因为 51 引脚拉低的能力比输出高电平强。</figcaption></figure>
+<p>配套程序在第 9 章“外部中断”模板后面。题目如果问限流电阻：（5－2）÷470≈6.4mA，亮度够，电流也安全。</p>
+<h3>图三：万能扩展图</h3>
+<p><strong>这张图背一次，扩展题都能用。</strong> 换芯片只是改右边的名字和两三根控制线。</p>
+<figure><div class="fw"><svg class="cir" viewBox="0 0 700 400" role="img" aria-label="用 74LS373 扩展一片 62256 数据存储器的连线图"><rect class="chip" x="20" y="30" width="150" height="340" rx="3"/><text x="95" y="50" text-anchor="middle" class="nm">80C51</text><text x="163" y="94" text-anchor="end">P0.0~P0.7</text><text x="163" y="154" text-anchor="end">ALE</text><text x="163" y="224" text-anchor="end">P2.0~P2.6</text><text x="163" y="264" text-anchor="end">P2.7</text><text x="163" y="304" text-anchor="end">RD</text><text x="163" y="344" text-anchor="end">WR</text><path class="ovl" d="M148.2 292h14.8"/><path class="ovl" d="M148.2 332h14.8"/><rect class="chip" x="270" y="50" width="140" height="135" rx="3"/><text x="340" y="70" text-anchor="middle" class="nm">74LS373</text><text x="277" y="94" text-anchor="start">D0~D7</text><text x="277" y="154" text-anchor="start">G</text><text x="403" y="94" text-anchor="end">Q0~Q7</text><text x="340" y="176" text-anchor="middle" class="sm">OE 接地</text><rect class="chip" x="510" y="30" width="165" height="340" rx="3"/><text x="592.5" y="50" text-anchor="middle" class="nm">62256（32KB）</text><text x="517" y="94" text-anchor="start">A0~A7</text><text x="517" y="204" text-anchor="start">D0~D7</text><text x="517" y="224" text-anchor="start">A8~A14</text><text x="517" y="264" text-anchor="start">CE</text><text x="517" y="304" text-anchor="start">OE</text><text x="517" y="344" text-anchor="start">WE</text><path class="ovl" d="M517 252h14.8"/><path class="ovl" d="M517 292h14.8"/><path class="ovl" d="M517 332h14.8"/><polyline class="bus" points="170,90 270,90"/><polyline class="bus" points="410,90 510,90"/><polyline class="w" points="170,150 270,150"/><polyline class="bus" points="220,90 220,200 510,200"/><circle class="dot" cx="220" cy="90" r="3.5"/><polyline class="bus" points="170,220 510,220"/><polyline class="w" points="170,260 510,260"/><polyline class="w" points="170,300 510,300"/><polyline class="w" points="170,340 510,340"/><text x="460" y="80" text-anchor="middle" class="sm">低 8 位地址</text><text x="440" y="195" text-anchor="middle" class="sm">数据</text><text x="345" y="236" text-anchor="middle" class="sm">高位地址</text><text x="345" y="255" text-anchor="middle" class="sm">片选</text><text x="345" y="295" text-anchor="middle" class="sm">读</text><text x="345" y="335" text-anchor="middle" class="sm">写</text><text x="245" y="143" text-anchor="middle" class="sm">锁存</text></svg></div><figcaption>扩展 32KB 数据存储器，地址 0000H～7FFFH。</figcaption></figure>
+<div class="box must"><b>扩展四句话</b><ol class="step"><li><strong>P0 → 373 → 低 8 位地址</strong>，373 的 G 接 ALE，OE 接地。</li><li><strong>P0 直接 → 数据线</strong>。</li><li><strong>P2 → 高位地址</strong>，剩下最高的那根做片选。</li><li><strong>RAM 接 RD、WR；ROM 接 PSEN</strong>。</li></ol></div>
+<div class="tw"><table><thead><tr><th>芯片</th><th>类型</th><th>容量</th><th>地址线</th><th>高位地址接</th></tr></thead><tbody><tr><td>2716 / 6116</td><td>ROM / RAM</td><td>2KB</td><td>A0～A10</td><td>P2.0～P2.2</td></tr><tr><td>2764 / 6264</td><td>ROM / RAM</td><td>8KB</td><td>A0～A12</td><td>P2.0～P2.4</td></tr><tr><td>27128</td><td>ROM</td><td>16KB</td><td>A0～A13</td><td>P2.0～P2.5</td></tr><tr><td>27256 / 62256</td><td>ROM / RAM</td><td>32KB</td><td>A0～A14</td><td>P2.0～P2.6</td></tr></tbody></table></div>
+<h4>换成程序存储器</h4>
+<figure><div class="fw"><svg class="cir" viewBox="0 0 700 360" role="img" aria-label="用 74LS373 扩展一片 27256 程序存储器的连线图"><rect class="chip" x="20" y="30" width="150" height="300" rx="3"/><text x="95" y="50" text-anchor="middle" class="nm">80C51</text><text x="27" y="304" text-anchor="start">EA</text><text x="163" y="94" text-anchor="end">P0.0~P0.7</text><text x="163" y="154" text-anchor="end">ALE</text><text x="163" y="224" text-anchor="end">P2.0~P2.6</text><text x="163" y="264" text-anchor="end">PSEN</text><path class="ovl" d="M133.4 252h29.6"/><path class="ovl" d="M27 292h14.8"/><polyline class="w" points="20,300 8,300 8,330"/><path class="w" d="M8 330v8M1 338h14M4 342h8M7 346h2"/><rect class="chip" x="270" y="50" width="140" height="135" rx="3"/><text x="340" y="70" text-anchor="middle" class="nm">74LS373</text><text x="277" y="94" text-anchor="start">D0~D7</text><text x="277" y="154" text-anchor="start">G</text><text x="403" y="94" text-anchor="end">Q0~Q7</text><text x="340" y="176" text-anchor="middle" class="sm">OE 接地</text><rect class="chip" x="510" y="30" width="165" height="300" rx="3"/><text x="592.5" y="50" text-anchor="middle" class="nm">27256（32KB）</text><text x="517" y="94" text-anchor="start">A0~A7</text><text x="517" y="204" text-anchor="start">D0~D7</text><text x="517" y="224" text-anchor="start">A8~A14</text><text x="517" y="264" text-anchor="start">OE</text><text x="517" y="304" text-anchor="start">CE</text><path class="ovl" d="M517 252h14.8"/><path class="ovl" d="M517 292h14.8"/><polyline class="bus" points="170,90 270,90"/><polyline class="bus" points="410,90 510,90"/><polyline class="w" points="170,150 270,150"/><polyline class="bus" points="220,90 220,200 510,200"/><circle class="dot" cx="220" cy="90" r="3.5"/><polyline class="bus" points="170,220 510,220"/><polyline class="w" points="170,260 510,260"/><polyline class="w" points="510,300 470,300"/><path class="w" d="M470 300v8M460 308h20M464 312h12M468 316h4"/><text x="460" y="80" text-anchor="middle" class="sm">低 8 位地址</text><text x="440" y="195" text-anchor="middle" class="sm">指令</text><text x="345" y="236" text-anchor="middle" class="sm">高位地址</text><text x="345" y="255" text-anchor="middle" class="sm">读程序存储器</text><text x="245" y="143" text-anchor="middle" class="sm">锁存</text></svg></div><figcaption>只有一片 ROM 时 CE 可以直接接地。用 8031 或只用片外 ROM 时 EA 接地。</figcaption></figure>
+<h4>又要 ROM 又要 RAM</h4>
+<p>两张图合在一起：地址线、数据线全部并联；ROM 的 OE 接 PSEN，RAM 的 OE、WE 接 RD、WR。地址可以相同，因为控制信号不同，不会冲突。</p>
+<h3>图四：扩展 8255</h3>
+<figure><div class="fw"><svg class="cir" viewBox="0 0 700 330" role="img" aria-label="80C51 通过 74LS373 扩展 8255 的连线图"><rect class="chip" x="20" y="30" width="150" height="270" rx="3"/><text x="95" y="50" text-anchor="middle" class="nm">80C51</text><text x="163" y="84" text-anchor="end">P0.0~P0.7</text><text x="163" y="124" text-anchor="end">ALE</text><text x="163" y="194" text-anchor="end">P2.7</text><text x="163" y="224" text-anchor="end">RD</text><text x="163" y="254" text-anchor="end">WR</text><text x="163" y="284" text-anchor="end">RST</text><path class="ovl" d="M148.2 212h14.8"/><path class="ovl" d="M148.2 242h14.8"/><rect class="chip" x="270" y="40" width="130" height="100" rx="3"/><text x="335" y="60" text-anchor="middle" class="nm">74LS373</text><text x="277" y="84" text-anchor="start">D0~D7</text><text x="277" y="124" text-anchor="start">G</text><text x="393" y="84" text-anchor="end">Q0</text><text x="393" y="109" text-anchor="end">Q1</text><rect class="chip" x="490" y="30" width="180" height="270" rx="3"/><text x="580" y="50" text-anchor="middle" class="nm">8255</text><text x="497" y="84" text-anchor="start">A0</text><text x="497" y="109" text-anchor="start">A1</text><text x="497" y="164" text-anchor="start">D0~D7</text><text x="497" y="194" text-anchor="start">CS</text><text x="497" y="224" text-anchor="start">RD</text><text x="497" y="254" text-anchor="start">WR</text><text x="497" y="284" text-anchor="start">RESET</text><text x="663" y="94" text-anchor="end">PA 口</text><text x="663" y="154" text-anchor="end">PB 口</text><text x="663" y="214" text-anchor="end">PC 口</text><path class="ovl" d="M497 182h14.8"/><path class="ovl" d="M497 212h14.8"/><path class="ovl" d="M497 242h14.8"/><polyline class="bus" points="170,80 270,80"/><polyline class="w" points="170,120 270,120"/><polyline class="w" points="400,80 490,80"/><polyline class="w" points="400,105 490,105"/><polyline class="bus" points="220,80 220,160 490,160"/><circle class="dot" cx="220" cy="80" r="3.5"/><polyline class="w" points="170,190 490,190"/><polyline class="w" points="170,220 490,220"/><polyline class="w" points="170,250 490,250"/><polyline class="w" points="170,280 490,280"/><text x="330" y="185" text-anchor="middle" class="sm">片选</text></svg></div><figcaption>A1A0 来自 373 的 Q1、Q0，P2.7 做片选。</figcaption></figure>
+<p>没接的地址线取 1 时，四个地址是：A 口 <code>7FFCH</code>，B 口 <code>7FFDH</code>，C 口 <code>7FFEH</code>，控制口 <code>7FFFH</code>。</p>
+<p>控制字例子：A 口输入、B 口输出、C 口输出，都用方式 0：<code>1001 0000B</code>＝<strong>90H</strong>。A、B、C 全输出是 <strong>80H</strong>。</p>
+<div class="bits"><span><small>D7</small>1</span><span><small>D6</small>A方式</span><span><small>D5</small>A方式</span><span><small>D4</small>A口</span><span><small>D3</small>C高4位</span><span><small>D2</small>B方式</span><span><small>D1</small>B口</span><span><small>D0</small>C低4位</span></div>
+<div class="cd"><div class="hd"><span>8255：开关控制 LED</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="c">; 8255 的 A、B、C、控制口地址为 7FFCH~7FFFH</span>
+<span class="c">; A 口输入（接 8 个开关），B 口输出（接 8 个 LED），让 LED 跟着开关变</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   DPTR,<span class="n">#7FFFH</span>  <span class="c">; 指向控制口</span>
+        <span class="k">MOV</span>   A,<span class="n">#90H</span>       <span class="c">; 1001 0000B：A 口输入，B、C 口输出，都是方式 0</span>
+        <span class="k">MOVX</span>  @DPTR,A      <span class="c">; 写控制字</span>
+LOOP:   <span class="k">MOV</span>   DPTR,<span class="n">#7FFCH</span>  <span class="c">; 指向 A 口</span>
+        <span class="k">MOVX</span>  A,@DPTR      <span class="c">; 读开关</span>
+        <span class="k">INC</span>   DPTR         <span class="c">; 指向 B 口 7FFDH</span>
+        <span class="k">MOVX</span>  @DPTR,A      <span class="c">; 送 LED</span>
+        <span class="k">SJMP</span>  LOOP
+        <span class="k">END</span></pre></div>
+<h3>图五：ADC0809</h3>
+<figure><div class="fw"><svg class="cir" viewBox="0 0 740 420" role="img" aria-label="80C51 与 ADC0809 的连线图"><rect class="chip" x="20" y="30" width="150" height="360" rx="3"/><text x="95" y="50" text-anchor="middle" class="nm">80C51</text><text x="163" y="84" text-anchor="end">P0.0~P0.7</text><text x="163" y="134" text-anchor="end">ALE</text><text x="163" y="204" text-anchor="end">WR</text><text x="163" y="244" text-anchor="end">P2.7</text><text x="163" y="284" text-anchor="end">RD</text><text x="163" y="354" text-anchor="end">INT1</text><path class="ovl" d="M148.2 192h14.8"/><path class="ovl" d="M148.2 272h14.8"/><path class="ovl" d="M133.4 342h29.6"/><rect class="chip" x="270" y="40" width="130" height="110" rx="3"/><text x="335" y="60" text-anchor="middle" class="nm">74LS373</text><text x="277" y="84" text-anchor="start">D0~D7</text><text x="277" y="134" text-anchor="start">G</text><text x="393" y="84" text-anchor="end">Q0~Q2</text><rect class="chip" x="540" y="30" width="170" height="360" rx="3"/><text x="625" y="50" text-anchor="middle" class="nm">ADC0809</text><text x="547" y="84" text-anchor="start">A、B、C</text><text x="547" y="174" text-anchor="start">D0~D7</text><text x="547" y="224" text-anchor="start">START</text><text x="547" y="249" text-anchor="start">ALE</text><text x="547" y="284" text-anchor="start">OE</text><text x="547" y="354" text-anchor="start">EOC</text><text x="703" y="84" text-anchor="end">IN0</text><text x="703" y="114" text-anchor="end">～</text><text x="703" y="144" text-anchor="end">IN7</text><text x="703" y="304" text-anchor="end">CLK</text><polyline class="bus" points="170,80 270,80"/><polyline class="w" points="170,130 270,130"/><polyline class="bus" points="400,80 540,80"/><polyline class="bus" points="220,80 220,170 540,170"/><circle class="dot" cx="220" cy="80" r="3.5"/><polyline class="w" points="170,200 320,200 320,212 342,212"/><polyline class="w" points="170,240 300,240"/><circle class="dot" cx="300" cy="240" r="3.5"/><polyline class="w" points="300,240 300,228 342,228"/><path class="part" d="M338 205q9 15 0 30h8q20 -2 27 -15q-7 -13 -27 -15z"/><circle class="part" cx="377" cy="220" r="4"/><polyline class="w" points="381,220 540,220"/><circle class="dot" cx="500" cy="220" r="3.5"/><polyline class="w" points="500,220 500,245 540,245"/><polyline class="w" points="300,240 300,272 342,272"/><polyline class="w" points="170,280 280,280 280,288 342,288"/><path class="part" d="M338 265q9 15 0 30h8q20 -2 27 -15q-7 -13 -27 -15z"/><circle class="part" cx="377" cy="280" r="4"/><polyline class="w" points="381,280 540,280"/><polyline class="w" points="540,350 395,350"/><g transform="translate(760 0) scale(-1 1)"><path class="part" d="M367 339v22l19 -11z"/><circle class="part" cx="390" cy="350" r="4"/></g><polyline class="w" points="366,350 170,350"/><text x="450" y="212" text-anchor="middle" class="sm">启动</text><text x="450" y="272" text-anchor="middle" class="sm">读结果</text><text x="270" y="343" text-anchor="middle" class="sm">转换结束信号</text><text x="360" y="410" text-anchor="middle" class="sm">CLK 由单片机 ALE 分频后提供（约 500kHz）</text><polyline class="w" points="710,80 726,80"/><polyline class="w" points="710,140 726,140"/></svg></div><figcaption>两个或非门：片选和写一起启动，片选和读一起读结果。</figcaption></figure>
+<p>记法：<strong>写一次启动，等 EOC，读一次取结果</strong>。地址 <code>7FF8H～7FFFH</code> 对应通道 0～7。</p>
+<div class="cd"><div class="hd"><span>依次采集 8 路</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="c">; ADC0809 接在片外地址 7FF8H~7FFFH（P2.7 片选），EOC 反相后接 INT1（P3.3）</span>
+<span class="c">; 用查询法依次采集 8 路，结果放片内 RAM 30H~37H</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   DPTR,<span class="n">#7FF8H</span>  <span class="c">; 指向通道 0</span>
+        <span class="k">MOV</span>   R0,<span class="n">#30H</span>      <span class="c">; 结果存放地址</span>
+        <span class="k">MOV</span>   R7,<span class="n">#8</span>        <span class="c">; 8 个通道</span>
+        <span class="k">SETB</span>  IT1          <span class="c">; 下降沿触发，转换结束时 IE1 置 1</span>
+LOOP:   <span class="k">CLR</span>   IE1          <span class="c">; 先清标志</span>
+        <span class="k">MOVX</span>  @DPTR,A      <span class="c">; 写一次就启动转换，A 是多少无所谓</span>
+WAIT:   <span class="k">JNB</span>   IE1,WAIT     <span class="c">; 等转换结束</span>
+        <span class="k">MOVX</span>  A,@DPTR      <span class="c">; 读出结果</span>
+        <span class="k">MOV</span>   @R0,A        <span class="c">; 存起来</span>
+        <span class="k">INC</span>   R0
+        <span class="k">INC</span>   DPTR         <span class="c">; 下一个通道</span>
+        <span class="k">DJNZ</span>  R7,LOOP
+        <span class="k">SJMP</span>  $
+        <span class="k">END</span></pre></div>
+<h3>图六：数码管</h3>
+<figure><div class="fw"><svg class="cir" viewBox="0 0 660 330" role="img" aria-label="共阴数码管静态显示：P1 口经限流电阻接 a 到 dp"><rect class="chip" x="30" y="30" width="150" height="270" rx="3"/><text x="105" y="50" text-anchor="middle" class="nm">80C51</text><text x="173" y="74" text-anchor="end">P1.0</text><text x="173" y="103" text-anchor="end">P1.1</text><text x="173" y="132" text-anchor="end">P1.2</text><text x="173" y="161" text-anchor="end">P1.3</text><text x="173" y="190" text-anchor="end">P1.4</text><text x="173" y="219" text-anchor="end">P1.5</text><text x="173" y="248" text-anchor="end">P1.6</text><text x="173" y="277" text-anchor="end">P1.7</text><polyline class="w" points="180,70 250,70"/><path class="w" d="M250 70h8M286 70h8"/><rect class="part" x="258" y="64" width="28" height="12"/><text x="272" y="59" text-anchor="middle" class="sm">470Ω × 8</text><polyline class="w" points="294,70 370,70"/><text x="378" y="74" text-anchor="start">a</text><polyline class="w" points="180,99 250,99"/><path class="w" d="M250 99h8M286 99h8"/><rect class="part" x="258" y="93" width="28" height="12"/><text x="272" y="88" text-anchor="middle" class="sm"></text><polyline class="w" points="294,99 370,99"/><text x="378" y="103" text-anchor="start">b</text><polyline class="w" points="180,128 250,128"/><path class="w" d="M250 128h8M286 128h8"/><rect class="part" x="258" y="122" width="28" height="12"/><text x="272" y="117" text-anchor="middle" class="sm"></text><polyline class="w" points="294,128 370,128"/><text x="378" y="132" text-anchor="start">c</text><polyline class="w" points="180,157 250,157"/><path class="w" d="M250 157h8M286 157h8"/><rect class="part" x="258" y="151" width="28" height="12"/><text x="272" y="146" text-anchor="middle" class="sm"></text><polyline class="w" points="294,157 370,157"/><text x="378" y="161" text-anchor="start">d</text><polyline class="w" points="180,186 250,186"/><path class="w" d="M250 186h8M286 186h8"/><rect class="part" x="258" y="180" width="28" height="12"/><text x="272" y="175" text-anchor="middle" class="sm"></text><polyline class="w" points="294,186 370,186"/><text x="378" y="190" text-anchor="start">e</text><polyline class="w" points="180,215 250,215"/><path class="w" d="M250 215h8M286 215h8"/><rect class="part" x="258" y="209" width="28" height="12"/><text x="272" y="204" text-anchor="middle" class="sm"></text><polyline class="w" points="294,215 370,215"/><text x="378" y="219" text-anchor="start">f</text><polyline class="w" points="180,244 250,244"/><path class="w" d="M250 244h8M286 244h8"/><rect class="part" x="258" y="238" width="28" height="12"/><text x="272" y="233" text-anchor="middle" class="sm"></text><polyline class="w" points="294,244 370,244"/><text x="378" y="248" text-anchor="start">g</text><polyline class="w" points="180,273 250,273"/><path class="w" d="M250 273h8M286 273h8"/><rect class="part" x="258" y="267" width="28" height="12"/><text x="272" y="262" text-anchor="middle" class="sm"></text><polyline class="w" points="294,273 370,273"/><text x="378" y="277" text-anchor="start">dp</text><rect class="chip" x="368" y="50" width="250" height="245" rx="3" style="fill:none"/><g transform="translate(480 90)" class="segm"><path d="M12 0h46"/><path d="M62 5v50"/><path d="M62 65v50"/><path d="M12 120h46"/><path d="M8 65v50"/><path d="M8 5v50"/><path d="M12 60h46"/><circle cx="74" cy="118" r="4"/></g><text x="515" y="80" text-anchor="middle" class="sm">a</text><text x="560" y="125" text-anchor="middle" class="sm">b</text><text x="560" y="180" text-anchor="middle" class="sm">c</text><text x="515" y="228" text-anchor="middle" class="sm">d</text><text x="475" y="180" text-anchor="middle" class="sm">e</text><text x="475" y="125" text-anchor="middle" class="sm">f</text><text x="515" y="143" text-anchor="middle" class="sm">g</text><text x="515" y="262" text-anchor="middle" class="sm">公共端</text><polyline class="w" points="515,268 515,300"/><path class="w" d="M515 300v8M505 308h20M509 312h12M513 316h4"/><text x="535" y="316" text-anchor="start" class="sm">共阴：公共端接地</text></svg></div><figcaption>共阴：公共端接地，段为 1 亮。共阳：公共端接 +5V，段为 0 亮。</figcaption></figure>
+<p>多位动态显示：所有位的 a～dp 并在一起接一个口（段选），每一位的公共端各接一根线（位选），中间加驱动。</p>
+<div class="tool" id="t-seg"><h4>段码器：点亮哪几段，段码就是多少</h4><div class="row"><svg id="segpad" viewBox="0 0 110 170" width="120" role="group" aria-label="点击切换各段"></svg><div style="flex:1 1 220px"><div class="qbar" id="segnum"></div><div class="out" aria-live="polite"></div></div></div></div>
+<h3>图七：矩阵键盘</h3>
+<figure><div class="fw"><svg class="cir" viewBox="0 0 640 400" role="img" aria-label="4×4 矩阵键盘：P1.0 到 P1.3 接行，P1.4 到 P1.7 接列"><rect class="chip" x="30" y="40" width="140" height="345" rx="3"/><text x="100" y="60" text-anchor="middle" class="nm">80C51</text><text x="163" y="84" text-anchor="end">P1.0</text><text x="163" y="139" text-anchor="end">P1.1</text><text x="163" y="194" text-anchor="end">P1.2</text><text x="163" y="249" text-anchor="end">P1.3</text><text x="163" y="304" text-anchor="end">P1.4</text><text x="163" y="326" text-anchor="end">P1.5</text><text x="163" y="348" text-anchor="end">P1.6</text><text x="163" y="370" text-anchor="end">P1.7</text><polyline class="w" points="170,80 545,80"/><text x="558" y="84" text-anchor="start" class="sm">第 0 行</text><polyline class="w" points="170,135 545,135"/><text x="558" y="139" text-anchor="start" class="sm">第 1 行</text><polyline class="w" points="170,190 545,190"/><text x="558" y="194" text-anchor="start" class="sm">第 2 行</text><polyline class="w" points="170,245 545,245"/><text x="558" y="249" text-anchor="start" class="sm">第 3 行</text><polyline class="w" points="300,50 300,300"/><text x="300" y="42" text-anchor="middle" class="sm">第 0 列</text><polyline class="w" points="370,50 370,300"/><text x="370" y="42" text-anchor="middle" class="sm">第 1 列</text><polyline class="w" points="440,50 440,300"/><text x="440" y="42" text-anchor="middle" class="sm">第 2 列</text><polyline class="w" points="510,50 510,300"/><text x="510" y="42" text-anchor="middle" class="sm">第 3 列</text><path class="w" d="M300 56h16v6M316 74v6"/><path class="w" d="M316 74l9 -11"/><circle class="dot" cx="300" cy="56" r="3.5"/><circle class="dot" cx="316" cy="80" r="3.5"/><text x="328" y="73" text-anchor="start" class="no">0</text><path class="w" d="M370 56h16v6M386 74v6"/><path class="w" d="M386 74l9 -11"/><circle class="dot" cx="370" cy="56" r="3.5"/><circle class="dot" cx="386" cy="80" r="3.5"/><text x="398" y="73" text-anchor="start" class="no">1</text><path class="w" d="M440 56h16v6M456 74v6"/><path class="w" d="M456 74l9 -11"/><circle class="dot" cx="440" cy="56" r="3.5"/><circle class="dot" cx="456" cy="80" r="3.5"/><text x="468" y="73" text-anchor="start" class="no">2</text><path class="w" d="M510 56h16v6M526 74v6"/><path class="w" d="M526 74l9 -11"/><circle class="dot" cx="510" cy="56" r="3.5"/><circle class="dot" cx="526" cy="80" r="3.5"/><text x="538" y="73" text-anchor="start" class="no">3</text><path class="w" d="M300 111h16v6M316 129v6"/><path class="w" d="M316 129l9 -11"/><circle class="dot" cx="300" cy="111" r="3.5"/><circle class="dot" cx="316" cy="135" r="3.5"/><text x="328" y="128" text-anchor="start" class="no">4</text><path class="w" d="M370 111h16v6M386 129v6"/><path class="w" d="M386 129l9 -11"/><circle class="dot" cx="370" cy="111" r="3.5"/><circle class="dot" cx="386" cy="135" r="3.5"/><text x="398" y="128" text-anchor="start" class="no">5</text><path class="w" d="M440 111h16v6M456 129v6"/><path class="w" d="M456 129l9 -11"/><circle class="dot" cx="440" cy="111" r="3.5"/><circle class="dot" cx="456" cy="135" r="3.5"/><text x="468" y="128" text-anchor="start" class="no">6</text><path class="w" d="M510 111h16v6M526 129v6"/><path class="w" d="M526 129l9 -11"/><circle class="dot" cx="510" cy="111" r="3.5"/><circle class="dot" cx="526" cy="135" r="3.5"/><text x="538" y="128" text-anchor="start" class="no">7</text><path class="w" d="M300 166h16v6M316 184v6"/><path class="w" d="M316 184l9 -11"/><circle class="dot" cx="300" cy="166" r="3.5"/><circle class="dot" cx="316" cy="190" r="3.5"/><text x="328" y="183" text-anchor="start" class="no">8</text><path class="w" d="M370 166h16v6M386 184v6"/><path class="w" d="M386 184l9 -11"/><circle class="dot" cx="370" cy="166" r="3.5"/><circle class="dot" cx="386" cy="190" r="3.5"/><text x="398" y="183" text-anchor="start" class="no">9</text><path class="w" d="M440 166h16v6M456 184v6"/><path class="w" d="M456 184l9 -11"/><circle class="dot" cx="440" cy="166" r="3.5"/><circle class="dot" cx="456" cy="190" r="3.5"/><text x="468" y="183" text-anchor="start" class="no">10</text><path class="w" d="M510 166h16v6M526 184v6"/><path class="w" d="M526 184l9 -11"/><circle class="dot" cx="510" cy="166" r="3.5"/><circle class="dot" cx="526" cy="190" r="3.5"/><text x="538" y="183" text-anchor="start" class="no">11</text><path class="w" d="M300 221h16v6M316 239v6"/><path class="w" d="M316 239l9 -11"/><circle class="dot" cx="300" cy="221" r="3.5"/><circle class="dot" cx="316" cy="245" r="3.5"/><text x="328" y="238" text-anchor="start" class="no">12</text><path class="w" d="M370 221h16v6M386 239v6"/><path class="w" d="M386 239l9 -11"/><circle class="dot" cx="370" cy="221" r="3.5"/><circle class="dot" cx="386" cy="245" r="3.5"/><text x="398" y="238" text-anchor="start" class="no">13</text><path class="w" d="M440 221h16v6M456 239v6"/><path class="w" d="M456 239l9 -11"/><circle class="dot" cx="440" cy="221" r="3.5"/><circle class="dot" cx="456" cy="245" r="3.5"/><text x="468" y="238" text-anchor="start" class="no">14</text><path class="w" d="M510 221h16v6M526 239v6"/><path class="w" d="M526 239l9 -11"/><circle class="dot" cx="510" cy="221" r="3.5"/><circle class="dot" cx="526" cy="245" r="3.5"/><text x="538" y="238" text-anchor="start" class="no">15</text><polyline class="w" points="300,300 300,300 170,300"/><polyline class="w" points="370,300 370,322 170,322"/><polyline class="w" points="440,300 440,344 170,344"/><polyline class="w" points="510,300 510,366 170,366"/><text x="558" y="330" text-anchor="start" class="sm">列线靠 P1 口</text><text x="558" y="347" text-anchor="start" class="sm">内部上拉</text></svg></div><figcaption>行线轮流输出 0，读列线。哪一列读到 0，就是那一行那一列的键。</figcaption></figure>
+<h3>图八：双机串口</h3>
+<figure><div class="fw"><svg class="cir" viewBox="0 0 600 210" role="img" aria-label="两片单片机串口交叉连接：TXD 接对方 RXD，地线相连"><rect class="chip" x="30" y="25" width="160" height="160" rx="3"/><text x="110" y="45" text-anchor="middle" class="nm">甲机 80C51</text><text x="183" y="84" text-anchor="end">TXD（P3.1）</text><text x="183" y="124" text-anchor="end">RXD（P3.0）</text><text x="183" y="164" text-anchor="end">GND</text><rect class="chip" x="410" y="25" width="160" height="160" rx="3"/><text x="490" y="45" text-anchor="middle" class="nm">乙机 80C51</text><text x="417" y="84" text-anchor="start">TXD（P3.1）</text><text x="417" y="124" text-anchor="start">RXD（P3.0）</text><text x="417" y="164" text-anchor="start">GND</text><polyline class="w" points="190,80 260,80 340,120 410,120"/><polyline class="w" points="190,120 260,120 340,80 410,80"/><polyline class="w" points="190,160 410,160"/><text x="300" y="178" text-anchor="middle" class="sm">必须共地</text></svg></div><figcaption>TXD 接对方的 RXD，地线一定要连。和电脑相连中间要加 MAX232 转换电平。</figcaption></figure>
+<div class="box ok"><b>没时间就只画</b><p>图三和图二。每张照着画一遍，再合上页面画一遍。</p></div>
+<label class="done"><input type="checkbox" data-done="wire">这一章学完了<a href="#asm">下一章：编程题：汇编</a></label></section>
+
+<section class="ch" id="asm"><h2>9. 编程题：汇编<small>约 50 分钟</small></h2>
+<p>你们考 C51 就跳到<a href="#c51">下一章</a>。下面每个程序都在网页里的仿真器上跑通过，点“单步看它怎么跑”可以自己验证。</p>
+<h3>编程题三段式</h3>
+<p>不管题目多复杂，都按这三段写，写多少算多少：</p>
+<ol class="step"><li><strong>头</strong>：<code>ORG 0000H</code>、<code>LJMP MAIN</code>、中断入口、<code>MOV SP,#60H</code>。照抄，不用想。</li><li><strong>初始化</strong>：指针、计数器、TMOD、初值、中断开关。</li><li><strong>干活</strong>：循环或中断服务程序。</li></ol>
+<div class="box must"><b>每行都写注释</b><p>汇编的注释跟在分号后面。阅卷人先看注释判断你懂不懂。逻辑写错但注释清楚，也可能拿到一部分分。</p></div>
+<h3>必背模板一：循环处理一串数</h3>
+<p>搬数据、求和、找最大值、统计个数，骨架完全一样，<strong>只改中间两三行</strong>。</p>
+<div class="cd"><div class="hd"><span>骨架</span><span><button class="btn" data-copy>复制</button></span></div><pre>MAIN:  <span class="k">MOV</span>   R0,<span class="n">#30H</span>     <span class="c">; 数据首地址</span>
+       <span class="k">MOV</span>   R7,<span class="n">#10</span>      <span class="c">; 个数</span>
+       <span class="c">; ← 结果先清 0</span>
+LOOP:  <span class="k">MOV</span>   A,@R0       <span class="c">; 取一个</span>
+       <span class="c">; ← 处理它</span>
+       <span class="k">INC</span>   R0          <span class="c">; 下一个</span>
+       <span class="k">DJNZ</span>  R7,LOOP     <span class="c">; 没完继续</span>
+       <span class="c">; ← 存结果</span>
+       <span class="k">SJMP</span>  $</pre></div>
+<div class="cd"><div class="hd"><span>例 1：10 个数求和</span><span><button class="btn" data-sim="a02-sum">单步看它怎么跑</button> <button class="btn" data-copy>复制</button></span></div><pre><span class="c">; 片内 RAM 30H 开始的 10 个无符号数求和，和的高字节放 40H，低字节放 41H</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   R0,<span class="n">#30H</span>      <span class="c">; 指向第一个数</span>
+        <span class="k">MOV</span>   R7,<span class="n">#10</span>       <span class="c">; 10 个数</span>
+        <span class="k">MOV</span>   R6,<span class="n">#0</span>        <span class="c">; R6 存和的高字节</span>
+        <span class="k">CLR</span>   A            <span class="c">; A 存和的低字节</span>
+LOOP:   <span class="k">ADD</span>   A,@R0        <span class="c">; 加上当前这个数</span>
+        <span class="k">JNC</span>   NEXT         <span class="c">; 没进位就跳过</span>
+        <span class="k">INC</span>   R6           <span class="c">; 有进位，高字节加 1</span>
+NEXT:   <span class="k">INC</span>   R0           <span class="c">; 指向下一个数</span>
+        <span class="k">DJNZ</span>  R7,LOOP
+        <span class="k">MOV</span>   <span class="n">40H</span>,R6       <span class="c">; 存高字节</span>
+        <span class="k">MOV</span>   <span class="n">41H</span>,A        <span class="c">; 存低字节</span>
+        <span class="k">SJMP</span>  $
+        <span class="k">END</span></pre></div>
+<div class="box trap"><b>坑</b><p>10 个字节的和可能超过 255，要用两个字节存。漏掉 <code>JNC</code>、<code>INC R6</code> 这两行是求和题最常见的扣分点。</p></div>
+<div class="cd"><div class="hd"><span>例 2：片内搬到片外</span><span><button class="btn" data-sim="a01-move">单步看它怎么跑</button> <button class="btn" data-copy>复制</button></span></div><pre><span class="c">; 把片内 RAM 30H 开始的 16 个字节，搬到片外 RAM 1000H 开始的地方</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   R0,<span class="n">#30H</span>      <span class="c">; R0 指向源（片内）</span>
+        <span class="k">MOV</span>   DPTR,<span class="n">#1000H</span>  <span class="c">; DPTR 指向目的（片外）</span>
+        <span class="k">MOV</span>   R7,<span class="n">#16</span>       <span class="c">; 一共 16 个</span>
+LOOP:   <span class="k">MOV</span>   A,@R0        <span class="c">; 取一个</span>
+        <span class="k">MOVX</span>  @DPTR,A      <span class="c">; 存一个（片外必须用 MOVX）</span>
+        <span class="k">INC</span>   R0           <span class="c">; 源往后挪</span>
+        <span class="k">INC</span>   DPTR         <span class="c">; 目的往后挪</span>
+        <span class="k">DJNZ</span>  R7,LOOP      <span class="c">; 没搬完就继续</span>
+        <span class="k">SJMP</span>  $            <span class="c">; 停在这里</span>
+        <span class="k">END</span></pre></div>
+<p>片外搬到片外时，两个地址都要用 DPTR，就把其中一个存进两个寄存器里，轮流倒换。</p>
+<div class="cd"><div class="hd"><span>例 3：找最大值</span><span><button class="btn" data-sim="a03-max">单步看它怎么跑</button> <button class="btn" data-copy>复制</button></span></div><pre><span class="c">; 片内 RAM 30H 开始的 10 个无符号数，找最大值放 40H</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   R0,<span class="n">#30H</span>
+        <span class="k">MOV</span>   R7,<span class="n">#9</span>        <span class="c">; 10 个数只需要比 9 次</span>
+        <span class="k">MOV</span>   A,@R0        <span class="c">; 先假设第一个最大</span>
+LOOP:   <span class="k">INC</span>   R0           <span class="c">; 指向下一个</span>
+        <span class="k">MOV</span>   B,@R0        <span class="c">; 取出来放 B</span>
+        <span class="k">CJNE</span>  A,B,CMP      <span class="c">; 比较：A 小于 B 时 CY=1</span>
+CMP:    <span class="k">JNC</span>   NEXT         <span class="c">; CY=0，A 不小于 B，不用换</span>
+        <span class="k">MOV</span>   A,B          <span class="c">; CY=1，B 更大，换成 B</span>
+NEXT:   <span class="k">DJNZ</span>  R7,LOOP
+        <span class="k">MOV</span>   <span class="n">40H</span>,A        <span class="c">; 存最大值</span>
+        <span class="k">SJMP</span>  $
+        <span class="k">END</span></pre></div>
+<p>找最小值：把 <code>JNC NEXT</code> 改成 <code>JC NEXT</code>，其他不动。</p>
+<div class="cd"><div class="hd"><span>例 4：统计正数、负数、零</span><span><button class="btn" data-sim="a12-count">单步看它怎么跑</button> <button class="btn" data-copy>复制</button></span></div><pre><span class="c">; 片内 RAM 30H 开始的 10 个有符号数，统计正数、负数、零的个数</span>
+<span class="c">; 正数个数放 40H，负数个数放 41H，零的个数放 42H</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   <span class="n">40H</span>,<span class="n">#0</span>
+        <span class="k">MOV</span>   <span class="n">41H</span>,<span class="n">#0</span>
+        <span class="k">MOV</span>   <span class="n">42H</span>,<span class="n">#0</span>
+        <span class="k">MOV</span>   R0,<span class="n">#30H</span>
+        <span class="k">MOV</span>   R7,<span class="n">#10</span>
+LOOP:   <span class="k">MOV</span>   A,@R0
+        <span class="k">JZ</span>    ZERO         <span class="c">; 等于 0</span>
+        <span class="k">JB</span>    ACC.<span class="n">7</span>,NEG    <span class="c">; 最高位是 1，负数</span>
+        <span class="k">INC</span>   <span class="n">40H</span>          <span class="c">; 剩下的是正数</span>
+        <span class="k">SJMP</span>  NEXT
+NEG:    <span class="k">INC</span>   <span class="n">41H</span>
+        <span class="k">SJMP</span>  NEXT
+ZERO:   <span class="k">INC</span>   <span class="n">42H</span>
+NEXT:   <span class="k">INC</span>   R0
+        <span class="k">DJNZ</span>  R7,LOOP
+        <span class="k">SJMP</span>  $
+        <span class="k">END</span></pre></div>
+<div class="cd"><div class="hd"><span>例 5：排序（会前面四个再看）</span><span><button class="btn" data-sim="a10-sort">单步看它怎么跑</button> <button class="btn" data-copy>复制</button></span></div><pre><span class="c">; 片内 RAM 30H 开始的 8 个无符号数，从小到大排序（冒泡法）</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   R7,<span class="n">#7</span>        <span class="c">; 外层：8 个数最多 7 轮</span>
+OUTER:  <span class="k">MOV</span>   R0,<span class="n">#30H</span>      <span class="c">; 每轮都从头开始</span>
+        <span class="k">MOV</span>   R6,<span class="n">#7</span>        <span class="c">; 内层：两两比较 7 次</span>
+INNER:  <span class="k">MOV</span>   A,@R0        <span class="c">; 前一个</span>
+        <span class="k">INC</span>   R0
+        <span class="k">MOV</span>   B,@R0        <span class="c">; 后一个</span>
+        <span class="k">CJNE</span>  A,B,CMP
+CMP:    <span class="k">JC</span>    NEXT         <span class="c">; 前 &lt; 后，不用动</span>
+        <span class="k">MOV</span>   @R0,A        <span class="c">; 大的放后面</span>
+        <span class="k">DEC</span>   R0
+        <span class="k">MOV</span>   @R0,B        <span class="c">; 小的放前面</span>
+        <span class="k">INC</span>   R0           <span class="c">; 指回后一个</span>
+NEXT:   <span class="k">DJNZ</span>  R6,INNER
+        <span class="k">DJNZ</span>  R7,OUTER
+        <span class="k">SJMP</span>  $
+        <span class="k">END</span></pre></div>
+<h3>必背模板二：定时器中断</h3>
+<p>出现概率很高。<strong>会这一个，方波、秒闪、流水灯都能写。</strong></p>
+<div class="cd"><div class="hd"><span>T0 中断输出方波</span><span><button class="btn" data-sim="a05-wave">单步看它怎么跑</button> <button class="btn" data-copy>复制</button></span></div><pre><span class="c">; 晶振 12MHz，用 T0 方式 1 中断，在 P1.0 输出周期 100ms 的方波</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">000BH</span>        <span class="c">; T0 的中断入口</span>
+        <span class="k">LJMP</span>  T0INT
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   SP,<span class="n">#60H</span>      <span class="c">; 栈挪到安全的地方</span>
+        <span class="k">MOV</span>   TMOD,<span class="n">#01H</span>    <span class="c">; T0 定时，方式 1</span>
+        <span class="k">MOV</span>   TH0,<span class="n">#3CH</span>     <span class="c">; 50ms 的初值 3CB0H</span>
+        <span class="k">MOV</span>   TL0,<span class="n">#0B0H</span>
+        <span class="k">SETB</span>  ET0          <span class="c">; 允许 T0 中断</span>
+        <span class="k">SETB</span>  EA           <span class="c">; 开总中断</span>
+        <span class="k">SETB</span>  TR0          <span class="c">; 启动 T0</span>
+        <span class="k">SJMP</span>  $            <span class="c">; 主程序等中断</span>
+
+T0INT:  <span class="k">MOV</span>   TH0,<span class="n">#3CH</span>     <span class="c">; 方式 1 必须重装初值</span>
+        <span class="k">MOV</span>   TL0,<span class="n">#0B0H</span>
+        <span class="k">CPL</span>   P1.<span class="n">0</span>         <span class="c">; 每 50ms 翻转一次，周期就是 100ms</span>
+        <span class="k">RETI</span>               <span class="c">; 中断返回用 RETI</span>
+        <span class="k">END</span></pre></div>
+<p>改题目只动三处：<strong>初值</strong>、<strong>中断里做什么</strong>、<strong>要不要多次计数</strong>。</p>
+<h4>要更长时间，比如每 1 秒翻转</h4>
+<p>在主程序加 <code>MOV R7,#20</code>，中断里改成：</p>
+<div class="cd"><div class="hd"><span>汇编</span><span><button class="btn" data-copy>复制</button></span></div><pre>T0INT: <span class="k">MOV</span>   TH0,<span class="n">#3CH</span>    <span class="c">; 先重装 50ms 初值</span>
+       <span class="k">MOV</span>   TL0,<span class="n">#0B0H</span>
+       <span class="k">DJNZ</span>  R7,EXIT     <span class="c">; 不够 20 次就退出</span>
+       <span class="k">MOV</span>   R7,<span class="n">#20</span>      <span class="c">; 够了，重新数</span>
+       <span class="k">CPL</span>   P1.<span class="n">0</span>        <span class="c">; 1 秒到</span>
+EXIT:  <span class="k">RETI</span></pre></div>
+<h4>题目要求用查询方式</h4>
+<p>不开中断，主程序里自己等标志：</p>
+<div class="cd"><div class="hd"><span>汇编</span><span><button class="btn" data-copy>复制</button></span></div><pre>LOOP:  <span class="k">JNB</span>   TF0,LOOP    <span class="c">; 等溢出</span>
+       <span class="k">CLR</span>   TF0         <span class="c">; 查询方式要自己清</span>
+       <span class="k">MOV</span>   TH0,<span class="n">#3CH</span>
+       <span class="k">MOV</span>   TL0,<span class="n">#0B0H</span>
+       <span class="k">CPL</span>   P1.<span class="n">0</span>
+       <span class="k">SJMP</span>  LOOP</pre></div>
+<h3>必背模板三：外部中断</h3>
+<div class="cd"><div class="hd"><span>INT0 计数</span><span><button class="btn" data-sim="a08-int0">单步看它怎么跑</button> <button class="btn" data-copy>复制</button></span></div><pre><span class="c">; 每来一次 INT0（P3.2）下降沿，30H 加 1，并把结果送 P1 口</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0003H</span>        <span class="c">; INT0 的中断入口</span>
+        <span class="k">LJMP</span>  EX0INT
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   SP,<span class="n">#60H</span>
+        <span class="k">MOV</span>   <span class="n">30H</span>,<span class="n">#0</span>       <span class="c">; 计数清 0</span>
+        <span class="k">SETB</span>  IT0          <span class="c">; 下降沿触发</span>
+        <span class="k">SETB</span>  EX0          <span class="c">; 允许 INT0</span>
+        <span class="k">SETB</span>  EA           <span class="c">; 开总中断</span>
+        <span class="k">SJMP</span>  $
+
+EX0INT: <span class="k">PUSH</span>  ACC          <span class="c">; 保护现场</span>
+        <span class="k">PUSH</span>  PSW
+        <span class="k">INC</span>   <span class="n">30H</span>
+        <span class="k">MOV</span>   A,<span class="n">30H</span>
+        <span class="k">MOV</span>   P1,A
+        <span class="k">POP</span>   PSW          <span class="c">; 恢复现场，顺序相反</span>
+        <span class="k">POP</span>   ACC
+        <span class="k">RETI</span>
+        <span class="k">END</span></pre></div>
+<p>2021-2022 的“S1 按下点亮 LED”，用 INT1，只是换了入口和两个位名：</p>
+<div class="cd"><div class="hd"><span>INT1 点亮 LED</span><span><button class="btn" data-sim="a13-led">单步看它怎么跑</button> <button class="btn" data-copy>复制</button></span></div><pre><span class="c">; S1 接 P3.3（INT1），P1.1 接 LED（低电平亮）；每按一次 S1，进 INT1 中断点亮 LED</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0013H</span>        <span class="c">; INT1 的中断入口</span>
+        <span class="k">LJMP</span>  EX1INT
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   SP,<span class="n">#60H</span>
+        <span class="k">SETB</span>  P1.<span class="n">1</span>         <span class="c">; 先让 LED 灭</span>
+        <span class="k">SETB</span>  IT1          <span class="c">; 下降沿触发</span>
+        <span class="k">SETB</span>  EX1          <span class="c">; 允许 INT1</span>
+        <span class="k">SETB</span>  EA           <span class="c">; 开总中断</span>
+        <span class="k">SJMP</span>  $
+
+EX1INT: <span class="k">CLR</span>   P1.<span class="n">1</span>         <span class="c">; 点亮 LED</span>
+        <span class="k">RETI</span>
+        <span class="k">END</span></pre></div>
+<h3>必背模板四：串口</h3>
+<div class="cd"><div class="hd"><span>发送 10 个字节</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="c">; 晶振 11.0592MHz，波特率 9600，把片内 RAM 30H 开始的 10 个字节从串口发出去</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   TMOD,<span class="n">#20H</span>    <span class="c">; T1 方式 2，做波特率发生器</span>
+        <span class="k">MOV</span>   TH1,<span class="n">#0FDH</span>    <span class="c">; 9600 的初值</span>
+        <span class="k">MOV</span>   TL1,<span class="n">#0FDH</span>
+        <span class="k">MOV</span>   PCON,<span class="n">#00H</span>    <span class="c">; SMOD=0</span>
+        <span class="k">SETB</span>  TR1          <span class="c">; 启动 T1</span>
+        <span class="k">MOV</span>   SCON,<span class="n">#50H</span>    <span class="c">; 串口方式 1，允许接收</span>
+        <span class="k">MOV</span>   R0,<span class="n">#30H</span>
+        <span class="k">MOV</span>   R7,<span class="n">#10</span>
+LOOP:   <span class="k">MOV</span>   A,@R0
+        <span class="k">MOV</span>   SBUF,A       <span class="c">; 写 SBUF 就开始发送</span>
+WAIT:   <span class="k">JNB</span>   TI,WAIT      <span class="c">; TI=0 说明还没发完</span>
+        <span class="k">CLR</span>   TI           <span class="c">; TI 必须软件清 0</span>
+        <span class="k">INC</span>   R0
+        <span class="k">DJNZ</span>  R7,LOOP
+        <span class="k">SJMP</span>  $
+        <span class="k">END</span></pre></div>
+<div class="cd"><div class="hd"><span>接收 10 个字节（中断方式）</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="c">; 双机通信的接收方：晶振 11.0592MHz，9600，中断方式收 10 个字节存到 30H 开始</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0023H</span>        <span class="c">; 串口的中断入口</span>
+        <span class="k">LJMP</span>  SINT
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   SP,<span class="n">#60H</span>
+        <span class="k">MOV</span>   TMOD,<span class="n">#20H</span>    <span class="c">; 和发送方设置完全一样</span>
+        <span class="k">MOV</span>   TH1,<span class="n">#0FDH</span>
+        <span class="k">MOV</span>   TL1,<span class="n">#0FDH</span>
+        <span class="k">MOV</span>   PCON,<span class="n">#00H</span>
+        <span class="k">SETB</span>  TR1
+        <span class="k">MOV</span>   SCON,<span class="n">#50H</span>    <span class="c">; 方式 1，REN=1 允许接收</span>
+        <span class="k">MOV</span>   R0,<span class="n">#30H</span>
+        <span class="k">MOV</span>   R7,<span class="n">#10</span>
+        <span class="k">SETB</span>  ES           <span class="c">; 允许串口中断</span>
+        <span class="k">SETB</span>  EA
+        <span class="k">SJMP</span>  $
+
+SINT:   <span class="k">JNB</span>   RI,EXIT      <span class="c">; 不是接收引起的就退出</span>
+        <span class="k">CLR</span>   RI           <span class="c">; RI 必须软件清 0</span>
+        <span class="k">MOV</span>   A,SBUF       <span class="c">; 读出收到的字节</span>
+        <span class="k">MOV</span>   @R0,A
+        <span class="k">INC</span>   R0
+        <span class="k">DJNZ</span>  R7,EXIT
+        <span class="k">CLR</span>   ES           <span class="c">; 收满 10 个，关掉串口中断</span>
+EXIT:   <span class="k">RETI</span>
+        <span class="k">END</span></pre></div>
+<p>两边的 TMOD、TH1、PCON、SCON 必须一样。只记一份初始化就够了。</p>
+<h3>必背模板五：灯、按键、数码管</h3>
+<div class="cd"><div class="hd"><span>流水灯</span><span><button class="btn" data-sim="a06-flow">单步看它怎么跑</button> <button class="btn" data-copy>复制</button></span></div><pre><span class="c">; P1 口接 8 个 LED（低电平亮），每隔约 0.5 秒左移一位，晶振 12MHz</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   A,<span class="n">#0FEH</span>      <span class="c">; 1111 1110B，先亮 P1.0</span>
+LOOP:   <span class="k">MOV</span>   P1,A         <span class="c">; 送出去</span>
+        <span class="k">LCALL</span> DELAY        <span class="c">; 等一会儿</span>
+        <span class="k">RL</span>    A            <span class="c">; 循环左移一位</span>
+        <span class="k">SJMP</span>  LOOP
+
+<span class="c">; 延时约 0.5 秒：5 × 200 × 250 × 2us</span>
+DELAY:  <span class="k">MOV</span>   R7,<span class="n">#5</span>
+D1:     <span class="k">MOV</span>   R6,<span class="n">#200</span>
+D2:     <span class="k">MOV</span>   R5,<span class="n">#250</span>
+D3:     <span class="k">DJNZ</span>  R5,D3        <span class="c">; 2 个机器周期 = 2us</span>
+        <span class="k">DJNZ</span>  R6,D2
+        <span class="k">DJNZ</span>  R7,D1
+        <span class="k">RET</span>                <span class="c">; 子程序返回用 RET</span>
+        <span class="k">END</span></pre></div>
+<div class="cd"><div class="hd"><span>按键去抖</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="c">; P1.0 接按键（按下为 0），P1.1 接 LED（低电平亮），每按一次 LED 翻转</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">SETB</span>  P1.<span class="n">0</span>         <span class="c">; 读引脚之前先写 1</span>
+        <span class="k">JB</span>    P1.<span class="n">0</span>,MAIN    <span class="c">; 没按，继续等</span>
+        <span class="k">LCALL</span> DELAY        <span class="c">; 延时 10ms 去抖动</span>
+        <span class="k">JB</span>    P1.<span class="n">0</span>,MAIN    <span class="c">; 又变成 1，说明是抖动</span>
+        <span class="k">CPL</span>   P1.<span class="n">1</span>         <span class="c">; 真的按下了，翻转 LED</span>
+WAIT:   <span class="k">JNB</span>   P1.<span class="n">0</span>,WAIT    <span class="c">; 等松手</span>
+        <span class="k">LCALL</span> DELAY        <span class="c">; 松手也去抖动</span>
+        <span class="k">SJMP</span>  MAIN
+
+DELAY:  <span class="k">MOV</span>   R7,<span class="n">#20</span>       <span class="c">; 20 × 250 × 2us = 10ms</span>
+D1:     <span class="k">MOV</span>   R6,<span class="n">#250</span>
+D2:     <span class="k">DJNZ</span>  R6,D2
+        <span class="k">DJNZ</span>  R7,D1
+        <span class="k">RET</span>
+        <span class="k">END</span></pre></div>
+<div class="cd"><div class="hd"><span>查表显示数字</span><span><button class="btn" data-sim="a07-seg">单步看它怎么跑</button> <button class="btn" data-copy>复制</button></span></div><pre><span class="c">; P1 口接一个共阴数码管，把 30H 里的数字（0~9）显示出来</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   A,<span class="n">30H</span>        <span class="c">; 要显示的数字</span>
+        <span class="k">MOV</span>   DPTR,#TAB    <span class="c">; DPTR 指向表头</span>
+        <span class="k">MOVC</span>  A,@A+DPTR    <span class="c">; 查表：取第 A 个段码</span>
+        <span class="k">MOV</span>   P1,A         <span class="c">; 送数码管</span>
+        <span class="k">SJMP</span>  MAIN         <span class="c">; 一直刷新</span>
+TAB:    <span class="k">DB</span> <span class="n">3FH</span>,<span class="n">06H</span>,<span class="n">5BH</span>,<span class="n">4FH</span>,<span class="n">66H</span>   <span class="c">; 0 1 2 3 4</span>
+        <span class="k">DB</span> <span class="n">6DH</span>,<span class="n">7DH</span>,<span class="n">07H</span>,<span class="n">7FH</span>,<span class="n">6FH</span>   <span class="c">; 5 6 7 8 9</span>
+        <span class="k">END</span></pre></div>
+<h3>两个小工具程序</h3>
+<div class="cd"><div class="hd"><span>把一个字节拆成百、十、个位</span><span><button class="btn" data-sim="a04-bcd">单步看它怎么跑</button> <button class="btn" data-copy>复制</button></span></div><pre><span class="c">; 把 A 中的二进制数（0~255）拆成百、十、个位，分别放 40H、41H、42H</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   A,<span class="n">#0EAH</span>      <span class="c">; 例：0EAH = 234</span>
+        <span class="k">MOV</span>   B,<span class="n">#100</span>
+        <span class="k">DIV</span>   AB           <span class="c">; 商在 A（百位），余数在 B</span>
+        <span class="k">MOV</span>   <span class="n">40H</span>,A        <span class="c">; 存百位</span>
+        <span class="k">MOV</span>   A,B          <span class="c">; 余数拿回来</span>
+        <span class="k">MOV</span>   B,<span class="n">#10</span>
+        <span class="k">DIV</span>   AB           <span class="c">; 商是十位，余数是个位</span>
+        <span class="k">MOV</span>   <span class="n">41H</span>,A
+        <span class="k">MOV</span>   <span class="n">42H</span>,B
+        <span class="k">SJMP</span>  $
+        <span class="k">END</span></pre></div>
+<div class="cd"><div class="hd"><span>多字节 BCD 加法</span><span><button class="btn" data-sim="a14-bcdadd">单步看它怎么跑</button> <button class="btn" data-copy>复制</button></span></div><pre><span class="c">; 两个 4 位十进制数（压缩 BCD 码）相加</span>
+<span class="c">; 加数 1：30H（高）31H（低）；加数 2：40H（高）41H（低）；和：50H（高）51H（低）</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   A,<span class="n">31H</span>        <span class="c">; 先加低字节</span>
+        <span class="k">ADD</span>   A,<span class="n">41H</span>
+        <span class="k">DA</span>    A            <span class="c">; 十进制调整，紧跟在加法后面</span>
+        <span class="k">MOV</span>   <span class="n">51H</span>,A
+        <span class="k">MOV</span>   A,<span class="n">30H</span>        <span class="c">; 再加高字节</span>
+        <span class="k">ADDC</span>  A,<span class="n">40H</span>        <span class="c">; 要带上低字节的进位</span>
+        <span class="k">DA</span>    A
+        <span class="k">MOV</span>   <span class="n">50H</span>,A
+        <span class="k">SJMP</span>  $
+        <span class="k">END</span></pre></div>
+<div class="box ok"><b>一行都想不出来时</b><p>先把三段式的头写上，再写 <code>MOV R0,#首地址</code>、<code>MOV R7,#个数</code>、<code>LOOP:</code>、<code>DJNZ R7,LOOP</code>、<code>SJMP $</code>、<code>END</code>，每行配注释。涉及定时器就把初值的计算过程写在旁边。</p></div>
+<label class="done"><input type="checkbox" data-done="asm">这一章学完了<a href="#c51">下一章：编程题：C51</a></label></section>
+
+<section class="ch" id="c51"><h2>10. 编程题：C51<small>约 50 分钟</small></h2>
+<p>通信工程 2022 级的生产实习用 C 语言写 89C52，所以问不到考哪种时，先练这一章。明确考汇编就看<a href="#asm">上一章</a>。这里的程序按 Keil 写法写，抄到答题纸上即可。</p>
+<h3>看懂 C51 只要这几样</h3>
+<div class="tw"><table><thead><tr><th>写法</th><th>意思</th></tr></thead><tbody><tr><td><code>#include &lt;reg51.h&gt;</code></td><td>让程序认识 P1、TMOD 这些名字，第一行必写</td></tr><tr><td><code>sbit LED = P1^0;</code></td><td>给 P1.0 引脚起名叫 LED。<code>^</code> 在这里是“第几位”</td></tr><tr><td><code>unsigned char</code></td><td>0～255，单片机里首选</td></tr><tr><td><code>unsigned int</code></td><td>0～65535</td></tr><tr><td><code>code</code></td><td>放在 ROM 里，适合表格</td></tr><tr><td><code>P1 = 0xFE;</code></td><td>把 1111 1110 送到 P1 口</td></tr><tr><td><code>while (1);</code></td><td>停在这里等中断</td></tr><tr><td><code>void t0(void) interrupt 1</code></td><td>T0 的中断函数</td></tr><tr><td><code>=</code> 和 <code>==</code></td><td>一个是赋值，两个是比较</td></tr></tbody></table></div>
+<p>位运算：<code>&amp;</code> 与，<code>|</code> 或，<code>~</code> 取反，<code>&lt;&lt;</code> 左移，<code>&gt;&gt;</code> 右移。<code>P1 |= 0x01</code> 只把 P1.0 置 1，<code>P1 &amp;= ~0x01</code> 只把它清 0。</p>
+<div class="box must"><b>中断号</b><p>0 是 INT0，1 是 T0，2 是 INT1，3 是 T1，4 是串口。入口地址＝编号×8＋3。</p></div>
+<h3>三段式</h3>
+<ol class="step"><li><code>#include</code>、<code>sbit</code>、全局变量。</li><li><code>main</code> 里初始化，最后 <code>while (1)</code>。</li><li>中断函数里干活。</li></ol>
+<h3>必背模板一：定时器中断</h3>
+<div class="cd"><div class="hd"><span>每 1 秒翻转一次 LED</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
+
+<span class="k">sbit</span> LED = P1^<span class="n">0</span>;
+<span class="k">unsigned</span> <span class="k">char</span> cnt = <span class="n">0</span>;              <span class="c">/* 数中断次数 */</span>
+
+<span class="k">void</span> main(<span class="k">void</span>)
+{
+    TMOD = <span class="n">0x01</span>;                    <span class="c">/* T0 定时，方式 1 */</span>
+    TH0 = (<span class="n">65536</span> - <span class="n">50000</span>) / <span class="n">256</span>;    <span class="c">/* 50ms 的初值，12MHz */</span>
+    TL0 = (<span class="n">65536</span> - <span class="n">50000</span>) % <span class="n">256</span>;
+    ET0 = <span class="n">1</span>;                        <span class="c">/* 允许 T0 中断 */</span>
+    EA  = <span class="n">1</span>;                        <span class="c">/* 开总中断 */</span>
+    TR0 = <span class="n">1</span>;                        <span class="c">/* 启动 T0 */</span>
+    <span class="k">while</span> (<span class="n">1</span>);                      <span class="c">/* 等中断 */</span>
+}
+
+<span class="k">void</span> timer0(<span class="k">void</span>) <span class="k">interrupt</span> <span class="n">1</span>       <span class="c">/* T0 的中断号是 1 */</span>
+{
+    TH0 = (<span class="n">65536</span> - <span class="n">50000</span>) / <span class="n">256</span>;    <span class="c">/* 方式 1 要重装初值 */</span>
+    TL0 = (<span class="n">65536</span> - <span class="n">50000</span>) % <span class="n">256</span>;
+    cnt++;
+    <span class="k">if</span> (cnt == <span class="n">20</span>)                  <span class="c">/* 20 × 50ms = 1 秒 */</span>
+    {
+        cnt = <span class="n">0</span>;
+        LED = !LED;                 <span class="c">/* 每秒翻转一次 */</span>
+    }
+}</pre></div>
+<p>初值直接写成 <code>(65536 - 50000) / 256</code> 的形式，<strong>不用自己换算十六进制</strong>，也不容易错。12MHz 时括号里减的数就是微秒数。</p>
+<h3>必背模板二：中断初始化</h3>
+<p>例题（2021-2022 回忆题里出现过）：允许 T0、INT0、INT1 中断。</p>
+<div class="cd"><div class="hd"><span>中断初始化</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
+
+<span class="k">unsigned</span> <span class="k">char</span> n0 = <span class="n">0</span>, n1 = <span class="n">0</span>, nt = <span class="n">0</span>;
+
+<span class="k">void</span> int_init(<span class="k">void</span>)
+{
+    TMOD = <span class="n">0x01</span>;                    <span class="c">/* T0 定时，方式 1 */</span>
+    TH0  = <span class="n">0x3C</span>;                    <span class="c">/* 12MHz 下 50ms */</span>
+    TL0  = <span class="n">0xB0</span>;
+    IT0  = <span class="n">1</span>;                       <span class="c">/* INT0 下降沿触发 */</span>
+    IT1  = <span class="n">1</span>;                       <span class="c">/* INT1 下降沿触发 */</span>
+    EX0  = <span class="n">1</span>;                       <span class="c">/* 允许 INT0 */</span>
+    ET0  = <span class="n">1</span>;                       <span class="c">/* 允许 T0 */</span>
+    EX1  = <span class="n">1</span>;                       <span class="c">/* 允许 INT1 */</span>
+    EA   = <span class="n">1</span>;                       <span class="c">/* 总开关最后开 */</span>
+    TR0  = <span class="n">1</span>;                       <span class="c">/* 启动 T0 */</span>
+}
+
+<span class="k">void</span> ex0_isr(<span class="k">void</span>) <span class="k">interrupt</span> <span class="n">0</span> { n0++; }
+<span class="k">void</span> t0_isr(<span class="k">void</span>)  <span class="k">interrupt</span> <span class="n">1</span> { TH0 = <span class="n">0x3C</span>; TL0 = <span class="n">0xB0</span>; nt++; }
+<span class="k">void</span> ex1_isr(<span class="k">void</span>) <span class="k">interrupt</span> <span class="n">2</span> { n1++; }
+
+<span class="k">void</span> main(<span class="k">void</span>)
+{
+    int_init();
+    <span class="k">while</span> (<span class="n">1</span>);
+}</pre></div>
+<p>只写 IE 的话，<code>EA=1, EX1=1, ET0=1, EX0=1</code>，合起来 <code>IE = 0x87;</code>。</p>
+<h3>必背模板三：灯和按键</h3>
+<div class="cd"><div class="hd"><span>流水灯</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
+
+<span class="k">void</span> delay_ms(<span class="k">unsigned</span> <span class="k">int</span> ms)      <span class="c">/* 大约延时 ms 毫秒，12MHz */</span>
+{
+    <span class="k">unsigned</span> <span class="k">char</span> i;
+    <span class="k">while</span> (ms--)
+        <span class="k">for</span> (i = <span class="n">0</span>; i &lt; <span class="n">120</span>; i++);
+}
+
+<span class="k">void</span> main(<span class="k">void</span>)
+{
+    <span class="k">unsigned</span> <span class="k">char</span> i;
+    <span class="k">while</span> (<span class="n">1</span>)
+    {
+        <span class="k">for</span> (i = <span class="n">0</span>; i &lt; <span class="n">8</span>; i++)     <span class="c">/* 8 个灯轮流亮 */</span>
+        {
+            P1 = ~(<span class="n">0x01</span> &lt;&lt; i);      <span class="c">/* 低电平点亮，所以取反 */</span>
+            delay_ms(<span class="n">500</span>);
+        }
+    }
+}</pre></div>
+<div class="cd"><div class="hd"><span>按键去抖</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
+
+<span class="k">sbit</span> KEY = P1^<span class="n">0</span>;                    <span class="c">/* 按下为 0 */</span>
+<span class="k">sbit</span> LED = P1^<span class="n">1</span>;                    <span class="c">/* 低电平亮 */</span>
+
+<span class="k">void</span> delay_ms(<span class="k">unsigned</span> <span class="k">int</span> ms)
+{
+    <span class="k">unsigned</span> <span class="k">char</span> i;
+    <span class="k">while</span> (ms--)
+        <span class="k">for</span> (i = <span class="n">0</span>; i &lt; <span class="n">120</span>; i++);
+}
+
+<span class="k">void</span> main(<span class="k">void</span>)
+{
+    <span class="k">while</span> (<span class="n">1</span>)
+    {
+        <span class="k">if</span> (KEY == <span class="n">0</span>)               <span class="c">/* 发现按下 */</span>
+        {
+            delay_ms(<span class="n">10</span>);           <span class="c">/* 去抖动 */</span>
+            <span class="k">if</span> (KEY == <span class="n">0</span>)           <span class="c">/* 确实按下 */</span>
+            {
+                LED = !LED;
+                <span class="k">while</span> (KEY == <span class="n">0</span>);   <span class="c">/* 等松手 */</span>
+                delay_ms(<span class="n">10</span>);
+            }
+        }
+    }
+}</pre></div>
+<p>软件延时的次数和芯片、编译器有关，考试写“约 10ms”就行。</p>
+<h3>必背模板四：串口</h3>
+<div class="cd"><div class="hd"><span>收到什么发回什么</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
+
+<span class="k">void</span> uart_init(<span class="k">void</span>)                <span class="c">/* 9600，11.0592MHz */</span>
+{
+    TMOD = <span class="n">0x20</span>;                    <span class="c">/* T1 方式 2 */</span>
+    TH1  = <span class="n">0xFD</span>;
+    TL1  = <span class="n">0xFD</span>;
+    PCON = <span class="n">0x00</span>;                    <span class="c">/* SMOD = 0 */</span>
+    SCON = <span class="n">0x50</span>;                    <span class="c">/* 方式 1，允许接收 */</span>
+    TR1  = <span class="n">1</span>;
+}
+
+<span class="k">void</span> send(<span class="k">unsigned</span> <span class="k">char</span> d)
+{
+    SBUF = d;                       <span class="c">/* 写进去就开始发 */</span>
+    <span class="k">while</span> (TI == <span class="n">0</span>);                <span class="c">/* 等发完 */</span>
+    TI = <span class="n">0</span>;                         <span class="c">/* 软件清 0 */</span>
+}
+
+<span class="k">unsigned</span> <span class="k">char</span> receive(<span class="k">void</span>)
+{
+    <span class="k">while</span> (RI == <span class="n">0</span>);                <span class="c">/* 等收到 */</span>
+    RI = <span class="n">0</span>;                         <span class="c">/* 软件清 0 */</span>
+    <span class="k">return</span> SBUF;
+}
+
+<span class="k">void</span> main(<span class="k">void</span>)
+{
+    <span class="k">unsigned</span> <span class="k">char</span> d;
+    uart_init();
+    <span class="k">while</span> (<span class="n">1</span>)
+    {
+        d = receive();              <span class="c">/* 收到什么 */</span>
+        send(d);                    <span class="c">/* 就发回什么 */</span>
+    }
+}</pre></div>
+<h3>必背模板五：数码管动态显示</h3>
+<div class="cd"><div class="hd"><span>四位动态显示 1234</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
+
+<span class="c">/* 共阴段码 0~9 */</span>
+<span class="k">unsigned</span> <span class="k">char</span> <span class="k">code</span> tab[<span class="n">10</span>] = {<span class="n">0x3F</span>,<span class="n">0x06</span>,<span class="n">0x5B</span>,<span class="n">0x4F</span>,<span class="n">0x66</span>,<span class="n">0x6D</span>,<span class="n">0x7D</span>,<span class="n">0x07</span>,<span class="n">0x7F</span>,<span class="n">0x6F</span>};
+<span class="c">/* 位选：哪一位为 0 哪一位亮 */</span>
+<span class="k">unsigned</span> <span class="k">char</span> <span class="k">code</span> wei[<span class="n">4</span>]  = {<span class="n">0xFE</span>,<span class="n">0xFD</span>,<span class="n">0xFB</span>,<span class="n">0xF7</span>};
+<span class="k">unsigned</span> <span class="k">char</span> buf[<span class="n">4</span>];
+
+<span class="k">void</span> delay_ms(<span class="k">unsigned</span> <span class="k">int</span> ms)
+{
+    <span class="k">unsigned</span> <span class="k">char</span> i;
+    <span class="k">while</span> (ms--)
+        <span class="k">for</span> (i = <span class="n">0</span>; i &lt; <span class="n">120</span>; i++);
+}
+
+<span class="k">void</span> main(<span class="k">void</span>)
+{
+    <span class="k">unsigned</span> <span class="k">int</span> num = <span class="n">1234</span>;
+    <span class="k">unsigned</span> <span class="k">char</span> i;
+    buf[<span class="n">0</span>] = num / <span class="n">1000</span>;            <span class="c">/* 千位 */</span>
+    buf[<span class="n">1</span>] = num / <span class="n">100</span> % <span class="n">10</span>;        <span class="c">/* 百位 */</span>
+    buf[<span class="n">2</span>] = num / <span class="n">10</span> % <span class="n">10</span>;         <span class="c">/* 十位 */</span>
+    buf[<span class="n">3</span>] = num % <span class="n">10</span>;              <span class="c">/* 个位 */</span>
+    <span class="k">while</span> (<span class="n">1</span>)
+    {
+        <span class="k">for</span> (i = <span class="n">0</span>; i &lt; <span class="n">4</span>; i++)
+        {
+            P2 = <span class="n">0xFF</span>;              <span class="c">/* 先全灭，消除重影 */</span>
+            P0 = tab[buf[i]];       <span class="c">/* 送段码 */</span>
+            P2 = wei[i];            <span class="c">/* 送位选 */</span>
+            delay_ms(<span class="n">2</span>);            <span class="c">/* 每位亮 2ms */</span>
+        }
+    }
+}</pre></div>
+<p>关键注释要写：<strong>先关位选、送段码、开位选、延时 1～2ms、换下一位</strong>。</p>
+<h3>选学：PWM 和矩阵键盘</h3>
+<div class="cd"><div class="hd"><span>PWM 调速，占空比 30%</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
+
+<span class="k">sbit</span> PWM = P1^<span class="n">1</span>;                    <span class="c">/* 高电平时电机通电 */</span>
+<span class="k">unsigned</span> <span class="k">char</span> t = <span class="n">0</span>;                <span class="c">/* 0~99，一个周期 100 格 */</span>
+<span class="k">unsigned</span> <span class="k">char</span> duty = <span class="n">30</span>;            <span class="c">/* 占空比 30% */</span>
+
+<span class="k">void</span> main(<span class="k">void</span>)
+{
+    TMOD = <span class="n">0x02</span>;                    <span class="c">/* T0 方式 2，自动重装 */</span>
+    TH0  = <span class="n">156</span>;                     <span class="c">/* 256-100：12MHz 下每 100us 中断一次 */</span>
+    TL0  = <span class="n">156</span>;
+    ET0  = <span class="n">1</span>;
+    EA   = <span class="n">1</span>;
+    TR0  = <span class="n">1</span>;
+    <span class="k">while</span> (<span class="n">1</span>);                      <span class="c">/* 改 duty 就能调速 */</span>
+}
+
+<span class="k">void</span> timer0(<span class="k">void</span>) <span class="k">interrupt</span> <span class="n">1</span>
+{
+    t++;
+    <span class="k">if</span> (t &gt;= <span class="n">100</span>) t = <span class="n">0</span>;            <span class="c">/* 周期 100 × 100us = 10ms */</span>
+    <span class="k">if</span> (t &lt; duty) PWM = <span class="n">1</span>;          <span class="c">/* 前 duty 格通电 */</span>
+    <span class="k">else</span>          PWM = <span class="n">0</span>;          <span class="c">/* 其余时间断电 */</span>
+}</pre></div>
+<div class="cd"><div class="hd"><span>4×4 矩阵键盘</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
+
+<span class="k">void</span> delay_ms(<span class="k">unsigned</span> <span class="k">int</span> ms)
+{
+    <span class="k">unsigned</span> <span class="k">char</span> i;
+    <span class="k">while</span> (ms--)
+        <span class="k">for</span> (i = <span class="n">0</span>; i &lt; <span class="n">120</span>; i++);
+}
+
+<span class="c">/* 4×4 键盘：P1.0~P1.3 接行，P1.4~P1.7 接列。返回 0~15，没按返回 0xFF */</span>
+<span class="k">unsigned</span> <span class="k">char</span> key_scan(<span class="k">void</span>)
+{
+    <span class="k">unsigned</span> <span class="k">char</span> r, c, v;
+    P1 = <span class="n">0xF0</span>;                      <span class="c">/* 行全输出 0，列写 1 准备读 */</span>
+    <span class="k">if</span> ((P1 &amp; <span class="n">0xF0</span>) == <span class="n">0xF0</span>) <span class="k">return</span> <span class="n">0xFF</span>;   <span class="c">/* 列全是 1：没人按 */</span>
+    delay_ms(<span class="n">10</span>);                   <span class="c">/* 去抖动 */</span>
+    <span class="k">if</span> ((P1 &amp; <span class="n">0xF0</span>) == <span class="n">0xF0</span>) <span class="k">return</span> <span class="n">0xFF</span>;
+    <span class="k">for</span> (r = <span class="n">0</span>; r &lt; <span class="n">4</span>; r++)         <span class="c">/* 一行一行地拉低 */</span>
+    {
+        P1 = ~(<span class="n">0x01</span> &lt;&lt; r);
+        v = P1 &amp; <span class="n">0xF0</span>;              <span class="c">/* 读列 */</span>
+        <span class="k">if</span> (v != <span class="n">0xF0</span>)              <span class="c">/* 就在这一行 */</span>
+            <span class="k">for</span> (c = <span class="n">0</span>; c &lt; <span class="n">4</span>; c++)
+                <span class="k">if</span> ((v &amp; (<span class="n">0x10</span> &lt;&lt; c)) == <span class="n">0</span>)
+                    <span class="k">return</span> r * <span class="n">4</span> + c;   <span class="c">/* 键号 = 行×4 + 列 */</span>
+    }
+    <span class="k">return</span> <span class="n">0xFF</span>;
+}
+
+<span class="k">void</span> main(<span class="k">void</span>)
+{
+    <span class="k">unsigned</span> <span class="k">char</span> k;
+    <span class="k">while</span> (<span class="n">1</span>)
+    {
+        k = key_scan();
+        <span class="k">if</span> (k != <span class="n">0xFF</span>) P2 = k;      <span class="c">/* 键号送 P2 显示 */</span>
+    }
+}</pre></div>
+<h3>先跳过：2021-2022 回忆里的三道编程题</h3>
+<p>这三题是一位同学的<a href="https://blog.csdn.net/weixin_52034121/article/details/122204338" target="_blank" rel="noopener">考后回忆</a>，题目和计算机学院的实验项目对得上，多半不是通信工程的卷子。<strong>你们老师讲过电机、点阵、温控再看</strong>，没讲过直接去刷题。</p>
+<div class="box trap"><b>接线以卷面为准</b><p>下面的引脚来自公开的吉大实验代码。点阵的行列接法在两份公开代码里不一致。考试时卷面会给图，按图改最上面的 <code>sbit</code> 就行。</p></div>
+<details><summary>题 1：步进电机初始 60 转／分顺时针；按 S1 停一秒，数码管显示 000，然后恢复</summary><div class="in"><p><strong>思路</strong></p>
+<ol class="step"><li>每转 24 步，60 转／分就是每秒 24 步，每步 41.67ms，T0 初值 5D3DH。</li><li>T0 中断里走一步：四拍顺序 00 → 10 → 11 → 01。</li><li>主程序查 S1，按下后让变量 <code>stop=24</code>，中断里只倒数不走步，正好约 1 秒。</li><li>停的时候数码管送三个“0”的段码。</li></ol>
+<div class="cd"><div class="hd"><span>步进电机</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
+
+<span class="k">sfr</span>  P4   = <span class="n">0xC0</span>;                   <span class="c">/* reg51.h 里没有 P4，自己声明 */</span>
+<span class="k">sfr</span>  P4SW = <span class="n">0xBB</span>;                   <span class="c">/* 把 P4.4、P4.5 设成普通 I/O */</span>
+<span class="k">sbit</span> CLK = P4^<span class="n">4</span>;                    <span class="c">/* 数码管：移位时钟 */</span>
+<span class="k">sbit</span> DAT = P4^<span class="n">5</span>;                    <span class="c">/* 数码管：数据 */</span>
+<span class="k">sbit</span> CE1 = P1^<span class="n">1</span>;                    <span class="c">/* 步进电机驱动 */</span>
+<span class="k">sbit</span> CE2 = P1^<span class="n">4</span>;
+<span class="k">sbit</span> IN1 = P3^<span class="n">2</span>;
+<span class="k">sbit</span> IN2 = P1^<span class="n">0</span>;
+<span class="k">sbit</span> S1  = P3^<span class="n">6</span>;                    <span class="c">/* 按下为 0 */</span>
+
+<span class="k">unsigned</span> <span class="k">char</span> step = <span class="n">0</span>;             <span class="c">/* 现在走到第几拍 */</span>
+<span class="k">volatile</span> <span class="k">unsigned</span> <span class="k">char</span> stop = <span class="n">0</span>;    <span class="c">/* 还要停几拍，0 表示正常转 */</span>
+
+<span class="k">void</span> send(<span class="k">unsigned</span> <span class="k">char</span> d)          <span class="c">/* 送一个段码，高位先出 */</span>
+{
+    <span class="k">unsigned</span> <span class="k">char</span> i;
+    <span class="k">for</span> (i = <span class="n">0</span>; i &lt; <span class="n">8</span>; i++)
+    {
+        CLK = <span class="n">0</span>;
+        DAT = (d &amp; <span class="n">0x80</span>) ? <span class="n">1</span> : <span class="n">0</span>;
+        CLK = <span class="n">1</span>;                    <span class="c">/* 上升沿移进一位 */</span>
+        d &lt;&lt;= <span class="n">1</span>;
+    }
+}
+
+<span class="k">void</span> show3(<span class="k">unsigned</span> <span class="k">char</span> d)         <span class="c">/* 三位显示同一个段码 */</span>
+{
+    send(d); send(d); send(d);
+}
+
+<span class="k">void</span> delay10ms(<span class="k">void</span>)
+{
+    <span class="k">unsigned</span> <span class="k">int</span> i;
+    <span class="k">for</span> (i = <span class="n">0</span>; i &lt; <span class="n">1000</span>; i++);
+}
+
+<span class="k">void</span> timer0(<span class="k">void</span>) <span class="k">interrupt</span> <span class="n">1</span>       <span class="c">/* 每 41.667ms 进来一次 */</span>
+{
+    TH0 = <span class="n">0x5D</span>;                     <span class="c">/* 65536 - 41667 = 5D3DH */</span>
+    TL0 = <span class="n">0x3D</span>;
+    <span class="k">if</span> (stop) { stop--; <span class="k">return</span>; }   <span class="c">/* 停转期间只数时间 */</span>
+    CE1 = <span class="n">0</span>; CE2 = <span class="n">0</span>;
+    <span class="k">switch</span> (step)                   <span class="c">/* 顺时针 00→10→11→01 */</span>
+    {
+        <span class="k">case</span> <span class="n">0</span>: IN1 = <span class="n">0</span>; IN2 = <span class="n">0</span>; <span class="k">break</span>;
+        <span class="k">case</span> <span class="n">1</span>: IN1 = <span class="n">1</span>; IN2 = <span class="n">0</span>; <span class="k">break</span>;
+        <span class="k">case</span> <span class="n">2</span>: IN1 = <span class="n">1</span>; IN2 = <span class="n">1</span>; <span class="k">break</span>;
+        <span class="k">case</span> <span class="n">3</span>: IN1 = <span class="n">0</span>; IN2 = <span class="n">1</span>; <span class="k">break</span>;
+    }
+    CE1 = <span class="n">1</span>; CE2 = <span class="n">1</span>;
+    step++;
+    <span class="k">if</span> (step == <span class="n">4</span>) step = <span class="n">0</span>;
+}
+
+<span class="k">void</span> main(<span class="k">void</span>)
+{
+    P4SW = <span class="n">0x30</span>;
+    show3(<span class="n">0xFF</span>);                    <span class="c">/* 共阳：FFH 全灭 */</span>
+    TMOD = <span class="n">0x01</span>;                    <span class="c">/* T0 定时，方式 1 */</span>
+    TH0 = <span class="n">0x5D</span>;
+    TL0 = <span class="n">0x3D</span>;
+    ET0 = <span class="n">1</span>;
+    EA  = <span class="n">1</span>;
+    TR0 = <span class="n">1</span>;
+    <span class="k">while</span> (<span class="n">1</span>)
+    {
+        <span class="k">if</span> (S1 == <span class="n">0</span>)
+        {
+            delay10ms();            <span class="c">/* 去抖动 */</span>
+            <span class="k">if</span> (S1 == <span class="n">0</span>)
+            {
+                stop = <span class="n">24</span>;          <span class="c">/* 24 拍 × 41.667ms = 1 秒 */</span>
+                show3(<span class="n">0xC0</span>);        <span class="c">/* 显示 000 */</span>
+                <span class="k">while</span> (stop);       <span class="c">/* 等这一秒过去 */</span>
+                show3(<span class="n">0xFF</span>);        <span class="c">/* 熄灭，电机自动恢复转动 */</span>
+                <span class="k">while</span> (S1 == <span class="n">0</span>);    <span class="c">/* 等松手 */</span>
+                delay10ms();
+            }
+        }
+    }
+}</pre></div></div></details>
+<details><summary>题 2：点阵先显示 4×4 正方形，每按一次 S1 右移四列</summary><div class="in"><p><strong>思路</strong></p>
+<ol class="step"><li>用 16 位变量 <code>pic</code> 表示一行里哪几列亮，最左四列是 <code>0xF000</code>。</li><li>逐行扫描：送列数据、选中一行、锁存、稍微延时，再下一行。</li><li>按一次 S1 就 <code>pic &gt;&gt;= 4</code>；移没了就回到 <code>0xF000</code>。</li></ol>
+<div class="cd"><div class="hd"><span>点阵右移</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
+
+<span class="k">sbit</span> XDAT = P0^<span class="n">0</span>;                   <span class="c">/* 列数据 */</span>
+<span class="k">sbit</span> XCLK = P0^<span class="n">1</span>;                   <span class="c">/* 列移位时钟 */</span>
+<span class="k">sbit</span> XLAT = P0^<span class="n">2</span>;                   <span class="c">/* 列锁存 */</span>
+<span class="k">sbit</span> YDAT = P0^<span class="n">3</span>;                   <span class="c">/* 行数据 */</span>
+<span class="k">sbit</span> YEN  = P0^<span class="n">4</span>;                   <span class="c">/* 行输出允许，低有效 */</span>
+<span class="k">sbit</span> YCLK = P0^<span class="n">5</span>;                   <span class="c">/* 行移位时钟 */</span>
+<span class="k">sbit</span> YLAT = P0^<span class="n">6</span>;                   <span class="c">/* 行锁存 */</span>
+<span class="k">sbit</span> XEN  = P0^<span class="n">7</span>;                   <span class="c">/* 列输出允许，低有效 */</span>
+<span class="k">sbit</span> S1   = P3^<span class="n">6</span>;                   <span class="c">/* 按下为 0 */</span>
+
+<span class="k">void</span> delay(<span class="k">unsigned</span> <span class="k">int</span> t) { <span class="k">while</span> (t--); }
+
+<span class="k">void</span> main(<span class="k">void</span>)
+{
+    <span class="k">unsigned</span> <span class="k">int</span> pic = <span class="n">0xF000</span>;      <span class="c">/* 最左边 4 列亮：1111 0000 0000 0000 */</span>
+    <span class="k">unsigned</span> <span class="k">int</span> d;
+    <span class="k">unsigned</span> <span class="k">char</span> r, i;
+    <span class="k">bit</span> old = <span class="n">1</span>;                    <span class="c">/* 上一帧按键的状态 */</span>
+
+    YEN = <span class="n">0</span>;
+    <span class="k">while</span> (<span class="n">1</span>)
+    {
+        <span class="k">for</span> (r = <span class="n">0</span>; r &lt; <span class="n">16</span>; r++)    <span class="c">/* 逐行扫描，扫完 16 行是一帧 */</span>
+        {
+            d = (r &gt;= <span class="n">6</span> &amp;&amp; r &lt;= <span class="n">9</span>) ? pic : <span class="n">0</span>;   <span class="c">/* 只有中间 4 行有图 */</span>
+            XEN = <span class="n">1</span>;                <span class="c">/* 换行时先关显示，防止重影 */</span>
+            <span class="k">for</span> (i = <span class="n">0</span>; i &lt; <span class="n">16</span>; i++)    <span class="c">/* 送 16 列，最右列先送 */</span>
+            {
+                XCLK = <span class="n">0</span>;
+                XDAT = (d &amp; <span class="n">1</span>) ? <span class="n">1</span> : <span class="n">0</span>;
+                XCLK = <span class="n">1</span>;
+                d &gt;&gt;= <span class="n">1</span>;
+            }
+            YCLK = <span class="n">0</span>;
+            YDAT = (r == <span class="n">0</span>) ? <span class="n">0</span> : <span class="n">1</span>;    <span class="c">/* 一个 0 从第 0 行往下走 */</span>
+            YCLK = <span class="n">1</span>;
+            XLAT = <span class="n">0</span>; YLAT = <span class="n">0</span>;
+            XLAT = <span class="n">1</span>; YLAT = <span class="n">1</span>;     <span class="c">/* 上升沿一起锁存输出 */</span>
+            XEN = <span class="n">0</span>;                <span class="c">/* 打开显示 */</span>
+            delay(<span class="n">50</span>);
+        }
+        <span class="k">if</span> (old == <span class="n">1</span> &amp;&amp; S1 == <span class="n">0</span>)    <span class="c">/* 刚刚按下 */</span>
+        {
+            pic &gt;&gt;= <span class="n">4</span>;              <span class="c">/* 右移四列 */</span>
+            <span class="k">if</span> (pic == <span class="n">0</span>) pic = <span class="n">0xF000</span>;     <span class="c">/* 移出去了就回到最左 */</span>
+        }
+        old = S1;                   <span class="c">/* 一帧约几十毫秒，顺便去抖动 */</span>
+    }
+}</pre></div></div></details>
+<details><summary>题 3：显示室温和目标温度，按 S1 加热到目标温度，液晶显示加热用时，不许用 PID</summary><div class="in"><p><strong>思路</strong></p>
+<ol class="step"><li>不用 PID 就是<strong>开关控制</strong>：没到目标就一直加热，到了就关。</li><li>T0 每 50ms 中断一次，20 次加 1 秒，加热时才计时。</li><li>主循环反复读温度、判断、刷新液晶。</li><li>液晶和 DS18B20 的底层函数很长，考试写不全时，<strong>先写主函数和 T0 中断，底层函数写函数名加一行说明</strong>。</li></ol>
+<div class="cd"><div class="hd"><span>温控</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
+#<span class="k">include</span> &lt;intrins.h&gt;
+#<span class="k">define</span> TARGET <span class="n">40</span>                   <span class="c">/* 目标温度，单位：度 */</span>
+
+<span class="k">sbit</span> RS   = P3^<span class="n">5</span>;                   <span class="c">/* 液晶：1 数据，0 命令 */</span>
+<span class="k">sbit</span> RW   = P3^<span class="n">4</span>;                   <span class="c">/* 液晶：1 读，0 写 */</span>
+<span class="k">sbit</span> E    = P3^<span class="n">3</span>;                   <span class="c">/* 液晶：使能 */</span>
+<span class="k">sbit</span> CS1  = P1^<span class="n">7</span>;                   <span class="c">/* 液晶：左半屏 */</span>
+<span class="k">sbit</span> CS2  = P1^<span class="n">6</span>;                   <span class="c">/* 液晶：右半屏 */</span>
+<span class="k">sbit</span> HEAT = P1^<span class="n">1</span>;                   <span class="c">/* 1 加热，0 停止 */</span>
+<span class="k">sbit</span> DQ   = P1^<span class="n">4</span>;                   <span class="c">/* 温度传感器 DS18B20 */</span>
+<span class="k">sbit</span> S1   = P3^<span class="n">6</span>;                   <span class="c">/* 按下为 0 */</span>
+
+<span class="k">unsigned</span> <span class="k">char</span> cnt = <span class="n">0</span>;              <span class="c">/* 数 50ms */</span>
+<span class="k">unsigned</span> <span class="k">int</span>  sec = <span class="n">0</span>;              <span class="c">/* 加热了多少秒 */</span>
+<span class="k">bit</span> heating = <span class="n">0</span>;                    <span class="c">/* 1 表示正在加热 */</span>
+
+<span class="c">/* 0~9 的字模，每个字 5 列，每列 8 点 */</span>
+<span class="k">unsigned</span> <span class="k">char</span> <span class="k">code</span> zimo[<span class="n">10</span>][<span class="n">5</span>] = {
+    {<span class="n">0x3E</span>,<span class="n">0x51</span>,<span class="n">0x49</span>,<span class="n">0x45</span>,<span class="n">0x3E</span>}, {<span class="n">0x00</span>,<span class="n">0x42</span>,<span class="n">0x7F</span>,<span class="n">0x40</span>,<span class="n">0x00</span>},
+    {<span class="n">0x42</span>,<span class="n">0x61</span>,<span class="n">0x51</span>,<span class="n">0x49</span>,<span class="n">0x46</span>}, {<span class="n">0x21</span>,<span class="n">0x41</span>,<span class="n">0x45</span>,<span class="n">0x4B</span>,<span class="n">0x31</span>},
+    {<span class="n">0x18</span>,<span class="n">0x14</span>,<span class="n">0x12</span>,<span class="n">0x7F</span>,<span class="n">0x10</span>}, {<span class="n">0x27</span>,<span class="n">0x45</span>,<span class="n">0x45</span>,<span class="n">0x45</span>,<span class="n">0x39</span>},
+    {<span class="n">0x3C</span>,<span class="n">0x4A</span>,<span class="n">0x49</span>,<span class="n">0x49</span>,<span class="n">0x30</span>}, {<span class="n">0x01</span>,<span class="n">0x71</span>,<span class="n">0x09</span>,<span class="n">0x05</span>,<span class="n">0x03</span>},
+    {<span class="n">0x36</span>,<span class="n">0x49</span>,<span class="n">0x49</span>,<span class="n">0x49</span>,<span class="n">0x36</span>}, {<span class="n">0x06</span>,<span class="n">0x49</span>,<span class="n">0x49</span>,<span class="n">0x29</span>,<span class="n">0x1E</span>}};
+
+<span class="k">void</span> delay(<span class="k">unsigned</span> <span class="k">int</span> t) { <span class="k">while</span> (t--); }
+
+<span class="c">/* ---------- 液晶 ---------- */</span>
+<span class="k">void</span> lcd_write(<span class="k">bit</span> dat, <span class="k">unsigned</span> <span class="k">char</span> d)    <span class="c">/* dat=1 写数据，0 写命令 */</span>
+{
+    RS = dat;
+    RW = <span class="n">0</span>;
+    P2 = d;
+    E = <span class="n">1</span>;
+    delay(<span class="n">5</span>);
+    E = <span class="n">0</span>;                          <span class="c">/* 下降沿写入 */</span>
+    delay(<span class="n">5</span>);
+}
+
+<span class="k">void</span> lcd_pos(<span class="k">unsigned</span> <span class="k">char</span> page, <span class="k">unsigned</span> <span class="k">char</span> col)
+{
+    lcd_write(<span class="n">0</span>, <span class="n">0xB8</span> + page);      <span class="c">/* 第几页（0~7） */</span>
+    lcd_write(<span class="n">0</span>, <span class="n">0x40</span> + col);       <span class="c">/* 第几列（0~63） */</span>
+}
+
+<span class="k">void</span> lcd_init(<span class="k">void</span>)
+{
+    <span class="k">unsigned</span> <span class="k">char</span> p, c;
+    CS1 = <span class="n">1</span>; CS2 = <span class="n">1</span>;               <span class="c">/* 左右两半一起操作 */</span>
+    lcd_write(<span class="n">0</span>, <span class="n">0x3F</span>);             <span class="c">/* 开显示 */</span>
+    <span class="k">for</span> (p = <span class="n">0</span>; p &lt; <span class="n">8</span>; p++)         <span class="c">/* 清屏 */</span>
+    {
+        lcd_pos(p, <span class="n">0</span>);
+        <span class="k">for</span> (c = <span class="n">0</span>; c &lt; <span class="n">64</span>; c++) lcd_write(<span class="n">1</span>, <span class="n">0x00</span>);
+    }
+    CS2 = <span class="n">0</span>;                        <span class="c">/* 以后只用左半屏 */</span>
+}
+
+<span class="k">void</span> lcd_num(<span class="k">unsigned</span> <span class="k">char</span> page, <span class="k">unsigned</span> <span class="k">int</span> n)    <span class="c">/* 显示三位数 */</span>
+{
+    <span class="k">unsigned</span> <span class="k">char</span> k, i, w[<span class="n">3</span>];
+    w[<span class="n">0</span>] = n / <span class="n">100</span>;
+    w[<span class="n">1</span>] = n / <span class="n">10</span> % <span class="n">10</span>;
+    w[<span class="n">2</span>] = n % <span class="n">10</span>;
+    lcd_pos(page, <span class="n">0</span>);
+    <span class="k">for</span> (k = <span class="n">0</span>; k &lt; <span class="n">3</span>; k++)
+    {
+        <span class="k">for</span> (i = <span class="n">0</span>; i &lt; <span class="n">5</span>; i++) lcd_write(<span class="n">1</span>, zimo[w[k]][i]);
+        lcd_write(<span class="n">1</span>, <span class="n">0x00</span>);         <span class="c">/* 字间空一列 */</span>
+    }
+}
+
+<span class="c">/* ---------- 温度传感器 ---------- */</span>
+<span class="k">void</span> ds_reset(<span class="k">void</span>)
+{
+    DQ = <span class="n">0</span>; delay(<span class="n">60</span>);              <span class="c">/* 拉低 480us 以上 */</span>
+    DQ = <span class="n">1</span>; delay(<span class="n">60</span>);              <span class="c">/* 等它应答完 */</span>
+}
+
+<span class="k">void</span> ds_write(<span class="k">unsigned</span> <span class="k">char</span> d)      <span class="c">/* 低位先写 */</span>
+{
+    <span class="k">unsigned</span> <span class="k">char</span> i;
+    <span class="k">for</span> (i = <span class="n">0</span>; i &lt; <span class="n">8</span>; i++)
+    {
+        EA = <span class="n">0</span>;                     <span class="c">/* 时序很短，不许被打断 */</span>
+        DQ = <span class="n">0</span>; _nop_(); _nop_();
+        <span class="k">if</span> (d &amp; <span class="n">1</span>) DQ = <span class="n">1</span>;
+        delay(<span class="n">6</span>);
+        DQ = <span class="n">1</span>;
+        EA = <span class="n">1</span>;
+        d &gt;&gt;= <span class="n">1</span>;
+    }
+}
+
+<span class="k">unsigned</span> <span class="k">char</span> ds_read(<span class="k">void</span>)         <span class="c">/* 低位先读 */</span>
+{
+    <span class="k">unsigned</span> <span class="k">char</span> i, d = <span class="n">0</span>;
+    <span class="k">for</span> (i = <span class="n">0</span>; i &lt; <span class="n">8</span>; i++)
+    {
+        d &gt;&gt;= <span class="n">1</span>;
+        EA = <span class="n">0</span>;
+        DQ = <span class="n">0</span>; _nop_(); _nop_();
+        DQ = <span class="n">1</span>; _nop_(); _nop_();   <span class="c">/* 放手，让它输出 */</span>
+        <span class="k">if</span> (DQ) d |= <span class="n">0x80</span>;
+        EA = <span class="n">1</span>;
+        delay(<span class="n">6</span>);
+    }
+    <span class="k">return</span> d;
+}
+
+<span class="k">unsigned</span> <span class="k">char</span> get_temp(<span class="k">void</span>)        <span class="c">/* 返回整数温度，只管 0 度以上 */</span>
+{
+    <span class="k">unsigned</span> <span class="k">char</span> lo, hi;
+    ds_reset(); ds_write(<span class="n">0xCC</span>); ds_write(<span class="n">0x44</span>);     <span class="c">/* 启动转换 */</span>
+    <span class="k">while</span> (ds_read() == <span class="n">0</span>);         <span class="c">/* 转换中读到 0，完成后读到 1 */</span>
+    ds_reset(); ds_write(<span class="n">0xCC</span>); ds_write(<span class="n">0xBE</span>);     <span class="c">/* 读结果 */</span>
+    lo = ds_read();
+    hi = ds_read();
+    <span class="k">return</span> (hi &lt;&lt; <span class="n">4</span>) | (lo &gt;&gt; <span class="n">4</span>);   <span class="c">/* 去掉 4 位小数，剩整数 */</span>
+}
+
+<span class="c">/* ---------- 定时：数秒，顺便看按键 ---------- */</span>
+<span class="k">void</span> timer0(<span class="k">void</span>) <span class="k">interrupt</span> <span class="n">1</span>       <span class="c">/* 50ms 一次 */</span>
+{
+    TH0 = <span class="n">0x3C</span>;
+    TL0 = <span class="n">0xB0</span>;
+    <span class="k">if</span> (S1 == <span class="n">0</span> &amp;&amp; heating == <span class="n">0</span>)    <span class="c">/* 按下 S1，开始加热 */</span>
+    {
+        heating = <span class="n">1</span>;
+        HEAT = <span class="n">1</span>;
+        cnt = <span class="n">0</span>;
+        sec = <span class="n">0</span>;
+    }
+    <span class="k">if</span> (heating)
+    {
+        cnt++;
+        <span class="k">if</span> (cnt == <span class="n">20</span>) { cnt = <span class="n">0</span>; sec++; }
+    }
+}
+
+<span class="k">void</span> main(<span class="k">void</span>)
+{
+    <span class="k">unsigned</span> <span class="k">char</span> t;
+    <span class="k">unsigned</span> <span class="k">int</span>  s;
+    HEAT = <span class="n">0</span>;                       <span class="c">/* 上电先关加热 */</span>
+    lcd_init();
+    TMOD = <span class="n">0x01</span>;
+    TH0 = <span class="n">0x3C</span>;
+    TL0 = <span class="n">0xB0</span>;
+    ET0 = <span class="n">1</span>;
+    EA  = <span class="n">1</span>;
+    TR0 = <span class="n">1</span>;
+    <span class="k">while</span> (<span class="n">1</span>)
+    {
+        t = get_temp();
+        <span class="k">if</span> (heating &amp;&amp; t &gt;= TARGET) <span class="c">/* 到了就关 */</span>
+        {
+            HEAT = <span class="n">0</span>;
+            heating = <span class="n">0</span>;
+        }
+        EA = <span class="n">0</span>; s = sec; EA = <span class="n">1</span>;    <span class="c">/* 16 位变量，读的时候关中断 */</span>
+        lcd_num(<span class="n">0</span>, t);              <span class="c">/* 第 1 行：当前温度 */</span>
+        lcd_num(<span class="n">2</span>, TARGET);         <span class="c">/* 第 2 行：目标温度 */</span>
+        lcd_num(<span class="n">4</span>, s);              <span class="c">/* 第 3 行：加热时间（秒） */</span>
+    }
+}</pre></div></div></details>
+<div class="box ok"><b>一行都想不出来时</b><p>写上 <code>#include &lt;reg51.h&gt;</code>、<code>void main(void)</code>、<code>TMOD</code>、<code>TH0</code>、<code>TL0</code>、<code>ET0</code>、<code>EA</code>、<code>TR0</code>、<code>while(1);</code>，再写一个空的中断函数，里面用中文注释说明要做什么。</p></div>
+<label class="done"><input type="checkbox" data-done="c51">这一章学完了<a href="#quiz">下一章：刷题自测</a></label></section>
+
+<section class="ch" id="quiz"><h2>11. 刷题自测<small>约 40 分钟</small></h2>
+<p>点选项就会告诉你对错和原因。答错的自动进错题本，下次还在。<strong>每个主题做到八成对</strong>，再去做模拟卷。</p>
+<div class="tool"><div class="row"><label>主题<select id="q-topic"><option value="">全部主题</option></select></label><label>范围<select id="q-mode"><option value="all">全部题目</option><option value="new">只做没做过的</option><option value="wrong">只做错题</option></select></label><button class="btn" id="q-shuffle">换一批顺序</button><button class="btn" id="q-clear">清空记录</button></div><div class="out" id="q-stat" aria-live="polite"></div></div>
+<div id="q-list"></div>
+<div class="qbar"><button class="btn main" id="q-more">再来 10 题</button></div>
+<noscript><p>刷题需要打开浏览器的 JavaScript。</p></noscript>
+<label class="done"><input type="checkbox" data-done="quiz">这一章学完了<a href="#mock">下一章：两套模拟卷</a></label></section>
+
+<section class="ch" id="mock"><h2>12. 两套模拟卷<small>约 60 分钟</small></h2>
+<p>这两套是我按本校其他学院的公开大纲<strong>自己出的</strong>，不是真题，也没有找到通信工程学院的真题。拿纸写，写完再展开答案，按给分点给自己打分。</p>
+<h3>卷一：传统卷（汇编为主，100 分，建议 60 分钟）</h3>
+<h4>一、填空（每空 2 分，共 30 分）</h4>
+<ol class="step"><li>8051 片内有（　）KB 的 ROM 和（　）字节的 RAM。</li><li>晶振 12MHz 时，一个机器周期是（　）μs，执行一条 <code>DIV AB</code> 要（　）μs。</li><li>复位后 SP＝（　），PC＝（　）。</li><li>PSW 中 RS1RS0＝10 时，R3 的地址是（　）。</li><li>外部中断 1 的入口地址是（　），中断返回指令是（　）。</li><li>扩展存储器时，低 8 位地址由（　）口送出，高 8 位地址由（　）口送出。</li><li>13 根地址线能寻址（　）KB。</li><li>串口工作在方式 1 时，一帧（　）位；波特率由定时器（　）的溢出率决定。</li><li>访问片外 RAM 用（　）指令。</li></ol>
+<details><summary>答案</summary><div class="in"><ol class="step"><li>4，128。</li><li>1，4。</li><li>07H，0000H。</li><li>13H（第 2 组从 10H 开始，加 3）。</li><li>0013H，RETI。</li><li>P0，P2。</li><li>8。</li><li>10，T1。</li><li>MOVX。</li></ol></div></details>
+<h4>二、判断改错（每题 2 分，共 10 分）</h4>
+<ol class="step"><li><code>MOV A,@R3</code> 是正确的指令。</li><li>P0 口当普通输出口时要接上拉电阻。</li><li>定时器方式 2 溢出后要软件重装初值。</li><li>串口的 TI 标志由硬件自动清零。</li><li>片外 RAM 和片外 I/O 接口统一编址。</li></ol>
+<details><summary>答案</summary><div class="in"><ol class="step"><li>错，间接寻址只能用 R0、R1。</li><li>对。</li><li>错，方式 2 自动重装。</li><li>错，要用软件清零。</li><li>对。</li></ol></div></details>
+<h4>三、简答（每题 5 分，共 15 分）</h4>
+<ol class="step"><li>简述中断服务程序和子程序的区别。</li><li>为什么扩展存储器时 P0 口要接 74LS373？</li><li>简述软件去除按键抖动的方法。</li></ol>
+<details><summary>答案和给分点</summary><div class="in"><p>答案见第 5 章同名题。给分点：</p>
+<ol class="step"><li>触发方式和时刻不同（2 分），RET 与 RETI（2 分），入口固定与任意（1 分）。</li><li>P0 分时送低 8 位地址和数据（3 分），ALE 下降沿锁存（2 分）。</li><li>抖动 5～10ms（1 分），延时约 10ms（2 分），再读一次确认（2 分）。</li></ol></div></details>
+<h4>四、读程序（10 分）</h4>
+<p>已知（30H）＝12H，（31H）＝0F5H，（32H）＝23H。程序如下，求执行后 A、（40H）、（41H），并说明功能。</p>
+<div class="cd"><div class="hd"><span>汇编</span><span><button class="btn" data-copy>复制</button></span></div><pre>      <span class="k">MOV</span>  R0,<span class="n">#30H</span>
+      <span class="k">MOV</span>  R7,<span class="n">#3</span>
+      <span class="k">MOV</span>  R6,<span class="n">#0</span>
+      <span class="k">CLR</span>  A
+LOOP: <span class="k">ADD</span>  A,@R0
+      <span class="k">JNC</span>  NEXT
+      <span class="k">INC</span>  R6
+NEXT: <span class="k">INC</span>  R0
+      <span class="k">DJNZ</span> R7,LOOP
+      <span class="k">MOV</span>  <span class="n">40H</span>,R6
+      <span class="k">MOV</span>  <span class="n">41H</span>,A</pre></div>
+<details><summary>答案</summary><div class="in"><p>第 1 圈：A＝12H，CY＝0。<br>第 2 圈：12H＋F5H＝107H，A＝07H，CY＝1，R6＝1。<br>第 3 圈：07H＋23H＝2AH，CY＝0。<br>结果：A＝<strong>2AH</strong>，（40H）＝<strong>01H</strong>，（41H）＝<strong>2AH</strong>（每空 2 分）。<br>功能：把 30H 开始的 3 个无符号数相加，和的高字节放 40H，低字节放 41H（4 分）。</p></div></details>
+<h4>五、接口（15 分）</h4>
+<p>用一片 6264（8KB RAM）扩展 80C51 的片外数据存储器，P2.7 做片选。<br>（1）画出连线图。（10 分）（2）没接的地址线取 1，写出地址范围。（5 分）</p>
+<details><summary>答案</summary><div class="in"><p>（1）和第 8 章图三一样，把右边换成 6264：<br>P0 经 74LS373 接 A0～A7（2 分）；ALE 接 G（1 分）；P0 直接接 D0～D7（2 分）；P2.0～P2.4 接 A8～A12（2 分）；P2.7 接 CE（1 分）；RD 接 OE，WR 接 WE（2 分）。<br>6264 还有一个高有效的片选 CE2，接 +5V。<br>（2）A15＝0，A14A13＝11，A12～A0 从全 0 到全 1：<strong>6000H～7FFFH</strong>。</p></div></details>
+<h4>六、编程（20 分）</h4>
+<p>晶振 12MHz。用 T0 方式 1 中断，在 P1.0 输出周期 20ms 的方波。写出初值计算过程和完整程序，加注释。</p>
+<details><summary>答案和给分点</summary><div class="in"><p>周期 20ms，每 10ms 翻转一次。机器周期 1μs，N＝10000。<br>X＝65536－10000＝55536＝<strong>D8F0H</strong>（5 分）。</p>
+<div class="cd"><div class="hd"><span>汇编</span><span><button class="btn" data-copy>复制</button></span></div><pre>       <span class="k">ORG</span>   <span class="n">0000H</span>
+       <span class="k">LJMP</span>  MAIN
+       <span class="k">ORG</span>   <span class="n">000BH</span>       <span class="c">; T0 入口</span>
+       <span class="k">LJMP</span>  T0INT
+       <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:  <span class="k">MOV</span>   SP,<span class="n">#60H</span>
+       <span class="k">MOV</span>   TMOD,<span class="n">#01H</span>   <span class="c">; T0 定时，方式 1</span>
+       <span class="k">MOV</span>   TH0,<span class="n">#0D8H</span>   <span class="c">; 10ms 初值</span>
+       <span class="k">MOV</span>   TL0,<span class="n">#0F0H</span>
+       <span class="k">SETB</span>  ET0
+       <span class="k">SETB</span>  EA
+       <span class="k">SETB</span>  TR0
+       <span class="k">SJMP</span>  $
+T0INT: <span class="k">MOV</span>   TH0,<span class="n">#0D8H</span>   <span class="c">; 重装</span>
+       <span class="k">MOV</span>   TL0,<span class="n">#0F0H</span>
+       <span class="k">CPL</span>   P1.<span class="n">0</span>        <span class="c">; 翻转</span>
+       <span class="k">RETI</span>
+       <span class="k">END</span></pre></div>
+<p>给分点：入口地址和跳转 3 分，TMOD 2 分，装初值 2 分，三个开关 3 分，重装 2 分，翻转 1 分，RETI 2 分。</p></div></details>
+<h3>卷二：简答编程卷（C51 为主，100 分，建议 60 分钟）</h3>
+<p>考 C51 的做这套。</p>
+<h4>一、简答（每题 10 分，共 50 分）</h4>
+<ol class="step"><li>C51 和标准 C 有哪些不同？至少写四点。</li><li>写出允许 T1、INT0、串口中断的初始化代码，T1 定时、方式 2，INT0 下降沿触发。</li><li>画出电路：P1.0 接 LED，按键接 INT0。写出中断方式让 LED 翻转的程序。</li><li>串口方式 1 的一帧由哪些位组成？波特率由什么决定？发送完一个字节后，TI 要怎么处理？</li><li>简述中断的响应过程。中断服务程序和子程序有哪两点不同？</li></ol>
+<details><summary>答案和给分点</summary><div class="in"><ol class="step"><li>见第 5 章第 10 题，每点 2.5 分。</li><li>每条约 1～2 分：</li></ol>
+<div class="cd"><div class="hd"><span>C 语言</span><span><button class="btn" data-copy>复制</button></span></div><pre>TMOD = <span class="n">0x20</span>;     <span class="c">/* T1 定时，方式 2 */</span>
+TH1  = <span class="n">0x9C</span>;     <span class="c">/* 初值，例：12MHz 下 100us */</span>
+TL1  = <span class="n">0x9C</span>;
+IT0  = <span class="n">1</span>;        <span class="c">/* INT0 下降沿触发 */</span>
+EX0  = <span class="n">1</span>;        <span class="c">/* 允许 INT0 */</span>
+ET1  = <span class="n">1</span>;        <span class="c">/* 允许 T1 */</span>
+ES   = <span class="n">1</span>;        <span class="c">/* 允许串口 */</span>
+EA   = <span class="n">1</span>;        <span class="c">/* 总开关 */</span>
+TR1  = <span class="n">1</span>;        <span class="c">/* 启动 T1 */</span></pre></div>
+<p>写成 <code>IE = 0x99;</code> 也对。</p>
+<ol class="step"><li>图照第 8 章图二，按键换到 P3.2，LED 换到 P1.0（5 分）。程序（5 分）：</li></ol>
+<div class="cd"><div class="hd"><span>C 语言</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
+<span class="k">sbit</span> LED = P1^<span class="n">0</span>;
+<span class="k">void</span> main(<span class="k">void</span>)
+{
+    IT0 = <span class="n">1</span>; EX0 = <span class="n">1</span>; EA = <span class="n">1</span>;
+    <span class="k">while</span> (<span class="n">1</span>);
+}
+<span class="k">void</span> ex0(<span class="k">void</span>) <span class="k">interrupt</span> <span class="n">0</span>
+{
+    LED = !LED;
+}</pre></div>
+<ol class="step"><li>一帧 10 位：1 个起始位、8 个数据位、1 个停止位，3 分。波特率由 T1 溢出率和 SMOD 决定，T1 常用方式 2，4 分。发送完硬件把 TI 置 1，必须用软件清 0，3 分。</li><li>见第 5 章前两题。请求置标志、CPU 查询并等当前指令结束、断点压栈转入口、执行服务程序、RETI 返回，共 6 分。触发时刻随机、返回指令不同、入口固定，写对两点 4 分。</li></ol></div></details>
+<h4>二、计算（20 分）</h4>
+<ol class="step"><li>晶振 6MHz，T1 方式 1 定时 20ms，求初值。（10 分）</li><li>晶振 11.0592MHz，SMOD＝0，波特率 4800，T1 方式 2，求初值。（10 分）</li></ol>
+<details><summary>答案</summary><div class="in"><ol class="step"><li>机器周期 2μs，N＝10000，X＝65536－10000＝55536＝<strong>D8F0H</strong>，TH1＝D8H，TL1＝F0H。</li><li>X＝256－11059200÷（384×4800）＝256－6＝250＝<strong>FAH</strong>。</li></ol></div></details>
+<h4>三、编程（30 分）</h4>
+<p>晶振 12MHz，P1 口接 8 个 LED，低电平亮。用定时器中断让 LED 每 0.5 秒左移一个，循环；P3.2 的按键每按一次，移动方向反过来。</p>
+<details><summary>答案和给分点</summary><div class="in"><div class="cd"><div class="hd"><span>C 语言</span><span><button class="btn" data-copy>复制</button></span></div><pre>#<span class="k">include</span> &lt;reg51.h&gt;
+
+<span class="k">unsigned</span> <span class="k">char</span> cnt = <span class="n">0</span>, pos = <span class="n">0</span>;
+<span class="k">bit</span> dir = <span class="n">0</span>;                        <span class="c">/* 0 左移，1 右移 */</span>
+
+<span class="k">void</span> main(<span class="k">void</span>)
+{
+    TMOD = <span class="n">0x01</span>;                    <span class="c">/* T0 方式 1 */</span>
+    TH0 = (<span class="n">65536</span> - <span class="n">50000</span>) / <span class="n">256</span>;    <span class="c">/* 50ms */</span>
+    TL0 = (<span class="n">65536</span> - <span class="n">50000</span>) % <span class="n">256</span>;
+    IT0 = <span class="n">1</span>;                        <span class="c">/* 按键：下降沿触发 */</span>
+    EX0 = <span class="n">1</span>;
+    ET0 = <span class="n">1</span>;
+    EA  = <span class="n">1</span>;
+    TR0 = <span class="n">1</span>;
+    P1 = <span class="n">0xFE</span>;                      <span class="c">/* 先亮第一个 */</span>
+    <span class="k">while</span> (<span class="n">1</span>);
+}
+
+<span class="k">void</span> timer0(<span class="k">void</span>) <span class="k">interrupt</span> <span class="n">1</span>
+{
+    TH0 = (<span class="n">65536</span> - <span class="n">50000</span>) / <span class="n">256</span>;
+    TL0 = (<span class="n">65536</span> - <span class="n">50000</span>) % <span class="n">256</span>;
+    cnt++;
+    <span class="k">if</span> (cnt == <span class="n">10</span>)                  <span class="c">/* 10 × 50ms = 0.5 秒 */</span>
+    {
+        cnt = <span class="n">0</span>;
+        <span class="k">if</span> (dir == <span class="n">0</span>) pos = (pos + <span class="n">1</span>) % <span class="n">8</span>;
+        <span class="k">else</span>          pos = (pos + <span class="n">7</span>) % <span class="n">8</span>;
+        P1 = ~(<span class="n">0x01</span> &lt;&lt; pos);
+    }
+}
+
+<span class="k">void</span> ex0(<span class="k">void</span>) <span class="k">interrupt</span> <span class="n">0</span>
+{
+    dir = !dir;                     <span class="c">/* 换方向 */</span>
+}</pre></div>
+<p>给分点：头文件和变量 3 分，TMOD 与初值 6 分，中断开关 5 分，T0 中断重装 3 分，计 10 次 4 分，移位 5 分，INT0 改方向 4 分。</p></div></details>
+<h3>打完分看这里</h3>
+<div class="tw"><table><thead><tr><th>得分</th><th>接下来</th></tr></thead><tbody><tr><td>70 以上</td><td>再看一遍必背页，去休息</td></tr><tr><td>50～69</td><td>找丢分最多的两类题，回对应章节重做例题</td></tr><tr><td>50 以下</td><td>先只抓必背页、定时器计算、定时器中断程序、高频简答十题</td></tr></tbody></table></div>
+<label class="done"><input type="checkbox" data-done="mock">这一章学完了<a href="#exam">下一章：考场策略</a></label></section>
+
+<section class="ch" id="exam"><h2>13. 考场策略<small>约 10 分钟</small></h2>
+<h3>拿到卷子先做这个</h3>
+<ol class="step"><li><strong>前两分钟</strong>，在草稿纸上默写：中断入口表、TMOD 和 SCON 格式、段码 0～9、3CB0H＝50ms。趁还没紧张。</li><li>按这个顺序做：选择填空 → 计算 → 简答 → 读程序 → 画图 → 编程。先拿稳的，<strong>不会的画圈跳过</strong>。</li><li>编程题至少留 20 分钟。写不完也要把框架写上。</li><li>最后 5 分钟只查三件事：有没有空题、十六进制有没有漏 <code>H</code> 和开头的 0、RETI 有没有写成 RET。</li></ol>
+<h3>不会写时，每种题写什么</h3>
+<div class="tw"><table><thead><tr><th>题型</th><th>至少写上</th></tr></thead><tbody><tr><td>填空</td><td>最像的那个数。看单位猜：地址带 H，时间带 μs</td></tr><tr><td>判断</td><td>不空着；要求改错就写出正确说法</td></tr><tr><td>简答</td><td>名词解释一句，相关寄存器和引脚名，举一个例子</td></tr><tr><td>计算</td><td>公式、机器周期、TMOD 三样，哪怕没算到最后</td></tr><tr><td>读程序</td><td>每行一句注释，已知初值代进去算前两行</td></tr><tr><td>画图</td><td>两个方框，写上引脚名，P0 经 373 接低位地址，ALE 接 G</td></tr><tr><td>编程</td><td>程序头、初始化、死循环、空的中断函数，全部加注释</td></tr></tbody></table></div>
+<h3>编程题保底答案</h3>
+<p>题目看不懂但提到了定时或中断，就写这个，再按题目改名字：</p>
+<div class="cd"><div class="hd"><span>汇编保底</span><span><button class="btn" data-sim="a05-wave">单步看它怎么跑</button> <button class="btn" data-copy>复制</button></span></div><pre><span class="c">; 晶振 12MHz，用 T0 方式 1 中断，在 P1.0 输出周期 100ms 的方波</span>
+        <span class="k">ORG</span>   <span class="n">0000H</span>
+        <span class="k">LJMP</span>  MAIN
+        <span class="k">ORG</span>   <span class="n">000BH</span>        <span class="c">; T0 的中断入口</span>
+        <span class="k">LJMP</span>  T0INT
+        <span class="k">ORG</span>   <span class="n">0100H</span>
+MAIN:   <span class="k">MOV</span>   SP,<span class="n">#60H</span>      <span class="c">; 栈挪到安全的地方</span>
+        <span class="k">MOV</span>   TMOD,<span class="n">#01H</span>    <span class="c">; T0 定时，方式 1</span>
+        <span class="k">MOV</span>   TH0,<span class="n">#3CH</span>     <span class="c">; 50ms 的初值 3CB0H</span>
+        <span class="k">MOV</span>   TL0,<span class="n">#0B0H</span>
+        <span class="k">SETB</span>  ET0          <span class="c">; 允许 T0 中断</span>
+        <span class="k">SETB</span>  EA           <span class="c">; 开总中断</span>
+        <span class="k">SETB</span>  TR0          <span class="c">; 启动 T0</span>
+        <span class="k">SJMP</span>  $            <span class="c">; 主程序等中断</span>
+
+T0INT:  <span class="k">MOV</span>   TH0,<span class="n">#3CH</span>     <span class="c">; 方式 1 必须重装初值</span>
+        <span class="k">MOV</span>   TL0,<span class="n">#0B0H</span>
+        <span class="k">CPL</span>   P1.<span class="n">0</span>         <span class="c">; 每 50ms 翻转一次，周期就是 100ms</span>
+        <span class="k">RETI</span>               <span class="c">; 中断返回用 RETI</span>
+        <span class="k">END</span></pre></div>
+<p>C51 就写第 10 章的模板一。</p>
+<h3>考前一晚和当天</h3>
+<ul><li>睡觉比多刷一小时有用。</li><li>开卷：打印必背页，教材在中断、定时器、串口、8255、指令表五处贴标签。</li><li>带上学生证、笔、尺子。计算器能不能带，看考试通知。</li></ul>
+<div class="box must"><b>进考场前最后默一遍</b><p>0003、000B、0013、001B、0023。<br>方式、初值、分开关、总开关、启动。<br>P0 走 373，ALE 锁存，RAM 接 RD 和 WR，ROM 接 PSEN。</p></div>
+<label class="done"><input type="checkbox" data-done="exam">这一章学完了<a href="#source">下一章：内容从哪来，可信到什么程度</a></label></section>
+
+<section class="ch" id="source"><h2>14. 内容从哪来，可信到什么程度</h2>
+<div class="tw"><table><thead><tr><th>来源</th><th>用在哪</th><th>可信度</th></tr></thead><tbody><tr><td><a href="https://dce.jlu.edu.cn/bkjy/zyjs.htm" target="_blank" rel="noopener">通信工程学院专业介绍</a></td><td>官网现在的课名是《单片机原理与嵌入式系统》，所以保留了嵌入式选看部分</td><td>官方，只有课名，没有考试范围</td></tr><tr><td>通信工程学院 2023 年 3 月教务公告</td><td>2020 级在大三上学期修这门课，有卷面试卷</td><td>官方。页面有同学的个人信息，这里不放链接</td></tr><tr><td><a href="https://github.com/Islatri/mcs51_can_sdcc" target="_blank" rel="noopener">通信工程 2022 级 CAN 生产实习代码</a></td><td>说明这个专业用 51 和 C 语言</td><td>学生公开仓库。是实习，不是这门课的考试</td></tr><tr><td><a href="https://www.icourse163.org/course/JLU-1472354165" target="_blank" rel="noopener">吉大慕课《单片机原理与应用》</a></td><td>对照章节范围。不会的地方可以去听</td><td>吉大的课，教材作者在电子科学与工程学院，不是通信工程学院</td></tr><tr><td><a href="http://ciee.jlu.edu.cn/info/1024/1456.htm" target="_blank" rel="noopener">仪电学院单片机教学大纲</a>（2011）</td><td>同名课程《单片机原理及应用》，决定哪些章节是重点</td><td>官方，但是别的学院，年份旧</td></tr><tr><td><a href="https://mae.jlu.edu.cn/info/2703/16460.htm" target="_blank" rel="noopener">机械学院单片机课程大纲</a>（2013 修订）</td><td>同上</td><td>官方，但年份旧</td></tr><tr><td><a href="https://blog.csdn.net/weixin_52034121/article/details/122204338" target="_blank" rel="noopener">2021-2022 学年期末题回忆</a></td><td>简答、画图、三道编程题</td><td>个人回忆，没写学院。内容与<a href="https://ccst.jlu.edu.cn/syzx/gjjjsjsyjxsfzx/jsjkxyjsfzx/dpjyqrssys.htm" target="_blank" rel="noopener">计算机学院实验项目</a>对得上，已降为“先跳过”</td></tr><tr><td><a href="https://blog.csdn.net/weixin_45930223/article/details/122225486" target="_blank" rel="noopener">期末复习简答笔记</a></td><td>简答题范围</td><td>个人笔记</td></tr><tr><td>公开的吉大单片机实验代码</td><td>三道附加编程题的接线</td><td>接线要以卷面为准</td></tr></tbody></table></div>
+<h3>核对过什么</h3>
+<ul><li>汇编示例全部在本页自带的 8051 仿真器里跑过，结果和预期一致。仿真器又用随机程序和开源的 ucsim 做过对比。</li><li>C51 示例改成 SDCC 的语法后编译、仿真通过。<strong>没有在 Keil 和真实板子上跑过</strong>。</li><li>刷题里能算的答案都由脚本重新算过。</li></ul>
+<h3>没有确认的</h3>
+<ul><li>没查到通信工程学院这门课的公开大纲、教材、试卷和分值。得分表和模拟卷的分值是估计。</li><li><a href="https://dce.jlu.edu.cn/info/1030/10321.htm" target="_blank" rel="noopener">2018 版培养方案</a>的附件要填验证码才能下载，我没有看到正文。你可以自己打开，查这门课的学时、学分和开课学期。</li><li>不知道课里 ARM 或 STM32 占多少。</li><li>不知道今年重修用哪本教材、是否开卷、考汇编还是 C51。<strong>以任课老师的说法为准</strong>。</li></ul>
+<label class="done"><input type="checkbox" data-done="source">这一章学完了</label></section>
+<footer>整理自公开的教学大纲、期末回忆和常见题型，不是官方资料，不保证考题一致。内容有错请到 <a href="https://github.com/0everey/jlu-mcu-pass/issues" target="_blank" rel="noopener">GitHub</a> 指出。</footer>
+</main>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/questions.js"></script>
+<script src="assets/mcs51.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/app51.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+hal|HAL 常用代码：认得就行|30
+注释题可能换成别的外设。下面每段都很短，**看懂每行在干什么**，能默写带星号的更好。初始化由 CubeMX 生成，这里不写。
+
+## ★ LED 闪烁
+
+```c 每 500ms 翻转一次
+while (1)
+{
+    HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);   // 翻转 PB0，LED 亮灭切换
+    HAL_Delay(500);                          // 延时 500ms
+}
+```
+
+## ★ 外部中断按键
+
+```c 按键触发 EXTI，翻转 LED
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)   // 外部中断回调函数
+{
+    if (GPIO_Pin == GPIO_PIN_0)                  // 判断是不是 PA0 触发的
+    {
+        HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);   // 翻转 LED1
+    }
+}
+```
+
+CubeMX 里：PA0 选 **GPIO_EXTI0**，下降沿触发，上拉；再到 **NVIC** 勾选 EXTI 中断。
+
+## ★ 定时器中断
+
+```c 每次溢出翻转 LED
+HAL_TIM_Base_Start_IT(&htim2);   // 放在 main 里：启动 TIM2，并打开更新中断
+
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)   // 定时器溢出回调函数
+{
+    if (htim->Instance == TIM2)                  // 确认是 TIM2
+    {
+        HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);   // 翻转 LED
+    }
+}
+```
+
+## ★ PWM 呼吸灯
+
+```c 占空比慢慢变大，再慢慢变小
+HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);   // 启动 TIM3 通道 1 的 PWM 输出
+while (1)
+{
+    for (uint16_t i = 0; i < 1000; i++) {                  // CCR 从 0 加到 999
+        __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, i);   // 改 CCR，占空比变大
+        HAL_Delay(1);                                      // 停 1ms，让变化看得见
+    }
+    for (uint16_t i = 1000; i > 0; i--) {                  // CCR 从 1000 减到 1
+        __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, i);   // 占空比变小
+        HAL_Delay(1);
+    }
+}
+```
+
+## 串口发送
+
+```c 发送一句话
+uint8_t msg[] = "Hello\r\n";                              // 要发送的数据
+HAL_UART_Transmit(&huart1, msg, sizeof(msg) - 1, 100);    // 从 USART1 发出，最多等 100ms
+```
+
+`sizeof(msg) - 1` 去掉字符串末尾看不见的 0。
+
+## 串口中断接收，收到什么发回什么
+
+```c 串口回显
+uint8_t rx;                               // 存放收到的 1 个字节
+HAL_UART_Receive_IT(&huart1, &rx, 1);     // 放在 main 里：开启中断接收，收 1 个字节
+
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)   // 接收完成回调函数
+{
+    if (huart->Instance == USART1)                // 确认是 USART1
+    {
+        HAL_UART_Transmit(&huart1, &rx, 1, 100);  // 把收到的字节发回去
+        HAL_UART_Receive_IT(&huart1, &rx, 1);     // 重新开启接收，否则只能收一次
+    }
+}
+```
+
+## ADC 读电压
+
+```c 采样一次
+HAL_ADC_Start(&hadc1);                        // 启动 ADC 转换
+HAL_ADC_PollForConversion(&hadc1, 10);        // 等转换完成，最多等 10ms
+uint32_t value = HAL_ADC_GetValue(&hadc1);    // 读取转换结果，0～4095
+float volt = value * 3.3f / 4095;             // 换算成电压
+```
+
+:::must 名字规律
+`_IT` 结尾：用**中断**。`_DMA` 结尾：用 **DMA**。`Callback`：**事情做完后自动调用**的函数。`htim`、`huart`、`hadc` 开头的 h 是**句柄**，代表那个外设。
+:::

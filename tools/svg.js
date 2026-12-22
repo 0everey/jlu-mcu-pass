@@ -128,4 +128,27 @@ D.dip = () => {
   PINS.forEach((p, i) => { const L = i < 20, y = L ? 27 + i * 25 : 27 + (39 - i) * 25; const px = L ? 100 : 280; b += `<g class="pin ${p[1]}" data-pin="${i}" tabindex="0" role="button" aria-label="第 ${i + 1} 脚 ${p[0]}"><rect class="hit" x="${L ? 0 : 280}" y="${y - 12}" width="120" height="24"/><rect class="leg" x="${px}" y="${y - 6}" width="20" height="12"/>` + txt(L ? 94 : 306, y + 4, p[0], L ? 'end' : 'start') + txt(L ? 127 : 273, y + 4, i + 1, L ? 'start' : 'end', 'num') + '</g>'; });
   return `<svg class="dip" viewBox="0 0 400 530" aria-label="80C51 引脚图">${b}</svg>`;
 };
+// 时钟树（照复习题的图重画）。带 id 的文字由 app32.js 的计算器改写
+D.clock = () => {
+  const mk = (x, y, n) => `<circle class="mk" cx="${x}" cy="${y}" r="10"/>` + txt(x, y + 5, n, 'middle', 'mkt');
+  const box = (x, y, wd, s, id, sm) => `<rect class="part" x="${x}" y="${y - 17}" width="${wd}" height="34" rx="3"/><text${id ? ` id="ck-${id}"` : ''} x="${x + wd / 2}" y="${y + 5}" text-anchor="middle" class="nm">${s}</text>` + (sm ? txt(x + wd / 2, y - 23, sm, 'middle', 'sm') : '');
+  const mux = (x, y0, y1, wd) => `<path class="chip" d="M${x} ${y0}L${x + wd} ${y0 + 22}V${y1 - 22}L${x} ${y1}z"/>`;
+  const rad = (x, y, k, on) => `<circle class="rad${on ? ' on' : ''}" data-mux="${k}" cx="${x}" cy="${y}" r="5"/>`;
+  const t = (x, y, id, s, a = 'middle', c = 'sm') => `<text id="ck-${id}" x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+  return wrap(860, 400, '时钟树：HSE 25MHz 经 DIVM1 除 5、DIVN1 乘 80、DIVP1 除 4，得到 SYSCLK 100MHz',
+    txt(20, 40, 'HSI RC', 'start', 'sm') + box(20, 64, 96, '64 MHz') + mk(128, 46, '2') +
+    txt(20, 98, 'CSI RC', 'start', 'sm') + box(20, 122, 96, '4 MHz') + mk(128, 104, '3') +
+    txt(20, 156, 'Input frequency', 'start', 'sm') + txt(144, 166, 'HSE', 'start', 'sm') + box(20, 180, 96, '25 MHz', 'hse') + mk(128, 162, '1') +
+    w([116, 64], [670, 64]) + w([116, 122], [500, 122], [500, 100], [670, 100]) + w([116, 180], [530, 180], [530, 136], [670, 136]) +
+    dot(206, 64) + w([206, 64], [206, 276], [232, 276]) + dot(186, 122) + w([186, 122], [186, 306], [232, 306]) + dot(166, 180) + w([166, 180], [166, 336], [232, 336]) +
+    mux(232, 248, 364, 44) + rad(244, 276, 'hsi') + rad(244, 306, 'csi') + rad(244, 336, 'hse', 1) + txt(254, 384, 'PLL Source Mux', 'middle', 'sm') + mk(224, 356, '4') +
+    w([276, 306], [312, 306]) + box(312, 306, 60, '/5', 'm', 'DIVM1') + mk(380, 284, '5') +
+    `<rect class="pll" x="421" y="236" width="217" height="150" rx="4"/>` + txt(430, 254, 'PLL1', 'start', 'sm') +
+    w([372, 306], [430, 306]) + t(397, 328, 'in', '5 MHz') +
+    box(430, 306, 62, '×80', 'n', 'DIVN1') + mk(500, 284, '6') + w([492, 306], [556, 306]) + t(523, 328, 'vco', '400') +
+    box(556, 306, 58, '/4', 'p', 'DIVP1') + mk(622, 284, '7') + dot(544, 306) + w([544, 306], [544, 364], [556, 364]) + box(556, 364, 58, '/2', '', '') + txt(500, 369, 'DIVQ1', 'middle', 'sm') + w([614, 364], [660, 364]) + t(666, 369, 'q', '200 给外设', 'start') +
+    w([614, 306], [652, 306], [652, 172], [670, 172]) + t(660, 262, 'pll', 'PLLCLK 100 MHz', 'start') +
+    mux(670, 40, 196, 46) + rad(683, 64, 's-hsi') + rad(683, 100, 's-csi') + rad(683, 136, 's-hse') + rad(683, 172, 's-pll', 1) + txt(694, 26, 'System Clock Mux', 'middle', 'sm') +
+    w([716, 118], [746, 118]) + box(746, 118, 100, '100 MHz', 'sys', 'SYSCLK'));
+};
 module.exports = { D, PINS };

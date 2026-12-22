@@ -89,6 +89,7 @@ details .kw { color: var(--cu); font-weight: 700; }
 /* 图 */
 figure { margin: 18px 0; } figure .fw { overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; padding: 10px; background: var(--bg); }
 figcaption { color: var(--soft); font-size: 15.5px; margin-top: 6px; }
+svg.cir .mk { fill: var(--bad); } svg.cir .mkt { fill: var(--bg); font-weight: 700; } svg.cir .rad { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; } svg.cir .rad.on { fill: var(--bad); stroke: var(--bad); } svg.cir .pll { fill: none; stroke: var(--soft); stroke-dasharray: 5 4; }
 svg.cir { display: block; width: 100%; min-width: 560px; max-width: 760px; margin: 0 auto; font: 13.5px var(--mono); }
 svg text { fill: var(--ink); } svg .sm { font: 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: var(--soft); } svg .no { font-size: 11.5px; fill: var(--cu); } svg .pw { font-size: 12.5px; fill: var(--bad); }
 svg .nm { font: 700 14.5px "PingFang SC", "Microsoft YaHei", sans-serif; }
@@ -128,5 +129,5 @@ footer { max-width: 860px; margin: 60px auto 0; color: var(--soft); font-size: 1
   :root, :root:not([data-theme=light]), :root[data-theme=dark] { --bg: #fff; --panel: #fff; --ink: #000; --soft: #333; --line: #999; --pcb: #0b5b3b; --cu: #9a5b10; --cu-bg: #fff; --bad: #b3261e; --bad-bg: #fff; --ok: #0b6b43; --ok-bg: #fff; --code: #fff; --k: #0b5b3b; --n: #9a4a00; --c: #555; --chip: #fff; color-scheme: light; }
   .side, .mtop, .btn, .done, .tool, header.top, footer, body.sheet section.ch:not(#sheet) { display: none !important; }
   .bits span { padding: 1px 0; font-size: 11px; line-height: 1.35; } .bits small { font-size: 9px; } .cd pre { font-size: 10px; line-height: 1.3; padding: 4px 8px; } .cd { margin: 5px 0; break-inside: avoid; } p, ul, ol, .bits, .tw, table { margin-top: 4px; margin-bottom: 4px; } li { margin: 0; } section.ch h2 { font-size: 20px; margin: 0 0 6px; }
-  .layout { display: block; } main { padding: 0; } body { font-size: 11.5px; line-height: 1.5; background: #fff; color: #000; } table { font-size: 11px; } th, td { padding: 1px 5px; line-height: 1.4; } section.ch { max-width: none; padding-top: 0; } h3 { margin: 10px 0 3px; font-size: 14px; } .box { padding: 4px 8px; margin: 6px 0; } table, .bits, .box { break-inside: avoid; }
+  .layout { display: block; } main { padding: 0; } body { font-size: 11.5px; line-height: 1.5; background: #fff; color: #000; } table { font-size: 11px; } th, td { padding: 1px 5px; line-height: 1.4; } section.ch { max-width: none; padding-top: 0; } h3 { margin: 7px 0 2px; font-size: 14px; break-after: avoid; } #sheet { font-size: 11px; line-height: 1.42; padding-right: 1px; } .box { padding: 4px 8px; margin: 6px 0; } table, .bits, .box { break-inside: avoid; }
 }
