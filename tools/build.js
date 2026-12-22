@@ -4,6 +4,7 @@ const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), rd = p => fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n');
 const { D, PINS } = require('./svg.js');
 const EX = require('../src/examples.js');
+const { TERMS, markTerms } = require('../assets/terms.js');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const ASM = 'MOV MOVX MOVC PUSH POP XCH XCHD SWAP ADD ADDC SUBB INC DEC MUL DIV DA ANL ORL XRL CLR CPL SETB RL RLC RR RRC AJMP LJMP SJMP JMP JZ JNZ JC JNC JB JNB JBC CJNE DJNZ ACALL LCALL RET RETI NOP ORG DB DW DS EQU BIT END'.split(' ');
@@ -39,6 +40,11 @@ function md(lines) {
     if ((m = l.match(/^```(\w+) ?(.*)$/))) { const b = []; for (i++; lines[i] !== '```'; i++) b.push(lines[i]); i++; o.push(m[1] === 'text' ? `<div class="cd"><pre>${esc(b.join('\n'))}</pre></div>` : codeBox(b.join('\n'), m[1], m[2])); continue; }
     if ((m = l.match(/^\{\{(asm|c):([\w-]+)(?:\|(.*))?\}\}$/))) { used.add(m[2]); o.push(codeBox(rd(`code/${m[2]}.${m[1]}`), m[1], m[3], m[2])); i++; continue; }
     if ((m = l.match(/^\{\{svg:(\w+)(?:\|(.*))?\}\}$/))) { o.push(m[1] === 'dip' ? D.dip() : `<figure><div class="fw">${D[m[1]]()}</div>${m[2] ? `<figcaption>${inline(m[2])}</figcaption>` : ''}</figure>`); i++; continue; }
+    if ((m = l.match(/^\{\{ask:(.+)\}\}$/))) { // 小题：题目|正确项|错误项…|解释；按钮次序按题面长度轮换，免得正确项总在同一处
+      const f = m[1].split('|'); if (f.length < 4) throw Error('小题不完整：' + l); const q = f.shift(), why = f.pop(), k = q.length % f.length, os = f.slice(k).concat(f.slice(0, k));
+      o.push(`<div class="q ask"><p>${inline(q)}</p><div class="opts">${os.map(x => `<button${x === f[0] ? ' data-ok' : ''}>${inline(x)}</button>`).join('')}</div><div class="why" aria-live="polite" data-why="${esc(why).replace(/"/g, '&quot;')}"></div></div>`); i++; continue;
+    }
+    if (l === '{{words}}') { o.push('<label class="find">查一个词<input type="text" id="w-find" placeholder="比如 PWM，或者 中断" autocomplete="off"></label>' + [...new Set(TERMS.map(t => t.group))].map(g => `<h3>${g}</h3><div class="tw"><table class="words"><thead><tr><th>英文</th><th>中文</th><th>白话</th></tr></thead><tbody>${TERMS.filter(t => t.group === g).map(t => `<tr><td class="nt"><code>${esc(t.name)}</code></td><td>${esc(t.zh)}</td><td class="nt">${esc(t.say)}</td></tr>`).join('')}</tbody></table></div>`).join('')); i++; continue; }
     if ((m = l.match(/^\{\{bits:(.+)\}\}$/))) { o.push('<div class="bits">' + m[1].split(',').map((b, n) => `<span><small>D${7 - n}</small>${esc(b.trim())}</span>`).join('') + '</div>'); i++; continue; }
     if ((m = l.match(/^(##|###) (.+)$/))) { o.push(`<h${m[1].length + 1}>${inline(m[2])}</h${m[1].length + 1}>`); i++; continue; }
     if (l[0] === '|') {
@@ -60,7 +66,7 @@ function md(lines) {
 function page(k) {
 const ch = fs.readdirSync(path.join(root, k.dir)).filter(f => /^\d\d-.*\.txt$/.test(f)).sort().map(f => {
   const [h, ...b] = rd(k.dir + '/' + f).split('\n'); const [id, title, min] = h.split('|');
-  try { return { id, title, min: +min, html: md(b) }; } catch (e) { e.message = f + '：' + e.message; throw e; }
+  try { const h = md(b); return { id, title, min: +min, html: k.terms && id !== 'words' ? markTerms(h) : h }; } catch (e) { e.message = f + '：' + e.message; throw e; }
 });
 const nav = ch.map((c, i) => `<li><input type="checkbox" data-done="${c.id}" aria-label="学完：${c.title}"><a href="#${c.id}">${i + 1}. ${c.title}</a>${c.min ? `<small>${c.min} 分</small>` : ''}</li>`).join('');
 const body = ch.map((c, i) => `<section class="ch" id="${c.id}"><h2>${i + 1}. ${c.title}${c.min ? `<small>约 ${c.min} 分钟</small>` : ''}</h2>\n${c.html}\n<label class="done"><input type="checkbox" data-done="${c.id}">这一章学完了${ch[i + 1] ? `<a href="#${ch[i + 1].id}">下一章：${ch[i + 1].title}</a>` : ''}</label></section>`).join('\n\n');
@@ -103,10 +109,10 @@ return html;
 }
 
 const stm = page({
-  dir: 'stm32', out: 'index.html', book: 'stm32', js: ['questions32', 'app', 'app32'],
+  dir: 'stm32', out: 'index.html', book: 'stm32', terms: true, js: ['terms', 'questions32', 'app', 'app32'],
   title: '吉大单片机重修：STM32 期末速成', desc: '给零基础的吉林大学通信工程本科生：STM32、CubeMX、HAL 库期末笔试速成。按复习题讲选择、问答、代码注释和时钟树，带刷题和模拟卷。',
-  short: '单片机重修·STM32', side: '单片机重修<br>STM32 速成', h1: '单片机重修，几小时冲及格',
-  lead: '给吉大南湖校区通信工程本科的《单片机原理及其应用》，按《单片机复习题2》准备，考的是 STM32。从零讲起，每种题都告诉你写什么能拿分。',
+  short: '单片机重修·STM32', side: '单片机重修<br>STM32 速成', h1: '单片机重修，从零看懂',
+  lead: '给吉大南湖校区通信工程本科的《单片机原理及其应用》。不用背，不用会英文：先看生活里的例子，再学卷子上怎么写。带点状下划线的英文，点一下就有中文。',
   foot: '按学生手里的复习题整理，不是官方资料，不保证考题一致。'
 });
 page({

@@ -1,5 +1,5 @@
 quiz|刷题自测|40
-先做“复习题 20 题”，**做到全对**，再换其他主题。答错的自动进错题本，下次还在。选项顺序每次都会打乱。
+先把主题选成“复习题 20 题”。**做错很正常**，选完马上告诉你为什么，错的会自动记进错题本。题目里的英文，点一下就有中文。
 
 <div class="tool"><div class="row"><label>主题<select id="q-topic"><option value="">全部主题</option></select></label><label>范围<select id="q-mode"><option value="all">全部题目</option><option value="new">只做没做过的</option><option value="wrong">只做错题</option></select></label><button class="btn" id="q-shuffle">换一批顺序</button><button class="btn" id="q-clear">清空记录</button></div><div class="out" id="q-stat" aria-live="polite"></div></div>
 <div id="q-list"></div>

@@ -113,6 +113,19 @@ svg.dip { width: 100%; font: 13px var(--mono); } .dip .body { fill: #1d2622; } .
 .dip .pin:hover text:not(.num), .dip .pin.sel text:not(.num) { font-weight: 700; fill: var(--pcb); } .dip .pin.sel .leg { stroke: var(--ink); stroke-width: 2.5; }
 .pinfo { padding: 14px 18px; background: var(--panel); border-radius: 4px; min-height: 150px; } .pinfo b { font: 700 20px var(--mono); display: block; }
 
+/* 点词出中文 */
+span.t { text-decoration: underline dotted var(--cu); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: help; } span.t:hover { color: var(--cu); } .q .opts .t { text-decoration: none; cursor: inherit; }
+.tip { position: fixed; z-index: 20; width: max-content; max-width: min(340px, calc(100vw - 20px)); padding: 12px 16px; background: var(--ink); color: var(--bg); border-radius: 6px; line-height: 1.6; font-size: 16px; } .tip b { display: block; font: 14px/1.5 var(--mono); opacity: .8; overflow-wrap: anywhere; } .tip strong { display: block; font-size: 19px; } .tip[hidden] { display: none; }
+.find { display: grid; gap: 4px; max-width: 340px; margin: 14px 0; } .words td:first-child { width: 30%; } .words td:nth-child(2) { width: 25%; font-weight: 700; }
+
+/* 动手的小工具 */
+.kb { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; } .kb > button { min-width: 120px; min-height: 76px; font-size: 20px; font-weight: 700; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .kb > button.down { transform: translateY(3px); filter: brightness(.8); } .ks { line-height: 1.7; } .ks b { font-family: var(--mono); }
+.lamp { width: 58px; height: 58px; border-radius: 50%; border: 3px solid var(--ink); background: var(--bg); position: relative; overflow: hidden; flex: none; } .lamp::after { content: ""; position: absolute; inset: 0; background: #ffb52e; opacity: 0; } .lamp.on::after { opacity: var(--lv, 1); }
+.prog { margin: 16px 0 10px; padding-left: 0; list-style-position: inside; } .prog li { padding: 3px 10px; border-radius: 3px; } .prog li.on { background: var(--cu-bg); color: var(--cu); font-weight: 700; } .ck { display: inline-flex; align-items: center; gap: 8px; } .ck input { width: 19px; height: 19px; accent-color: var(--pcb); }
+.kb input[type=range] { flex: 1 1 200px; max-width: 420px; height: 36px; accent-color: var(--pcb); } .cells { display: flex; gap: 8px; margin-top: 14px; } .cells span { flex: 1; display: flex; border: 1px solid var(--ink); height: 34px; min-width: 0; } .cells i { flex: 1; border-right: 1px solid var(--line); } .cells i:last-child { border: 0; } .cells i.on { background: #ffb52e; }
+.wave { display: flex; margin-top: 16px; overflow-x: auto; padding-bottom: 4px; } .wave span { flex: 1 0 22px; text-align: center; position: relative; padding-top: 44px; } .wave span::before { content: ""; position: absolute; left: 0; right: 0; height: 32px; top: 4px; border: 0 solid var(--pcb); } .wave .hi::before { border-top-width: 3px; } .wave .lo::before { border-bottom-width: 3px; } .wave .eg::before { border-left-width: 3px; } .wave b { display: block; font-family: var(--mono); line-height: 1.3; } .wave small { color: var(--soft); font-size: 12.5px; white-space: nowrap; } .wave .dt { background: var(--cu-bg); }
+.flow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 16px 0; } .flow > span { border: 2px solid var(--pcb); border-radius: 4px; padding: 6px 14px; text-align: center; line-height: 1.4; } .flow b { display: block; font: 700 22px var(--mono); } .flow i { font: 700 18px/1.3 var(--mono); color: var(--cu); text-align: center; } .flow small { display: block; font-size: 12.5px; color: var(--soft); font-weight: 400; }
+
 /* 工具与测验 */
 .tool { border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; margin: 18px 0; background: var(--panel); }
 .tool h4 { margin-top: 0; } .row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; } .row label { display: grid; gap: 2px; font-size: 15px; color: var(--soft); }
@@ -137,8 +150,9 @@ footer { max-width: 860px; margin: 60px auto 0; color: var(--soft); font-size: 1
 @media (max-width: 520px) { body { font-size: 16.5px; } th, td { padding: 5px 7px; } td:first-child { min-width: 4em; } .bits { font-size: 11.5px; } .bits span small { font-size: 11px; } .cd pre { font-size: 13px; } .box { padding: 11px 14px; } }
 @media print {
   :root, :root:not([data-theme=light]), :root[data-theme=dark] { --bg: #fff; --panel: #fff; --ink: #000; --soft: #333; --line: #999; --pcb: #0b5b3b; --cu: #9a5b10; --cu-bg: #fff; --bad: #b3261e; --bad-bg: #fff; --ok: #0b6b43; --ok-bg: #fff; --code: #fff; --k: #0b5b3b; --n: #9a4a00; --c: #555; --chip: #fff; color-scheme: light; }
-  .side, .mtop, .btn, .done, .tool, header.top, footer, body.sheet section.ch:not(#sheet) { display: none !important; }
+  .side, .mtop, .tip, .btn, .done, .tool, header.top, footer, body.sheet section.ch:not(#sheet) { display: none !important; }
   .bits span { padding: 1px 0; font-size: 11px; line-height: 1.35; } .bits small { font-size: 9px; } .cd pre { font-size: 10px; line-height: 1.3; padding: 4px 8px; } .cd { margin: 5px 0; break-inside: avoid; } p, ul, ol, .bits, .tw, table { margin-top: 4px; margin-bottom: 4px; } li { margin: 0; } section.ch h2 { font-size: 20px; margin: 0 0 6px; }
+  span.t { text-decoration: none; }
   .layout { display: block; } main { padding: 0; } body { font-size: 11.5px; line-height: 1.5; background: #fff; color: #000; } table { font-size: 11px; } th, td { padding: 1px 5px; line-height: 1.4; } section.ch { max-width: none; padding-top: 0; } h3 { margin: 7px 0 2px; font-size: 14px; break-after: avoid; } #sheet { font-size: 11px; line-height: 1.42; padding-right: 1px; } .box { padding: 4px 8px; margin: 6px 0; } table, .bits, .box { break-inside: avoid; }
 }
 </style>
@@ -149,450 +163,805 @@ footer { max-width: 860px; margin: 60px auto 0; color: var(--soft); font-size: 1
 <nav class="side" id="side" aria-label="目录">
 <b class="t">单片机重修<br>STM32 速成</b>
 <div class="bar"><i id="bar"></i></div><div class="pct" id="pct">勾选已学完的章节</div>
-<ol><li><input type="checkbox" data-done="start" aria-label="学完：先看这里：时间怎么花"><a href="#start">1. 先看这里：时间怎么花</a><small>5 分</small></li><li><input type="checkbox" data-done="basic" aria-label="学完：零基础入门"><a href="#basic">2. 零基础入门</a><small>30 分</small></li><li><input type="checkbox" data-done="sheet" aria-label="学完：必背一页纸"><a href="#sheet">3. 必背一页纸</a><small>30 分</small></li><li><input type="checkbox" data-done="choice" aria-label="学完：选择题：20 题背成 20 句"><a href="#choice">4. 选择题：20 题背成 20 句</a><small>30 分</small></li><li><input type="checkbox" data-done="short" aria-label="学完：问答题：背铜色的词"><a href="#short">5. 问答题：背铜色的词</a><small>50 分</small></li><li><input type="checkbox" data-done="code" aria-label="学完：代码注释题：按键控制 LED"><a href="#code">6. 代码注释题：按键控制 LED</a><small>45 分</small></li><li><input type="checkbox" data-done="clock" aria-label="学完：时钟树：标红位置和 SYSCLK"><a href="#clock">7. 时钟树：标红位置和 SYSCLK</a><small>45 分</small></li><li><input type="checkbox" data-done="calc" aria-label="学完：计算题：定时、PWM、波特率"><a href="#calc">8. 计算题：定时、PWM、波特率</a><small>35 分</small></li><li><input type="checkbox" data-done="hal" aria-label="学完：HAL 常用代码：认得就行"><a href="#hal">9. HAL 常用代码：认得就行</a><small>30 分</small></li><li><input type="checkbox" data-done="quiz" aria-label="学完：刷题自测"><a href="#quiz">10. 刷题自测</a><small>40 分</small></li><li><input type="checkbox" data-done="mock" aria-label="学完：模拟卷"><a href="#mock">11. 模拟卷</a><small>60 分</small></li><li><input type="checkbox" data-done="exam" aria-label="学完：考场上怎么拿分"><a href="#exam">12. 考场上怎么拿分</a><small>5 分</small></li><li><input type="checkbox" data-done="source" aria-label="学完：内容从哪来，可信到什么程度"><a href="#source">13. 内容从哪来，可信到什么程度</a></li></ol>
+<ol><li><input type="checkbox" data-done="start" aria-label="学完：先看这里：怎么用这一页"><a href="#start">1. 先看这里：怎么用这一页</a><small>3 分</small></li><li><input type="checkbox" data-done="l1" aria-label="学完：单片机是什么，1 和 0 是什么"><a href="#l1">2. 单片机是什么，1 和 0 是什么</a><small>15 分</small></li><li><input type="checkbox" data-done="l2" aria-label="学完：按一下按键，灯就变一下"><a href="#l2">3. 按一下按键，灯就变一下</a><small>25 分</small></li><li><input type="checkbox" data-done="l3" aria-label="学完：芯片的心跳：时钟"><a href="#l3">4. 芯片的心跳：时钟</a><small>18 分</small></li><li><input type="checkbox" data-done="l4" aria-label="学完：会数数的闹钟：定时器和调光"><a href="#l4">5. 会数数的闹钟：定时器和调光</a><small>20 分</small></li><li><input type="checkbox" data-done="l5" aria-label="学完：两块芯片怎么说话：串口"><a href="#l5">6. 两块芯片怎么说话：串口</a><small>17 分</small></li><li><input type="checkbox" data-done="l6" aria-label="学完：几个帮手，和电脑上的软件"><a href="#l6">7. 几个帮手，和电脑上的软件</a><small>17 分</small></li><li><input type="checkbox" data-done="choice" aria-label="学完：选择题：20 题怎么想出来"><a href="#choice">8. 选择题：20 题怎么想出来</a><small>30 分</small></li><li><input type="checkbox" data-done="short" aria-label="学完：问答题：先想画面，再写答案"><a href="#short">9. 问答题：先想画面，再写答案</a><small>40 分</small></li><li><input type="checkbox" data-done="code" aria-label="学完：代码大题：用中文写注释"><a href="#code">10. 代码大题：用中文写注释</a><small>35 分</small></li><li><input type="checkbox" data-done="clock" aria-label="学完：时钟图：标红的地方是什么意思"><a href="#clock">11. 时钟图：标红的地方是什么意思</a><small>35 分</small></li><li><input type="checkbox" data-done="calc" aria-label="学完：计算题：不背公式，按步骤想"><a href="#calc">12. 计算题：不背公式，按步骤想</a><small>25 分</small></li><li><input type="checkbox" data-done="quiz" aria-label="学完：刷题自测"><a href="#quiz">13. 刷题自测</a><small>40 分</small></li><li><input type="checkbox" data-done="mock" aria-label="学完：模拟卷"><a href="#mock">14. 模拟卷</a><small>60 分</small></li><li><input type="checkbox" data-done="sheet" aria-label="学完：考前一页纸：看左边，想右边"><a href="#sheet">15. 考前一页纸：看左边，想右边</a><small>15 分</small></li><li><input type="checkbox" data-done="exam" aria-label="学完：考场上怎么写"><a href="#exam">16. 考场上怎么写</a><small>5 分</small></li><li><input type="checkbox" data-done="hal" aria-label="学完：选看：别的代码长什么样"><a href="#hal">17. 选看：别的代码长什么样</a><small>20 分</small></li><li><input type="checkbox" data-done="words" aria-label="学完：英文词典：看不懂就来查"><a href="#words">18. 英文词典：看不懂就来查</a></li><li><input type="checkbox" data-done="source" aria-label="学完：内容从哪来，可信到什么程度"><a href="#source">19. 内容从哪来，可信到什么程度</a></li></ol>
 <div class="tools"><button class="btn" id="theme">切换深浅色</button><button class="btn" data-print>打印一页纸</button></div>
 </nav>
 <main>
 <header class="top">
-<h1>单片机重修，几小时冲及格</h1>
-<p class="lead">给吉大南湖校区通信工程本科的《单片机原理及其应用》，按《单片机复习题2》准备，考的是 STM32。从零讲起，每种题都告诉你写什么能拿分。</p>
+<h1>单片机重修，从零看懂</h1>
+<p class="lead">给吉大南湖校区通信工程本科的《单片机原理及其应用》。不用背，不用会英文：先看生活里的例子，再学卷子上怎么写。带点状下划线的英文，点一下就有中文。</p>
 </header>
-<section class="ch" id="start"><h2>1. 先看这里：时间怎么花<small>约 5 分钟</small></h2>
-<div class="box must"><b>你的考试是 STM32，不是 51</b><p>这页按你手里的《单片机复习题2》重做。那份资料里没有一道 51 的题：<strong>没有汇编、没有 8255、没有 TMOD</strong>。之前那版 51 内容挪到了<a href="https://0everey.github.io/jlu-mcu-pass/51.html" target="_blank" rel="noopener">备用页</a>，老师没说考 51 就别看。</p></div>
-<h3>复习题里有什么，在哪学</h3>
-<div class="tw"><table><thead><tr><th>复习题的部分</th><th>考什么</th><th>在哪</th></tr></thead><tbody><tr><td>选择题 20 道</td><td>STM32 和 CubeMX 的常识</td><td>第 4 章，背成 20 句</td></tr><tr><td>问答题 7 道</td><td>UART、定时器、PWM</td><td>第 5 章</td></tr><tr><td>综合题</td><td>按键控制 LED，<strong>给每行代码写注释</strong></td><td>第 6 章</td></tr><tr><td>看图题</td><td>时钟树标红位置、<strong>SYSCLK 怎么配</strong></td><td>第 7 章</td></tr></tbody></table></div>
-<p>四块都有原题对应的讲解。第 8、9 章是防变形的：换数字、换外设时怎么办。</p>
-<h3>时间表</h3>
+<section class="ch" id="start"><h2>1. 先看这里：怎么用这一页<small>约 3 分钟</small></h2>
+<p><strong>一点都不会也没关系，从第 2 章开始，一章一章往下看就行。</strong></p>
+<div class="box must"><b>三条说明</b><ul><li><strong>不用死记硬背。</strong> 每一课先讲一个生活里的例子，看懂了，再告诉你卷子上管它叫什么。</li><li><strong>不用会英文。</strong> 正文里带点状下划线的英文都能点，点一下就出中文解释，再点别处就关掉。现在试试，点这个词：<span class="t">PWM</span></li><li><strong>每课后面有小题。</strong> 选错没关系，会马上告诉你为什么。</li></ul></div>
+<h3>顺序</h3>
+<div class="tw"><table><thead><tr><th>章</th><th>做什么</th><th>大约多久</th></tr></thead><tbody><tr><td>第 2～7 章</td><td>六节小课，从“单片机是什么”讲起</td><td>1 小时 50 分</td></tr><tr><td>第 8～11 章</td><td>复习题的四块：选择、问答、代码注释、时钟图</td><td>2 小时 20 分</td></tr><tr><td>第 12～14 章</td><td>计算、刷题、模拟卷</td><td>2 小时</td></tr><tr><td>第 15、16 章</td><td>考前一页纸，考场上怎么写</td><td>考前看</td></tr><tr><td>第 17、18 章</td><td>更多代码（选看）、英文词典</td><td>需要时查</td></tr></tbody></table></div>
+<p>看到不懂的地方，先跳过，做完后面的小题再回来，常常就懂了。</p>
+<h3>按你剩下的时间来</h3>
 <div class="seg" role="group" aria-label="选择剩余时间"><button data-plan="6">有 6 小时</button><button data-plan="3">只有 3 小时</button><button data-plan="1">只有 1 小时</button></div>
-<div data-planbox="6"><table class="plan"><tr><td>0:00–0:35</td><td>第 2 章，看懂基本名词</td></tr><tr><td>0:35–1:10</td><td>第 4 章，20 句背熟，然后刷第 10 章“复习题 20 题”</td></tr><tr><td>1:10–2:00</td><td>第 5 章，7 道问答，每题能写出关键词</td></tr><tr><td>2:00–2:50</td><td>第 6 章，盖住注释自己写一遍</td></tr><tr><td>2:50–3:40</td><td>第 7 章，时钟树，自己画一遍、算三组数</td></tr><tr><td>3:40–4:40</td><td>第 8、9 章，计算和常用代码</td></tr><tr><td>4:40–5:40</td><td>第 11 章模拟卷，对答案</td></tr><tr><td>5:40–6:00</td><td>第 3 章一页纸，再过一遍</td></tr></table></div>
-<div data-planbox="3"><table class="plan"><tr><td>0:00–0:20</td><td>第 2 章，快速看一遍</td></tr><tr><td>0:20–0:50</td><td>第 4 章，20 句，加刷题一遍</td></tr><tr><td>0:50–1:25</td><td>第 5 章，前 7 道问答</td></tr><tr><td>1:25–2:00</td><td>第 6 章，代码注释默写</td></tr><tr><td>2:00–2:35</td><td>第 7 章，时钟树</td></tr><tr><td>2:35–3:00</td><td>第 3 章一页纸，错题再看一遍</td></tr></table></div>
-<div data-planbox="1"><table class="plan"><tr><td>0:00–0:15</td><td>第 4 章，20 句</td></tr><tr><td>0:15–0:30</td><td>第 5 章，前 7 道只背铜色的词</td></tr><tr><td>0:30–0:45</td><td>第 6 章，每行注释读两遍</td></tr><tr><td>0:45–1:00</td><td>第 7 章，标红位置和两组数</td></tr></table></div>
-<h3>还要问清楚的两件事</h3>
-<ol class="step"><li>这份叫“复习题<strong>2</strong>”，<strong>前面应该还有一份</strong>。找同学或课程群要来，它和这份一样重要。</li><li>问老师：复习题和考试是<strong>原题、改数字，还是只给范围</strong>；开卷还是闭卷。</li></ol>
-<div class="box trap"><b>说实话</b><p>这页把复习题每一条都讲到了，但<strong>不能保证及格</strong>：卷子会不会照着出、每部分多少分、平时分怎么算，我都不知道。</p></div>
-<label class="done"><input type="checkbox" data-done="start">这一章学完了<a href="#basic">下一章：零基础入门</a></label></section>
+<div data-planbox="6"><table class="plan"><tr><td>0:00–1:50</td><td>第 2～7 章，六节小课，每课做完小题</td></tr><tr><td>1:50–2:20</td><td>第 8 章，选择题</td></tr><tr><td>2:20–3:00</td><td>第 9 章，问答题，用自己的话写一遍</td></tr><tr><td>3:00–3:35</td><td>第 10 章，给代码写中文注释</td></tr><tr><td>3:35–4:10</td><td>第 11 章，时钟图</td></tr><tr><td>4:10–4:40</td><td>第 12 章，计算</td></tr><tr><td>4:40–5:40</td><td>第 13 章刷“复习题 20 题”，再做第 14 章模拟卷</td></tr><tr><td>5:40–6:00</td><td>第 15、16 章</td></tr></table></div>
+<div data-planbox="3"><table class="plan"><tr><td>0:00–1:15</td><td>第 2～7 章，带“选看”的都跳过</td></tr><tr><td>1:15–1:40</td><td>第 8 章，选择题</td></tr><tr><td>1:40–2:05</td><td>第 9 章，前 7 道问答</td></tr><tr><td>2:05–2:30</td><td>第 10 章，代码注释</td></tr><tr><td>2:30–2:50</td><td>第 11 章，时钟图</td></tr><tr><td>2:50–3:00</td><td>第 15 章一页纸</td></tr></table></div>
+<div data-planbox="1"><table class="plan"><tr><td>0:00–0:10</td><td>第 2 章，知道 1 和 0 是什么</td></tr><tr><td>0:10–0:25</td><td>第 3 章，按键和灯，这是代码大题</td></tr><tr><td>0:25–0:38</td><td>第 4 章，时钟图就是除、乘、除</td></tr><tr><td>0:38–0:52</td><td>第 8 章，选择题</td></tr><tr><td>0:52–1:00</td><td>第 9 章，前 7 道的“写”读一遍</td></tr></table></div>
+<h3>考什么</h3>
+<p>按你手里的《单片机复习题2》准备：选择 20 题、问答 7 题、一段按键代码写注释、一张时钟图。考的是 <span class="t">STM32</span>，不是 51。以前写的 51 内容在<a href="https://0everey.github.io/jlu-mcu-pass/51.html" target="_blank" rel="noopener">备用页</a>，老师没说考 51 就不用看。</p>
+<h3>你还要去问两件事</h3>
+<ol class="step"><li>这份叫“复习题<strong>2</strong>”，<strong>前面多半还有一份</strong>，找同学或课程群要。</li><li>问老师：考试是出<strong>原题、改数字，还是只给范围</strong>；开卷还是闭卷。</li></ol>
+<div class="box trap"><b>说实话</b><p>我把复习题每一条都讲到了，但<strong>不能保证及格</strong>：卷子会不会照着出、每部分多少分，我不知道。</p></div>
+<label class="done"><input type="checkbox" data-done="start">这一章学完了<a href="#l1">下一章：单片机是什么，1 和 0 是什么</a></label></section>
 
-<section class="ch" id="basic"><h2>2. 零基础入门<small>约 30 分钟</small></h2>
-<p>读懂就行，不用背。后面每一章都会用到这些词。</p>
-<h3>STM32 是什么</h3>
-<p>一块芯片里装了一台小电脑：CPU、放程序的 Flash、放数据的 RAM，再加一堆<strong>外设</strong>。外设就是帮 CPU 干活的小部件，比如定时器、串口。</p>
-<ul><li><strong>STM32</strong> 是意法半导体（ST）做的 32 位单片机，CPU 用的是 <strong>ARM Cortex-M</strong> 内核。</li><li>型号很多：F1、F4、G4、H7 等。用法差不多，主频不同。F103 的上限是 72MHz。</li></ul>
-<h3>写程序用的两样东西</h3>
-<ul><li><strong>STM32CubeMX</strong>：图形界面。鼠标点一点，选引脚、配时钟、开外设，它就<strong>生成初始化代码</strong>。它自己不编译、不下载。</li><li><strong>HAL 库</strong>：ST 写好的函数。名字很直白，<code>HAL_GPIO_ReadPin</code> 就是读引脚，<code>HAL_Delay(20)</code> 就是等 20 毫秒。</li></ul>
-<p>编译和下载要用 <strong>IDE</strong>：Keil MDK、IAR 或 STM32CubeIDE。</p>
-<div class="box ok"><b>顺序背下来，简答题能用</b><p>CubeMX 选芯片 → 配引脚 → 配时钟树 → 配外设和中断 → 生成代码 → 在 IDE 里写自己的代码 → 编译 → 下载运行。</p></div>
-<h3>引脚和高低电平</h3>
-<p><code>PA0</code> 读作：<strong>A 组第 0 号引脚</strong>。代码里写成两部分：<code>GPIOA, GPIO_PIN_0</code>。</p>
-<ul><li><strong>高电平</strong>＝1＝<code>GPIO_PIN_SET</code>，约 3.3V</li><li><strong>低电平</strong>＝0＝<code>GPIO_PIN_RESET</code>，约 0V</li></ul>
-<p>按键常见接法：一头接引脚，一头接地，引脚内部<strong>上拉</strong>。没按时是 1，<strong>按下变 0</strong>。</p>
-<p>LED 常见接法：一头接电源，一头接引脚。<strong>输出 0 亮，输出 1 灭</strong>。题目没说接法时，写一句“假设低电平点亮”。</p>
-<h3>GPIO 的 8 种模式</h3>
-<div class="tw"><table><thead><tr><th>方向</th><th>模式</th><th>用在哪</th></tr></thead><tbody><tr><td>输入</td><td>上拉输入</td><td>按键接地</td></tr><tr><td>输入</td><td>下拉输入</td><td>按键接电源</td></tr><tr><td>输入</td><td>浮空输入</td><td>外面已经有确定电平</td></tr><tr><td>输入</td><td>模拟输入</td><td>ADC 采电压</td></tr><tr><td>输出</td><td><strong>推挽输出</strong></td><td>点灯，高低电平都能主动输出</td></tr><tr><td>输出</td><td>开漏输出</td><td>只能主动拉低，高电平靠上拉电阻</td></tr><tr><td>复用</td><td>复用推挽</td><td>串口 TX、PWM、SPI</td></tr><tr><td>复用</td><td>复用开漏</td><td>I²C</td></tr></tbody></table></div>
-<p><strong>复用</strong>的意思是：这个引脚不归你的程序直接管，交给串口、定时器这些外设用。</p>
-<h3>时钟、中断、DMA</h3>
-<ul><li><strong>时钟</strong>：芯片的心跳。跳一下干一步，频率越高干得越快。<code>72MHz</code> 就是一秒 7200 万下。</li><li><strong>中断</strong>：CPU 正在干活，外设喊一声“有事”，CPU 停下来处理完，再回去接着干。谁先谁后由 <strong>NVIC</strong> 管。</li><li><strong>DMA</strong>：搬运工。数据在外设和内存之间搬，<strong>不用 CPU 动手</strong>。</li></ul>
-<h3>看代码只要这几样 C 语言</h3>
-<div class="tw"><table><thead><tr><th>写法</th><th>意思</th></tr></thead><tbody><tr><td><code>uint8_t x = 1;</code></td><td>定义一个 8 位无符号整数，初值 1</td></tr><tr><td><code>==</code> 和 <code>=</code></td><td>两个等号是<strong>比较</strong>，一个等号是<strong>赋值</strong></td></tr><tr><td><code>&amp;&amp;</code></td><td>而且，两边都成立才算成立</td></tr><tr><td><code>while (1) { }</code></td><td>一直循环，不停</td></tr><tr><td><code>// 文字</code></td><td>注释，给人看的，不执行</td></tr><tr><td><code>&amp;htim3</code></td><td>把 3 号定时器的“档案”交给函数</td></tr></tbody></table></div>
-<label class="done"><input type="checkbox" data-done="basic">这一章学完了<a href="#sheet">下一章：必背一页纸</a></label></section>
+<section class="ch" id="l1"><h2>2. 单片机是什么，1 和 0 是什么<small>约 15 分钟</small></h2>
+<h3>你家里就有</h3>
+<p>电饭煲里有一块小芯片。你按“煮饭”，它<strong>看到</strong>了；它<strong>想</strong>一下该加热多久；然后<strong>动手</strong>打开加热。这块小芯片就是<strong>单片机</strong>。</p>
+<p>单片机只会干三种事：</p>
+<ul><li><strong>看</strong>：按键按了没有，温度多少</li><li><strong>想</strong>：照你写的程序判断</li><li><strong>动</strong>：点灯、转电机、发消息</li></ul>
+<p><strong>程序</strong>就是你写给它的一张做事清单，它从上往下一条一条照做。</p>
+<h3>你这门课用的是哪一种</h3>
+<p>它叫 <span class="t">STM32</span>，是 ST 公司做的，像手机有牌子一样。<span class="t">F1</span>、<span class="t">F4</span>、<span class="t">H7</span> 是它的不同型号。</p>
+<p>里面负责“想”的那部分叫<strong>内核</strong>，名字是 <span class="t">ARM Cortex-M</span>。</p>
+<div class="q ask"><p><span class="t">STM32</span> 用的是哪种内核</p><div class="opts"><button>8051</button><button>AVR</button><button data-ok>ARM Cortex-M</button></div><div class="why" aria-live="polite" data-why="看到 STM32，内核就是 ARM Cortex-M。8051 和 AVR 是别家的芯片。"></div></div>
+<h3>芯片的脚</h3>
+<p>芯片四周有一圈金属脚，叫<strong>引脚</strong>。按键、灯都接在脚上。</p>
+<p>脚很多，所以有门牌号，像电影院的座位：<span class="t">PA0</span> 是 <strong>A 组 0 号</strong>，<span class="t">PB1</span> 是 <strong>B 组 1 号</strong>。</p>
+<div class="q ask"><p><span class="t">PB1</span> 是什么意思</p><div class="opts"><button data-ok>B 组的 1 号引脚</button><button>1 号芯片的 B 面</button><button>第 1 个按键</button></div><div class="why" aria-live="polite" data-why="字母是组，数字是号。开头的 P 每次都有，不用管它。"></div></div>
+<h3>1 和 0</h3>
+<p>芯片只认两种情况：</p>
+<ul><li>脚上<strong>有电</strong>，约 3.3V，记作 <strong>1</strong>，卷子上叫<strong>高电平</strong></li><li>脚上<strong>没电</strong>，约 0V，记作 <strong>0</strong>，卷子上叫<strong>低电平</strong></li></ul>
+<p>整门课里的 1 和 0，说的就是这个。</p>
+<h3>有点反常识：按下按键是 0</h3>
+<figure><div class="fw"><svg class="cir" viewBox="0 0 700 300" role="img" aria-label="按键一头接地，一头接 PA0；灯一头接 3.3V，一头接 PB0"><rect class="chip" x="270" y="60" width="160" height="170" rx="3"/><text x="350" y="80" text-anchor="middle" class="nm">STM32</text><text x="277" y="149" text-anchor="start">PA0</text><text x="423" y="149" text-anchor="end">PB0</text><text x="350" y="212" text-anchor="middle" class="sm">芯片</text><polyline class="w" points="270,145 120,145"/><circle class="dot" cx="120" cy="145" r="3.5"/><path class="w" d="M120 101v8M120 137v8"/><rect class="part" x="114" y="109" width="12" height="28"/><text x="132" y="128" text-anchor="start" class="sm">小电阻，拉到有电</text><path class="w" d="M120 101v-8M112 93h16"/><text x="120" y="88" text-anchor="middle" class="pw">有电 3.3V</text><path class="w" d="M120 145v12M120 179v10M120 179l-13 -20"/><circle class="node" cx="120" cy="157" r="2.5"/><circle class="node" cx="120" cy="179" r="2.5"/><text x="108" y="173" text-anchor="end" class="sm">按键</text><path class="w" d="M120 189v8M110 197h20M114 201h12M118 205h4"/><text x="138" y="205" text-anchor="start" class="sm">接地，没电</text><polyline class="w" points="430,145 590,145 590,135"/><path class="w" d="M590 91v10M590 121v14M580 121h20"/><path class="led" d="M580 101h20l-10 20z"/><path class="w" d="M603 105l9 -7M605 113l9 -7"/><text x="618" y="115" text-anchor="start" class="sm">灯</text><path class="w" d="M590 91v-8M582 83h16"/><text x="590" y="78" text-anchor="middle" class="pw">有电 3.3V</text><text x="120" y="252" text-anchor="middle" class="nm">没按：1</text><text x="120" y="276" text-anchor="middle" class="nm">按下：0</text><text x="560" y="220" text-anchor="middle" class="nm">给 0：亮</text><text x="560" y="244" text-anchor="middle" class="nm">给 1：灭</text></svg></div><figcaption>左边按键，右边灯。小电阻其实在芯片里面，画在外面是为了看清楚。</figcaption></figure>
+<p><strong>先看左边的按键：</strong></p>
+<ul><li><strong>没按</strong>：小电阻把这只脚往上拉到有电，所以是 <strong>1</strong>。这个小电阻叫<strong>上拉电阻</strong>。</li><li><strong>按下</strong>：脚直接接到地，电都流走了，所以是 <strong>0</strong>。</li></ul>
+<p><strong>再看右边的灯：</strong> 灯的一头一直有电。电像水，<strong>一头高一头低才会流</strong>。</p>
+<ul><li>脚输出 <strong>0</strong>：一头高一头低，电流过去，灯<strong>亮</strong></li><li>脚输出 <strong>1</strong>：两头一样高，不流，灯<strong>灭</strong></li></ul>
+<div class="box must"><b>这两句后面一直要用</b><p>按键：<strong>没按是 1，按下是 0</strong>。灯：<strong>给 0 亮，给 1 灭</strong>。</p></div>
+<div class="q ask"><p>按键按下去，芯片读到的是</p><div class="opts"><button data-ok>0</button><button>1</button><button>不一定</button></div><div class="why" aria-live="polite" data-why="按下就接到地，电流走了，所以是 0。"></div></div>
+<div class="q ask"><p>想让灯亮，这只脚要输出</p><div class="opts"><button>都可以</button><button data-ok>0</button><button>1</button></div><div class="why" aria-live="polite" data-why="灯的另一头一直有电，这头给 0，才有高低差，电才会流。"></div></div>
+<h3>脚有两种用法</h3>
+<ul><li><strong>输入</strong>：听外面的，比如接按键</li><li><strong>输出</strong>：对外说，比如接灯</li></ul>
+<p>接灯常用的叫<strong>推挽输出</strong>。“推”是推成 1，“挽”是拉成 0，两样都能主动做到。</p>
+<div class="q ask"><p>下面哪个是输出模式</p><div class="opts"><button data-ok>推挽输出</button><button>浮空输入</button><button>上拉输入</button></div><div class="why" aria-live="polite" data-why="名字里写着“输入”的就是输入，写着“输出”的就是输出。考试真的就这么考。"></div></div>
+<details><summary>选看：引脚的 8 种模式</summary><div class="in"><div class="tw"><table><thead><tr><th>名字</th><th>白话</th><th>用在哪</th></tr></thead><tbody><tr><td>上拉输入</td><td>没人动它时是 1</td><td>按键接地</td></tr><tr><td>下拉输入</td><td>没人动它时是 0</td><td>按键接电源</td></tr><tr><td>浮空输入</td><td>不拉，全看外面</td><td>外面已经有确定的电平</td></tr><tr><td>模拟输入</td><td>不只看 1 和 0，看具体多少伏</td><td>量电压</td></tr><tr><td>推挽输出</td><td>1 和 0 都能主动给</td><td>点灯</td></tr><tr><td>开漏输出</td><td>只能主动给 0，要 1 得靠上拉电阻</td><td>多个设备共用一根线</td></tr><tr><td>复用推挽</td><td>这只脚借给串口、定时器用</td><td>串口发送、<span class="t">PWM</span></td></tr><tr><td>复用开漏</td><td>同上，但只能主动给 0</td><td><span class="t">I²C</span></td></tr></tbody></table></div></div></details>
+<label class="done"><input type="checkbox" data-done="l1">这一章学完了<a href="#l2">下一章：按一下按键，灯就变一下</a></label></section>
 
-<section class="ch" id="sheet"><h2>3. 必背一页纸<small>约 30 分钟</small></h2>
-<p><strong>抄一遍，盖住默一遍，考前十分钟再看一遍。</strong> 可以打印，正好一面 A4。</p>
-<h3>名词</h3>
-<div class="tw"><table><thead><tr><th>缩写</th><th>中文</th><th>一句话</th></tr></thead><tbody><tr><td>GPIO</td><td>通用输入输出</td><td>引脚</td></tr><tr><td>NVIC</td><td>嵌套向量中断控制器</td><td>管中断开关和优先级</td></tr><tr><td>EXTI</td><td>外部中断／事件控制器</td><td>引脚电平变化触发中断</td></tr><tr><td>DMA</td><td>直接内存访问</td><td>搬数据，不用 CPU 干预</td></tr><tr><td>ADC</td><td>模数转换</td><td>电压变数字</td></tr><tr><td>DAC</td><td>数模转换</td><td>数字变电压</td></tr><tr><td>PWM</td><td>脉冲宽度调制</td><td>由定时器输出，调占空比</td></tr><tr><td>USART</td><td>通用同步／异步收发器</td><td>串口</td></tr></tbody></table></div>
-<h3>时钟源</h3>
-<div class="tw"><table><thead><tr><th>名字</th><th>全称</th><th>特点</th><th>图里的频率</th></tr></thead><tbody><tr><td>HSI</td><td>高速内部 RC</td><td>不用外部电路，精度一般，上电默认用它</td><td>64MHz</td></tr><tr><td>HSE</td><td>高速外部晶振</td><td>要接晶振，精度高，正式产品用它</td><td>25MHz</td></tr><tr><td>CSI</td><td>低功耗内部 RC</td><td>频率低，省电</td><td>4MHz</td></tr></tbody></table></div>
-<div class="box must"><b>SYSCLK 公式</b><p><strong>SYSCLK ＝ 时钟源 ÷ DIVM × DIVN ÷ DIVP</strong><br>25 ÷ 5 × 80 ÷ 4 ＝ <strong>100MHz</strong><br>25 ÷ 5 × 60 ÷ 2 ＝ <strong>150MHz</strong><br>F103：8 × 9 ＝ <strong>72MHz</strong><br>反推：DIVN ＝ SYSCLK × DIVP ÷（时钟源 ÷ DIVM）</p></div>
-<h3>通信</h3>
-<div class="tw"><table><thead><tr><th></th><th>线</th><th>同步？</th><th>特点</th></tr></thead><tbody><tr><td>UART</td><td>TX、RX</td><td>异步</td><td>双方约定同样的波特率，交叉接线</td></tr><tr><td>SPI</td><td>SCK、MOSI、MISO、CS</td><td><strong>同步</strong></td><td>快，全双工，用片选选设备</td></tr><tr><td>I²C</td><td>SCL、SDA，<strong>2 根</strong></td><td><strong>同步</strong></td><td>半双工，用地址选设备</td></tr></tbody></table></div>
-<p>UART 一帧：<strong>起始位（低）＋数据位（常 8 位）＋可选校验位＋停止位（高，1 或 2 位）</strong>。<br>波特率由 <strong>BRR</strong> 设置：BRR ＝ 串口时钟 ÷ 波特率。</p>
-<h3>定时器和 PWM</h3>
-<ul><li>三种计数：<strong>向上、向下、中心对齐</strong></li><li><strong>PSC</strong> 预分频，让计数变慢；<strong>ARR</strong> 自动重装值，定周期；<strong>CCR</strong> 比较值，定占空比</li></ul>
-<div class="box must"><b>定时和 PWM 公式</b><p>溢出时间 ＝（PSC＋1）×（ARR＋1）÷ 定时器时钟<br>占空比 ＝ CCR ÷（ARR＋1）<br>72MHz，PSC＝7199，ARR＝9999：<strong>1 秒</strong><br>72MHz，PSC＝71，ARR＝999：<strong>1ms</strong>，也就是 PWM 1kHz；CCR＝500 时占空比 50%</p></div>
-<h3>按键代码的五步</h3>
-<ul><li>读当前电平：<code>HAL_GPIO_ReadPin</code></li><li>判断下降沿：<strong>现在是 0，而且上次是 1</strong></li><li>延时 20ms，<strong>消抖</strong></li><li>再读一次，还是 0，<strong>确认真按下</strong></li><li>翻转 LED：<code>HAL_GPIO_TogglePin</code>。循环末尾<strong>保存这次状态</strong></li></ul>
-<h3>零碎</h3>
-<ul><li>最小系统：<strong>电源、复位、时钟、启动配置、下载接口</strong>。没有 USB。</li><li>低功耗：<strong>睡眠、停止、待机</strong>。运行模式不算。</li><li>自己的代码写在 <strong>USER CODE BEGIN 和 END 之间</strong>，重新生成不会被覆盖。</li><li>CubeMX <strong>不能</strong>编译下载；支持 Keil、IAR、STM32CubeIDE。</li><li><code>SystemCoreClock</code> 是当前系统主频；<code>SystemCoreClockUpdate()</code> 用来刷新它。</li></ul>
-<label class="done"><input type="checkbox" data-done="sheet">这一章学完了<a href="#choice">下一章：选择题：20 题背成 20 句</a></label></section>
+<section class="ch" id="l2"><h2>3. 按一下按键，灯就变一下<small>约 25 分钟</small></h2>
+<p>这一课就是复习题的代码大题。<strong>先用中文想明白，再看英文，英文只是换了个写法。</strong></p>
+<h3>我们要它做什么</h3>
+<p>按一下按键，灯从灭变亮；再按一下，从亮变灭。</p>
+<h3>头一次尝试，会出问题</h3>
+<ol class="step"><li>看一下按键</li><li>如果按着，就让灯变一下</li><li>回到第 1 步，一直重复</li></ol>
+<p>问题在于芯片太快了，一秒能看很多很多次。你按住半秒，它看了很多次，<strong>灯就跟着变了很多次</strong>。</p>
+<h3>改进：只认“刚按下”那一下</h3>
+<p>办法是<strong>记住上次看到的样子</strong>：</p>
+<ul><li>上次没按，这次按了：是<strong>刚按下</strong>，灯变一下</li><li>上次按着，这次还按着：你没松手，不管它</li></ul>
+<p>从没按到按下，脚上是从 1 掉到 0。卷子上管这一下叫<strong>下降沿</strong>，就是“往下掉的那个边”。</p>
+<h3>再改进：按键会弹</h3>
+<p>按键里是金属片，碰上的瞬间会弹几下，像球掉在地上。芯片会以为你按了好几次。</p>
+<p>办法是<strong>等 20 毫秒，等它弹完，再看一次</strong>。卷子上叫<strong>消抖</strong>。1 秒等于 1000 毫秒，20 毫秒很短，人感觉不到。</p>
+<h3>自己按按看</h3>
+<div class="tool" id="t-key"><h4>按住下面的按钮，再松开，看灯和数字怎么变</h4><div class="kb"><button class="btn main" data-k="key">按键</button><span class="lamp" data-k="lamp" aria-hidden="true"></span><span class="ks">灯：<b data-k="ls">灭</b><br>现在：<b data-k="now">1（没按）</b><br>上次：<b data-k="prev">1（没按）</b></span></div><ol class="prog"><li>看按键，记作“现在”</li><li>“现在”按下了，而且“上次”没按？</li><li>等 20 毫秒，让它弹完</li><li>再看一次，还按着？</li><li>让灯变一下</li><li>把“现在”记成“上次”，回到第 1 行</li></ol><label class="ck"><input type="checkbox" data-k="nocmp">去掉“和上次比”，再按住看看</label><div class="out" aria-live="polite">还没按。</div></div>
+<p>看懂上面六行，这道大题你就懂了。</p>
+<h3>现在看英文写法</h3>
+<div class="tw"><table><thead><tr><th>你想的</th><th>代码里</th><th>怎么认</th></tr></thead><tbody><tr><td>读一下脚</td><td><code><span class="t">HAL_GPIO_ReadPin</span></code></td><td><span class="t">Read</span> 是读</td></tr><tr><td>让脚变 1 或 0</td><td><code><span class="t">HAL_GPIO_WritePin</span></code></td><td><span class="t">Write</span> 是写</td></tr><tr><td>让灯变一下</td><td><code><span class="t">HAL_GPIO_TogglePin</span></code></td><td><span class="t">Toggle</span> 是翻转</td></tr><tr><td>等 20 毫秒</td><td><code><span class="t">HAL_Delay</span>(20)</code></td><td><span class="t">Delay</span> 是延时</td></tr><tr><td>如果</td><td><code><span class="t">if</span></code></td><td></td></tr><tr><td>一直重复</td><td><code><span class="t">while</span> (1)</code></td><td></td></tr><tr><td>现在、上次</td><td><code><span class="t">key1_current</span></code>、<code><span class="t">key1_prev_state</span></code></td><td><span class="t">current</span> 是现在，<span class="t">prev</span> 是上次</td></tr><tr><td>1、0</td><td><code><span class="t">GPIO_PIN_SET</span></code>、<code><span class="t">GPIO_PIN_RESET</span></code></td><td><span class="t">SET</span> 是 1，<span class="t">RESET</span> 是 0</td></tr></tbody></table></div>
+<p>还有三个符号：</p>
+<ul><li><code>==</code> 两个等号：<strong>是不是相等</strong></li><li><code>=</code> 一个等号：把右边的东西<strong>放进</strong>左边</li><li><code>&amp;&amp;</code>：<strong>而且</strong></li></ul>
+<h3>一行代码怎么读</h3>
+<p><code><span class="t">HAL_GPIO_ReadPin</span>(<span class="t">GPIOA</span>, <span class="t">GPIO_PIN_0</span>)</code></p>
+<ol class="step"><li>开头的 <code>HAL_GPIO_</code> 每次都一样，<strong>跳过</strong></li><li>看动作：<span class="t">Read</span>，<strong>读</strong></li><li>看括号：A 组，0 号</li></ol>
+<p>连起来：<strong>读 A 组 0 号脚</strong>。<span class="t">PA0</span> 接的是按键 1，所以就是<strong>看按键 1 按了没有</strong>。</p>
+<div class="q ask"><p><code><span class="t">HAL_GPIO_TogglePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_1</span>);</code> 是在做什么</p><div class="opts"><button>读 B 组 1 号脚</button><button>让芯片等 1 毫秒</button><button data-ok>让 B 组 1 号脚翻转，2 号灯变一下</button></div><div class="why" aria-live="polite" data-why="Toggle 是翻转，括号里是 B 组 1 号，接的是 2 号灯。"></div></div>
+<div class="q ask"><p><code><span class="t">HAL_Delay</span>(20);</code> 为什么要放在这里</p><div class="opts"><button>让灯亮 20 秒</button><button>让芯片省电</button><button data-ok>等按键弹完，再看一次才准</button></div><div class="why" aria-live="polite" data-why="Delay 是等，20 是毫秒。这一步叫消抖。"></div></div>
+<div class="q ask"><p>程序里为什么要记住“上次”</p><div class="opts"><button>为了省电</button><button>为了让灯更亮</button><button data-ok>为了只认刚按下那一下，按住不放不会反复变</button></div><div class="why" aria-live="polite" data-why="和上次比，才知道是“刚按下”还是“一直按着”。"></div></div>
+<div class="q ask"><p><code><span class="t">key1_current</span> == <span class="t">GPIO_PIN_RESET</span></code> 是什么意思</p><div class="opts"><button>重启芯片</button><button data-ok>按键 1 现在是按下的吗</button><button>让按键 1 变成 0</button></div><div class="why" aria-live="polite" data-why="两个等号是在问“是不是”。RESET 是 0，按下就是 0。"></div></div>
+<p>第 10 章会带你把这段代码逐行写成中文注释。</p>
+<label class="done"><input type="checkbox" data-done="l2">这一章学完了<a href="#l3">下一章：芯片的心跳：时钟</a></label></section>
 
-<section class="ch" id="choice"><h2>4. 选择题：20 题背成 20 句<small>约 30 分钟</small></h2>
-<p>顺序和复习题一致。<strong>背内容，别背 ABCD</strong>，考试可能换选项顺序。背完去第 10 章刷“复习题 20 题”。</p>
-<div class="tw"><table><thead><tr><th>题号</th><th>背这句</th><th>为什么</th></tr></thead><tbody><tr><td>1</td><td>STM32 是 <strong>ARM Cortex-M</strong> 内核</td><td>8051、AVR、PIC 是别家的</td></tr><tr><td>2</td><td>CubeMX <strong>不能编译下载</strong></td><td>那是 Keil 这类 IDE 的活</td></tr><tr><td>3</td><td><strong>推挽输出</strong>是输出模式</td><td>其余三个名字里就写着“输入”</td></tr><tr><td>4</td><td>HSE 通常 <strong>8MHz</strong></td><td>32kHz 是低速的 LSE，72MHz 是倍频后的</td></tr><tr><td>5</td><td>NVIC＝<strong>嵌套向量中断控制器</strong></td><td>N 是嵌套，V 是向量，I 是中断</td></tr><tr><td>6</td><td>开串口中断：在 <strong>NVIC 设置里勾选</strong></td><td>只使能 USART，中断不会自己开</td></tr><tr><td>7</td><td>DMA：外设和内存搬数据，<strong>不用 CPU 干预</strong></td><td>省 CPU</td></tr><tr><td>8</td><td>CubeMX 支持 Keil、IAR、CubeIDE，<strong>都支持</strong></td><td></td></tr><tr><td>9</td><td>EXTI＝<strong>外部中断／事件控制器</strong></td><td>EXT 是外部，I 是中断</td></tr><tr><td>10</td><td>PWM 由<strong>定时器</strong>输出</td><td>ADC 是采样，SPI、I²C 是通信</td></tr><tr><td>11</td><td>配 USB <strong>不用管 ADC 采样率</strong></td><td>两个外设不相干</td></tr><tr><td>12</td><td>最小系统<strong>不包括 USB 电路</strong></td><td>必须有电源、复位、时钟</td></tr><tr><td>13</td><td>I²C 用 <strong>2 根线</strong></td><td>SCL 时钟，SDA 数据</td></tr><tr><td>14</td><td>配 PA9 为 USART1_TX：<strong>引脚视图点 PA9，选复用功能</strong></td><td></td></tr><tr><td>15</td><td>F1 系列主频通常 <strong>72MHz</strong></td><td>8MHz×9</td></tr><tr><td>16</td><td><strong>SPI</strong> 是同步串行</td><td>有时钟线 SCK 就是同步</td></tr><tr><td>17</td><td>ADC＝<strong>模数转换</strong></td><td>A 模拟到 D 数字；DAC 反过来</td></tr><tr><td>18</td><td>改中断优先级在 <strong>NVIC 界面</strong></td><td>和第 6 题同一个地方</td></tr><tr><td>19</td><td>低功耗不包括<strong>运行模式</strong></td><td>睡眠、停止、待机三种才是</td></tr><tr><td>20</td><td>自己的代码放 <strong>BEGIN 和 END 之间</strong></td><td>放别处，重新生成就没了</td></tr></tbody></table></div>
-<div class="box trap"><b>三个容易看错的地方</b><ul><li>第 2、11、12、19 题问的是<strong>“不包括”“不需要”</strong>。先把“不”字圈出来。</li><li>第 4 题答 8MHz，但第 7 章那张时钟图里填的是 <strong>25MHz</strong>。晶振多大看板子和题目，<strong>图上写多少就用多少</strong>。</li><li>第 16 题：USART 名字里有“同步”，但平时当异步串口用。四个选项里标准答案是 SPI。</li></ul></div>
-<h3>不会的题怎么猜</h3>
-<ol class="step"><li>看英文缩写。C 多半是转换或控制器，I 是中断，T 是定时。</li><li>选项里有“以上都支持”“以上都是”，又找不到明显错的，就选它。</li><li>和中断有关的，答案多半在 <strong>NVIC</strong>；和引脚有关的，在<strong>引脚视图</strong>；和频率有关的，在<strong>时钟配置</strong>。</li></ol>
-<label class="done"><input type="checkbox" data-done="choice">这一章学完了<a href="#short">下一章：问答题：背铜色的词</a></label></section>
+<section class="ch" id="l3"><h2>4. 芯片的心跳：时钟<small>约 18 分钟</small></h2>
+<p>这一课对应复习题那张满是英文的时钟图。<strong>它其实只有一次除法、一次乘法、一次除法。</strong></p>
+<h3>时钟是什么</h3>
+<p>划龙舟要有人敲鼓，敲一下，大家划一下。芯片也一样，<strong>敲一下，干一小步</strong>。这个鼓点叫<strong>时钟</strong>。</p>
+<p>鼓点越快，芯片干活越快。一秒敲多少下叫<strong>频率</strong>：</p>
+<ul><li>1<span class="t">MHz</span>：一秒 100 万下</li><li>72<span class="t">MHz</span>：一秒 7200 万下</li></ul>
+<h3>谁来敲鼓</h3>
+<p>图上有三个鼓手，看字母就能分：</p>
+<div class="tw"><table><thead><tr><th>名字</th><th>在哪</th><th>特点</th></tr></thead><tbody><tr><td><span class="t">HSI</span></td><td>I 想成“里面”，芯片自带</td><td>不用接东西，准头一般</td></tr><tr><td><span class="t">HSE</span></td><td>E 想成“外面”，外接一个小零件，叫<strong>晶振</strong></td><td><strong>准</strong>，正式产品用它</td></tr><tr><td><span class="t">CSI</span></td><td>芯片自带</td><td>慢，省电</td></tr></tbody></table></div>
+<div class="q ask"><p><span class="t">HSE</span> 的意思是</p><div class="opts"><button>省电的时钟</button><button data-ok>外部的高速时钟</button><button>内部的高速时钟</button></div><div class="why" aria-live="polite" data-why="E 是外面，I 是里面。"></div></div>
+<h3>晶振不够快，加个变速箱</h3>
+<p>晶振一般只有 8<span class="t">MHz</span> 或 25<span class="t">MHz</span>，我们想要 100<span class="t">MHz</span>。自行车有变速齿轮，芯片里也有，叫 <span class="t">PLL</span>。</p>
+<p>它分三步，<strong>先除、再乘、再除</strong>：</p>
+<div class="flow"><span>晶振<b>25</b></span><i>÷ 5<small><span class="t">DIVM</span></small></i><span><b>5</b></span><i>× 80<small><span class="t">DIVN</span></small></i><span><b>400</b></span><i>÷ 4<small><span class="t">DIVP</span></small></i><span>系统时钟<b>100</b></span></div>
+<p>就是 25 ÷ 5 ＝ 5，5 × 80 ＝ 400，400 ÷ 4 ＝ 100。</p>
+<p>出来的这个 100<span class="t">MHz</span> 叫 <span class="t">SYSCLK</span>，中文是<strong>系统时钟</strong>，也就是芯片真正用的鼓点。</p>
+<div class="box must"><b>不用背字母，看符号</b><p>图上的数字前面自带符号：<code>/5</code> 就是除以 5，<code>×80</code> 就是乘 80，<code>/4</code> 就是除以 4。<strong>从左往右，见除就除，见乘就乘。</strong></p></div>
+<div class="q ask"><p>晶振 25，图上依次写着 /5、×60、/2，系统时钟是多少</p><div class="opts"><button data-ok>150MHz</button><button>300MHz</button><button>60MHz</button></div><div class="why" aria-live="polite" data-why="25 ÷ 5 ＝ 5，5 × 60 ＝ 300，300 ÷ 2 ＝ 150。这就是复习题的另一张图。"></div></div>
+<div class="q ask"><p>把后面那个 /4 改成 /2，结果会</p><div class="opts"><button data-ok>变大一倍</button><button>变小一半</button><button>不变</button></div><div class="why" aria-live="polite" data-why="除以的数小了，结果就大了：400 ÷ 2 ＝ 200。"></div></div>
+<h3>图上还有两个旋钮</h3>
+<p>图里有两处小圆点，像收音机的旋钮，<strong>几个里选一个</strong>：</p>
+<ul><li><strong>左边的旋钮</strong>（<span class="t">PLL Source Mux</span>）：选哪个鼓手<strong>进变速箱</strong>。图里选了 <span class="t">HSE</span>。</li><li><strong>右边的旋钮</strong>（<span class="t">System Clock Mux</span>）：<strong>芯片用谁</strong>的鼓点。图里选了 <span class="t">PLLCLK</span>，也就是变速箱出来的。</li></ul>
+<p>为什么要变速箱？因为晶振太慢。卷子上写：<strong><span class="t">PLL</span> 用来倍频，得到更高的频率。</strong></p>
+<div class="q ask"><p><span class="t">PLL</span> 的作用是</p><div class="opts"><button>让按键不抖</button><button data-ok>把频率变高</button><button>存程序</button></div><div class="why" aria-live="polite" data-why="它就是变速箱，卷子上叫“倍频”。"></div></div>
+<h3>两个常见数字</h3>
+<ul><li><span class="t">F1</span> 系列常接 <strong>8<span class="t">MHz</span></strong> 的晶振，经过变速箱乘 9：8 × 9 ＝ <strong>72<span class="t">MHz</span></strong>。所以选择题里 <span class="t">HSE</span> 选 8<span class="t">MHz</span>，<span class="t">F1</span> 的主频选 72<span class="t">MHz</span>。</li><li>时钟图那种新型号接的是 <strong>25<span class="t">MHz</span></strong>。<strong>题目图上写多少，就用多少。</strong></li></ul>
+<div class="q ask"><p><span class="t">STM32F1</span> 系列通常跑多快</p><div class="opts"><button data-ok>72MHz</button><button>8MHz</button><button>480MHz</button></div><div class="why" aria-live="polite" data-why="8MHz 是晶振，乘 9 以后才是芯片跑的速度。"></div></div>
+<label class="done"><input type="checkbox" data-done="l3">这一章学完了<a href="#l4">下一章：会数数的闹钟：定时器和调光</a></label></section>
 
-<section class="ch" id="short"><h2>5. 问答题：背铜色的词<small>约 50 分钟</small></h2>
-<p>先自己说一遍，再点开对。<strong>写出铜色的词，再用自己的话连起来</strong>，不用一字不差。</p>
+<section class="ch" id="l4"><h2>5. 会数数的闹钟：定时器和调光<small>约 20 分钟</small></h2>
+<h3>定时器就是数数</h3>
+<p>想等 60 秒，你可以心里默数 60 下。芯片里专门有个小部件替它数，叫<strong>定时器</strong>：每来一个鼓点加 1，数到你定的数，就“叮”一声，再从 0 数起。</p>
+<p>数满一圈，卷子上叫<strong>溢出</strong>。</p>
+<h3>鼓点太快，先放慢</h3>
+<p>72<span class="t">MHz</span> 是一秒 7200 万下，太快了。所以先规定：<strong>每 72 个鼓点，才算数一下</strong>。</p>
+<p>72000000 ÷ 72 ＝ 1000000，这样一秒数 100 万下，数一下正好是百万分之一秒。</p>
+<p>管这个的叫 <span class="t">PSC</span>，中文<strong>预分频器</strong>，作用就一句：<strong>让它数慢一点</strong>。</p>
+<h3>数到几响</h3>
+<p>管这个的叫 <span class="t">ARR</span>，中文<strong>自动重装值</strong>。想数 1000 下响一次，就由它决定。</p>
+<p>一秒数 100 万下，数 1000 下就是千分之一秒，也就是 <strong>1 毫秒</strong>。</p>
+<div class="box must"><b>填的时候都要少 1</b><p>芯片从 <strong>0</strong> 开始数。0、1、2……71，一共 72 个。所以要 72 就填 <strong>71</strong>，要 1000 就填 <strong>999</strong>。</p></div>
+<div class="q ask"><p>想每 100 个鼓点数一下，<span class="t">PSC</span> 填</p><div class="opts"><button>100</button><button>101</button><button data-ok>99</button></div><div class="why" aria-live="polite" data-why="从 0 数到 99，正好 100 个。"></div></div>
+<div class="q ask"><p><span class="t">PSC</span> 的作用是</p><div class="opts"><button>记住按键状态</button><button data-ok>让计数变慢</button><button>让灯变色</button></div><div class="why" aria-live="polite" data-why="卷子上写“降低计数频率”，就是数慢一点。"></div></div>
+<h3>数数有三种方向</h3>
+<ul><li><strong>向上</strong>：0 数到头，再从 0 开始</li><li><strong>向下</strong>：从头往 0 数，再从头开始</li><li><strong>中心对齐</strong>：数上去，再数下来，来回走</li></ul>
+<p>问答题“定时器有哪些计数模式”，答的就是这三个。</p>
+<h3>灯只有开和关，怎么调成半亮</h3>
+<p><strong>飞快地开、关、开、关。</strong> 眼睛跟不上，就觉得是半亮。开的时间越长，看着越亮。</p>
+<p>这个办法叫 <span class="t">PWM</span>。电机调速、手机屏幕调亮度，都常用它。</p>
+<p>把一圈分成 10 格，拖动下面的滑块，决定亮几格：</p>
+<div class="tool" id="t-pwm"><h4>拖动滑块，看灯有多亮</h4><div class="kb"><input type="range" min="0" max="10" value="3" data-k="v" aria-label="一圈里亮几格"><span class="lamp on" data-k="lamp" aria-hidden="true"></span></div><div class="cells" data-k="cells" aria-hidden="true"></div><div class="out" aria-live="polite"></div></div>
+<p>亮的格数占一圈的百分之几，叫<strong>占空比</strong>。</p>
+<ul><li><strong>一圈有几格</strong>，由 <span class="t">ARR</span> 决定</li><li><strong>亮几格</strong>，由 <span class="t">CCR</span> 决定</li></ul>
+<p>所以<strong>占空比 ＝ 亮的格数 ÷ 一圈的格数</strong>。真的芯片常把一圈分成 1000 格，<span class="t">ARR</span> 填 999。亮 250 格，就是 250 ÷ 1000 ＝ 25%。</p>
+<div class="q ask"><p>一圈 1000 格，想要占空比 60%，<span class="t">CCR</span> 填</p><div class="opts"><button>60</button><button>400</button><button data-ok>600</button></div><div class="why" aria-live="polite" data-why="1000 格的 60% 就是 600 格。"></div></div>
+<div class="q ask"><p><span class="t">STM32</span> 用哪个部件输出 <span class="t">PWM</span></p><div class="opts"><button>I²C</button><button data-ok>定时器</button><button>ADC</button></div><div class="why" aria-live="polite" data-why="PWM 靠数格子，会数数的就是定时器。"></div></div>
+<h3>定时器还能干什么</h3>
+<p>定时器的<strong>捕获／比较通道</strong>有三个用处：</p>
+<ul><li><strong>输入捕获</strong>：像按秒表。外面的信号一变，就记下时刻。两个时刻一减，就知道过了多久。</li><li><strong>输出比较</strong>：数到某个数，就让一只脚变一下。</li><li><strong>输出 <span class="t">PWM</span></strong>：上面调光的办法。</li></ul>
+<div class="q ask"><p>想知道一个信号持续了多久，用</p><div class="opts"><button>PWM</button><button data-ok>输入捕获</button><button>输出比较</button></div><div class="why" aria-live="polite" data-why="就是掐秒表，开始记一次，结束记一次，相减。"></div></div>
+<label class="done"><input type="checkbox" data-done="l4">这一章学完了<a href="#l5">下一章：两块芯片怎么说话：串口</a></label></section>
+
+<section class="ch" id="l5"><h2>6. 两块芯片怎么说话：串口<small>约 17 分钟</small></h2>
+<h3>用手电筒聊天</h3>
+<p>夜里你和朋友隔着操场，用手电筒传话：亮是 1，灭是 0。要让对方看得懂，得<strong>事先说好</strong>两件事：</p>
+<ol class="step"><li><strong>一秒闪多少下。</strong> 你快他慢，就全乱了。</li><li><strong>怎么算开始，怎么算说完。</strong></li></ol>
+<p>芯片之间也这样说话，这种方式叫<strong>串口</strong>，英文是 <span class="t">UART</span> 或 <span class="t">USART</span>。</p>
+<h3>一秒传多少位</h3>
+<p>一秒传多少个 1 或 0，叫<strong>波特率</strong>，常见 9600 和 115200。<strong>两边必须一样。</strong></p>
+<p>设置它，就是往一个叫 <span class="t">BRR</span> 的地方填数。填多少？<strong>时钟 ÷ 波特率</strong>。用 <span class="t">CubeMX</span> 时直接写波特率，它替你算。</p>
+<div class="q ask"><p>串口的快慢由什么决定</p><div class="opts"><button>占空比，写在 CCR 里</button><button>引脚的号码</button><button data-ok>波特率，写在 BRR 里</button></div><div class="why" aria-live="polite" data-why="BRR 的中文名就是“波特率寄存器”。"></div></div>
+<h3>一句话长什么样</h3>
+<p>像打电话：</p>
+<div class="tw"><table><thead><tr><th>打电话</th><th>卷子上</th><th>电平</th></tr></thead><tbody><tr><td>“喂”</td><td><strong>起始位</strong></td><td>0</td></tr><tr><td>说正事</td><td><strong>数据位</strong>，通常 8 位</td><td>看内容</td></tr><tr><td>“你听清了吗”</td><td><strong>校验位</strong>，可以不要</td><td>看内容</td></tr><tr><td>“说完了”</td><td><strong>停止位</strong></td><td>1</td></tr></tbody></table></div>
+<p>不说话的时候，线上一直是 1。所以突然变 0，对方就知道要开始了。</p>
+<p>输入一个字母，看它在线上的样子（这里没加校验位）：</p>
+<div class="tool" id="t-frame"><h4>一个字母怎么发出去</h4><div class="row"><label>输入一个字母或数字<input type="text" maxlength="1" value="A" data-k="c"></label></div><div class="wave" data-k="wave"></div><div class="out" aria-live="polite"></div></div>
+<div class="q ask"><p>串口里的起始位是</p><div class="opts"><button>8 位的数据</button><button data-ok>0，表示要开始说了</button><button>1，表示说完了</button></div><div class="why" aria-live="polite" data-why="平时线上是 1，突然变 0，对方才注意得到。"></div></div>
+<h3>两根线，要交叉</h3>
+<p><span class="t">TX</span> 是嘴，<span class="t">RX</span> 是耳朵。<strong>我的嘴对你的耳朵</strong>，所以 <span class="t">TX</span> 接对方的 <span class="t">RX</span>，<span class="t">RX</span> 接对方的 <span class="t">TX</span>。</p>
+<h3>信箱：缓冲区</h3>
+<ul><li><strong>收</strong>：收到的数据先放进信箱（<strong>接收缓冲区</strong>），等 <span class="t">CPU</span> 有空来拿。</li><li><strong>发</strong>：<span class="t">CPU</span> 把数据放进信箱（<strong>发送缓冲区</strong>）就走，硬件自己一位一位寄出去。</li></ul>
+<p>一直不来拿，信箱满着，新来的没处放就丢了，这叫<strong>溢出错误</strong>。</p>
+<div class="q ask"><p>收到的数据先放在哪里</p><div class="opts"><button>时钟树</button><button>USB 接口</button><button data-ok>接收缓冲区</button></div><div class="why" aria-live="polite" data-why="就是信箱，CPU 有空再来取。"></div></div>
+<h3>另外两种说话方式</h3>
+<p>串口靠“事先说好速度”，没人打拍子，所以叫<strong>异步</strong>。另外两种<strong>专门有一根线打拍子</strong>，两边跟着拍子走，叫<strong>同步</strong>。</p>
+<div class="tw"><table><thead><tr><th>名字</th><th>几根线</th><th>打拍子的线</th><th>怎么点名</th></tr></thead><tbody><tr><td><span class="t">UART</span></td><td>2 根</td><td>没有，<strong>异步</strong></td><td>一对一，不用点名</td></tr><tr><td><span class="t">SPI</span></td><td>通常 4 根</td><td>有，<strong>同步</strong></td><td>每块芯片一根专门的线</td></tr><tr><td><span class="t">I²C</span></td><td><strong>2 根</strong></td><td>有，<strong>同步</strong></td><td>叫对方的号码，也就是地址</td></tr></tbody></table></div>
+<p>线多的 <span class="t">SPI</span> 快，线少的 <span class="t">I²C</span> 省脚。</p>
+<div class="q ask"><p>下面哪个是同步通信</p><div class="opts"><button data-ok>SPI</button><button>UART</button><button>红外遥控</button></div><div class="why" aria-live="polite" data-why="SPI 有一根线专门打拍子。"></div></div>
+<div class="q ask"><p><span class="t">I²C</span> 用几根线</p><div class="opts"><button>1 根</button><button data-ok>2 根</button><button>4 根</button></div><div class="why" aria-live="polite" data-why="一根打拍子，一根传数据。"></div></div>
+<label class="done"><input type="checkbox" data-done="l5">这一章学完了<a href="#l6">下一章：几个帮手，和电脑上的软件</a></label></section>
+
+<section class="ch" id="l6"><h2>7. 几个帮手，和电脑上的软件<small>约 17 分钟</small></h2>
+<h3>中断：门铃</h3>
+<p>你在写作业，门铃响了，去开门，回来接着写。芯片也这样：<strong>先停下手里的活，处理完急事，再回去接着干</strong>。这叫<strong>中断</strong>。</p>
+<p>没有门铃的话，你得隔几秒就去门口看一趟，累，还可能错过。</p>
+<ul><li><span class="t">EXTI</span>：装在引脚上的门铃，叫<strong>外部中断</strong>。EXT 想成“外面”。</li><li><span class="t">NVIC</span>：<strong>管门铃的人</strong>。哪个门铃打开、先应哪个，都归它。全名是<strong>嵌套向量中断控制器</strong>。</li></ul>
+<p>优先级的数字<strong>越小越先处理</strong>，像第 1 名排在第 2 名前面。</p>
+<div class="q ask"><p>想打开或关闭某个中断，去哪里设置</p><div class="opts"><button>时钟配置页</button><button>ADC</button><button data-ok>NVIC</button></div><div class="why" aria-live="polite" data-why="和中断有关的，都找 NVIC。改先后顺序也在这里。"></div></div>
+<div class="q ask"><p><span class="t">EXTI</span> 是</p><div class="opts"><button data-ok>外部中断</button><button>外接内存</button><button>扩展电源</button></div><div class="why" aria-live="polite" data-why="EXT 是外面，I 是中断。"></div></div>
+<h3><span class="t">DMA</span>：搬运工</h3>
+<p>有一大堆数据要从这边搬到那边。让 <span class="t">CPU</span> 一个一个搬，它就没空干别的。<span class="t">DMA</span> 是专门的<strong>搬运工</strong>，<strong>搬数据不用 <span class="t">CPU</span> 动手</strong>。</p>
+<div class="q ask"><p><span class="t">DMA</span> 的好处是</p><div class="opts"><button>让灯更亮</button><button data-ok>搬数据不占用 CPU</button><button>让芯片跑得更快</button></div><div class="why" aria-live="polite" data-why="它是搬运工，CPU 可以去干别的。"></div></div>
+<h3><span class="t">ADC</span>：把电压变成数字</h3>
+<p>体温计把冷热变成 37.5 这样的数字。<span class="t">ADC</span> 把<strong>电压变成数字</strong>。</p>
+<p>A 是电压这类连续变化的量，卷子上叫<strong>模拟量</strong>；D 是<strong>数字量</strong>。从左往右念：<strong>A 变 D</strong>。倒过来的 <span class="t">DAC</span> 就是 <strong>D 变 A</strong>。</p>
+<div class="q ask"><p><span class="t">ADC</span> 做的是</p><div class="opts"><button>把数字变成电压</button><button>给芯片供电</button><button data-ok>把模拟电压变成数字</button></div><div class="why" aria-live="polite" data-why="从左往右念，A 变 D。"></div></div>
+<h3>省电：睡觉</h3>
+<ul><li><strong>睡眠</strong>：打个盹，叫一声就醒</li><li><strong>停止</strong>：睡熟了，还记得睡前的事</li><li><strong>待机</strong>：差不多关机，醒来什么都忘了，从头开始</li></ul>
+<p><strong>运行模式</strong>就是醒着干活，不省电。</p>
+<div class="q ask"><p>下面哪个不是省电模式</p><div class="opts"><button>睡眠模式</button><button>待机模式</button><button data-ok>运行模式</button></div><div class="why" aria-live="polite" data-why="运行就是醒着干活。"></div></div>
+<h3>芯片要活着，至少需要什么</h3>
+<ul><li><strong>电源</strong>：吃饭</li><li><strong>复位电路</strong>：重新开始的按钮</li><li><strong>时钟电路</strong>：心跳</li></ul>
+<p>这叫<strong>最小系统</strong>。<span class="t">USB</span> 不在里面，没有它芯片照样跑。</p>
+<div class="q ask"><p>最小系统里不需要的是</p><div class="opts"><button>电源电路</button><button>复位电路</button><button data-ok>USB 电路</button></div><div class="why" aria-live="polite" data-why="没有 USB，芯片也能运行。"></div></div>
+<h3>电脑上的两种软件</h3>
+<p><strong><span class="t">CubeMX</span>：点菜。</strong> 用鼠标点一点，哪只脚干什么、时钟多快，它替你写好开头那部分代码。</p>
+<p><strong><span class="t">Keil</span>：做菜、上菜。</strong> 把代码变成芯片看得懂的东西，叫<strong>编译</strong>；装进芯片，叫<strong>下载</strong>。<span class="t">IAR</span> 和 <span class="t">STM32CubeIDE</span> 也干这个，<span class="t">CubeMX</span> 三种都支持。</p>
+<p>所以：<strong><span class="t">CubeMX</span> 自己不能编译，也不能下载。</strong></p>
+<div class="q ask"><p><span class="t">CubeMX</span> 不能做什么</p><div class="opts"><button data-ok>编译和下载程序</button><button>配置引脚</button><button>配置时钟</button></div><div class="why" aria-live="polite" data-why="它只管点菜，做菜上菜是 Keil 的事。"></div></div>
+<h3><span class="t">CubeMX</span> 里，问什么去哪页</h3>
+<div class="tw"><table><thead><tr><th>题目说到</th><th>去哪里</th></tr></thead><tbody><tr><td>引脚，比如把 <span class="t">PA9</span> 设成串口发送</td><td><strong>引脚图</strong>上点那只脚，再选功能</td></tr><tr><td>频率、时钟</td><td><strong>时钟配置</strong>页</td></tr><tr><td>中断、优先级</td><td><strong><span class="t">NVIC</span></strong></td></tr></tbody></table></div>
+<h3>你自己的代码写在哪</h3>
+<p><span class="t">CubeMX</span> 重新生成一次，会把文件重写一遍。它留了一些格子，写着 <code><span class="t">USER CODE BEGIN</span></code>（开始）和 <code><span class="t">USER CODE END</span></code>（结束）。<strong>写在两行中间，就不会被擦掉。</strong></p>
+<div class="q ask"><p>自己写的代码放在哪里才不会丢</p><div class="opts"><button>HAL 库的文件里</button><button data-ok>BEGIN 和 END 两行中间</button><button>文件里随便哪里</button></div><div class="why" aria-live="polite" data-why="那是 CubeMX 留给你的格子。"></div></div>
+<p>六节课到这里就完了。后面是做题，用的都是这些东西。</p>
+<label class="done"><input type="checkbox" data-done="l6">这一章学完了<a href="#choice">下一章：选择题：20 题怎么想出来</a></label></section>
+
+<section class="ch" id="choice"><h2>8. 选择题：20 题怎么想出来<small>约 30 分钟</small></h2>
+<p>这 20 题你在前面六课差不多都见过了。<strong>不用背 ABCD，按下面的办法想。</strong> 想不起来就点章节回去看一段。</p>
+<h3>办法一：看名字就能选</h3>
+<div class="tw"><table><thead><tr><th>题号</th><th>问什么</th><th>怎么想</th><th>答案</th></tr></thead><tbody><tr><td>3</td><td>哪个是输出模式</td><td>另外三个名字里写着“输入”</td><td><strong>推挽输出</strong></td></tr><tr><td>9</td><td><span class="t">EXTI</span> 是什么</td><td>EXT 是外面，I 是中断</td><td><strong>外部中断／事件控制器</strong></td></tr><tr><td>17</td><td><span class="t">ADC</span> 的作用</td><td>A 变 D，电压变数字</td><td><strong>模数转换</strong></td></tr><tr><td>5</td><td><span class="t">NVIC</span> 全称</td><td>管门铃的人，找带“中断”两个字的</td><td><strong>嵌套向量中断控制器</strong></td></tr><tr><td>1</td><td><span class="t">STM32</span> 的内核</td><td><span class="t">8051</span>、<span class="t">AVR</span>、<span class="t">PIC</span> 是别家的</td><td><strong><span class="t">ARM Cortex-M</span></strong></td></tr></tbody></table></div>
+<h3>办法二：想想它是干什么的</h3>
+<div class="tw"><table><thead><tr><th>题号</th><th>问什么</th><th>怎么想</th><th>答案</th></tr></thead><tbody><tr><td>7</td><td><span class="t">DMA</span> 的作用</td><td>搬运工</td><td><strong>搬数据，不用 <span class="t">CPU</span> 干预</strong></td></tr><tr><td>10</td><td>谁输出 <span class="t">PWM</span></td><td>调光靠数格子，会数数的是它</td><td><strong>定时器</strong></td></tr><tr><td>16</td><td>哪个是同步通信</td><td>有专门打拍子的线</td><td><strong><span class="t">SPI</span></strong></td></tr><tr><td>13</td><td><span class="t">I²C</span> 几根线</td><td>一根打拍子，一根传数据</td><td><strong>2 根</strong></td></tr><tr><td>8</td><td><span class="t">CubeMX</span> 支持哪个软件</td><td>都是做菜的，都能用</td><td><strong>都支持</strong></td></tr></tbody></table></div>
+<h3>办法三：在 <span class="t">CubeMX</span> 里，问什么去哪页</h3>
+<div class="tw"><table><thead><tr><th>题号</th><th>问什么</th><th>怎么想</th><th>答案</th></tr></thead><tbody><tr><td>6</td><td>开串口中断</td><td>说到中断，找管门铃的</td><td><strong><span class="t">NVIC</span> 里勾选</strong></td></tr><tr><td>18</td><td>改中断优先级</td><td>还是中断</td><td><strong><span class="t">NVIC</span> 界面</strong></td></tr><tr><td>14</td><td>把 <span class="t">PA9</span> 设成 <span class="t">USART1_TX</span></td><td>说到引脚，去引脚图</td><td><strong>点 <span class="t">PA9</span>，选复用功能</strong></td></tr><tr><td>20</td><td>自己的代码放哪</td><td>写在格子里才不会被擦</td><td><strong><span class="t">BEGIN</span> 和 <span class="t">END</span> 之间</strong></td></tr></tbody></table></div>
+<p>“复用功能”就是把这只脚借给串口用。</p>
+<h3>办法四：问“不”的，找那个不搭边的</h3>
+<div class="tw"><table><thead><tr><th>题号</th><th>问什么</th><th>怎么想</th><th>答案</th></tr></thead><tbody><tr><td>2</td><td><span class="t">CubeMX</span> <strong>不</strong>包括什么功能</td><td>它只点菜，不做菜</td><td><strong>编译下载</strong></td></tr><tr><td>11</td><td>配 <span class="t">USB</span> <strong>不</strong>需要管什么</td><td>量电压和 <span class="t">USB</span> 没关系</td><td><strong><span class="t">ADC</span> 采样率</strong></td></tr><tr><td>12</td><td>最小系统<strong>不</strong>包括什么</td><td>没它芯片也能活</td><td><strong><span class="t">USB</span> 电路</strong></td></tr><tr><td>19</td><td>哪个<strong>不</strong>是低功耗</td><td>醒着干活，不省电</td><td><strong>运行模式</strong></td></tr></tbody></table></div>
+<div class="box trap"><b>看到“不”字，先用笔圈出来</b><p>这四题很容易选反。</p></div>
+<h3>只有两个数字，要见个面</h3>
+<div class="tw"><table><thead><tr><th>题号</th><th>问什么</th><th>答案</th><th>怎么记住</th></tr></thead><tbody><tr><td>4</td><td>外部晶振 <span class="t">HSE</span> 通常多少</td><td><strong>8<span class="t">MHz</span></strong></td><td>晶振慢</td></tr><tr><td>15</td><td><span class="t">F1</span> 系列主频多少</td><td><strong>72<span class="t">MHz</span></strong></td><td>8 乘 9 等于 72</td></tr></tbody></table></div>
+<p>记住“<strong>八九七十二</strong>”就够了：8 是晶振，72 是芯片跑的速度。</p>
+<h3>真不会的时候怎么猜</h3>
+<ol class="step"><li>有“以上都支持”“以上都是”，又挑不出明显错的，就选它。</li><li>说到中断选 <span class="t">NVIC</span>，说到引脚选引脚图，说到频率选时钟配置。</li><li>空着一定没分，猜一个。</li></ol>
+<p>现在去<a href="#quiz">第 13 章</a>，把主题选成“复习题 20 题”，做一遍试试。</p>
+<label class="done"><input type="checkbox" data-done="choice">这一章学完了<a href="#short">下一章：问答题：先想画面，再写答案</a></label></section>
+
+<section class="ch" id="short"><h2>9. 问答题：先想画面，再写答案<small>约 40 分钟</small></h2>
+<p>每道题分三层：<strong>想</strong>，是前面小课里的例子；<strong>写</strong>，是照着就能写到卷子上的话；<strong>想多拿分</strong>，有时间再看。</p>
+<p>不用一字不差。<strong>想得起那个画面，用自己的话写，再把铜色的词放进去</strong>，就很像标准答案了。</p>
 <h3>复习题里的 7 道</h3>
-<details><summary>1. UART 的波特率怎么设置</summary><div class="in"><p>通过设置串口的<b class="kw">波特率寄存器 BRR</b>。根据<b class="kw">串口时钟频率</b>和<b class="kw">所需波特率</b>算出分频值写进去。用 CubeMX 时，直接在 USART 参数里填波特率，它会自动算。</p>
-<p>加分：写公式 <b class="kw">BRR ＝ 串口时钟 ÷ 波特率</b>（16 倍过采样）。72MHz、115200 时，72000000÷115200＝625。通信双方波特率必须一样。</p></div></details>
-<details><summary>2. UART 的接收和发送缓冲区怎么工作</summary><div class="in"><p><b class="kw">接收</b>：收到的数据先存进<b class="kw">接收缓冲区</b>，等 CPU 来读；读走后才能腾出位置。<br><b class="kw">发送</b>：CPU 把数据写进<b class="kw">发送缓冲区</b>，由 UART <b class="kw">硬件自动</b>一位一位发出去。</p>
-<p>加分：没及时读走，新数据又来了，会发生<b class="kw">溢出错误</b>。可以用中断或 DMA 来收。</p></div></details>
-<details><summary>3. UART 的帧格式</summary><div class="in"><p>依次是：<b class="kw">起始位</b>（1 位，低电平，表示开始）、<b class="kw">数据位</b>（通常 8 位，低位先发）、<b class="kw">校验位</b>（可选，奇校验或偶校验，用来查错）、<b class="kw">停止位</b>（1 或 2 位，高电平，表示结束）。</p>
-<p>加分：画出来。空闲时线是高电平。<code>空闲高 → 起始 0 → D0…D7 → 校验 → 停止 1</code></p></div></details>
-<details><summary>4. 定时器有哪些计数模式</summary><div class="in"><p><b class="kw">向上计数</b>：从 0 数到自动重装值 ARR，溢出，回 0。<br><b class="kw">向下计数</b>：从 ARR 数到 0，溢出，回 ARR。<br><b class="kw">中心对齐</b>：先向上再向下，来回数。</p>
-<p>加分：普通定时用向上计数；中心对齐常用来输出对称的 PWM，比如控制电机。</p></div></details>
-<details><summary>5. 怎么设置定时器的预分频器</summary><div class="in"><p>设置<b class="kw">预分频寄存器 PSC</b> 的值。作用是<b class="kw">降低计数频率</b>，控制计数快慢。</p>
-<p>加分：计数频率 ＝ 定时器时钟 ÷（<b class="kw">PSC＋1</b>）。72MHz 想变成 1MHz，PSC 填 71。</p></div></details>
-<details><summary>6. 捕获／比较通道有什么功能</summary><div class="in"><p>三个：<b class="kw">输入捕获</b>（记下信号边沿到来的时刻，可以测脉宽和频率）、<b class="kw">输出比较</b>（计数到指定值时改变引脚电平）、<b class="kw">输出 PWM</b>。合起来就能<b class="kw">测量时间间隔</b>、<b class="kw">产生波形</b>。</p></div></details>
-<details><summary>7. 怎么设置 PWM 的占空比</summary><div class="in"><p>设置定时器的<b class="kw">捕获／比较寄存器 CCR</b>。CCR 决定一个周期里<b class="kw">高电平的时间</b>。</p>
-<p>加分：占空比 ＝ <b class="kw">CCR ÷（ARR＋1）</b>。ARR＝999，CCR＝250，占空比 25%。代码是 <code>__HAL_TIM_SET_COMPARE(&amp;htim3, TIM_CHANNEL_1, 250);</code></p></div></details>
-<h3>从选择题变过来的问答</h3>
-<p>这些不在复习题的问答里，是我按选择题的考点推的，<strong>时间够再背</strong>。</p>
-<details><summary>HSI、HSE、CSI 有什么区别</summary><div class="in"><p><b class="kw">HSI</b>：高速<b class="kw">内部</b> RC，不用外部电路，精度一般，<b class="kw">上电默认</b>使用。<br><b class="kw">HSE</b>：高速<b class="kw">外部</b>晶振，要外接，<b class="kw">精度高</b>，正式产品、USB、以太网用它。<br><b class="kw">CSI</b>：内部低功耗 RC，<b class="kw">频率低、省电</b>，用于低功耗和唤醒。</p></div></details>
-<details><summary>CubeMX 有什么作用，使用步骤是什么</summary><div class="in"><p>作用：<b class="kw">图形化配置</b>引脚、时钟和外设，<b class="kw">自动生成初始化代码</b>。<br>步骤：选芯片，配引脚，配时钟树，配外设参数和 NVIC，设置工程和 IDE，生成代码，在 USER CODE 段里写自己的代码。</p></div></details>
-<details><summary>什么是中断，NVIC 管什么</summary><div class="in"><p>中断是 CPU 正在执行程序时，<b class="kw">暂停当前工作</b>，去执行<b class="kw">中断服务函数</b>，完成后<b class="kw">返回原处</b>继续。NVIC 管每个中断的<b class="kw">使能</b>和<b class="kw">优先级</b>，支持<b class="kw">嵌套</b>：高的能打断低的。</p>
-<p>加分：优先级分<b class="kw">抢占优先级</b>和<b class="kw">子优先级</b>，<strong>数字越小越优先</strong>。抢占优先级高的才能打断别人。</p></div></details>
-<details><summary>查询方式和中断方式读按键，各有什么优缺点</summary><div class="in"><p><b class="kw">查询</b>：主循环里反复读引脚。简单，但<b class="kw">占 CPU</b>，循环太慢会漏掉。<br><b class="kw">中断</b>（EXTI）：引脚变化时才通知 CPU。<b class="kw">响应快、省 CPU</b>，但程序结构复杂一点，也要处理抖动。</p></div></details>
-<details><summary>DMA 是什么，有什么好处</summary><div class="in"><p>直接内存访问。数据在<b class="kw">外设和内存</b>之间直接传，<b class="kw">不需要 CPU 逐个搬</b>。CPU 可以做别的事，适合串口大量收发、ADC 连续采样。</p></div></details>
-<details><summary>UART、SPI、I²C 比较</summary><div class="in"><p><b class="kw">UART</b>：TX、RX 两根线，<b class="kw">异步</b>，靠约定波特率，适合点对点。<br><b class="kw">SPI</b>：SCK、MOSI、MISO、CS，<b class="kw">同步全双工</b>，速度快，每个从机一根片选。<br><b class="kw">I²C</b>：SCL、SDA 两根线，<b class="kw">同步半双工</b>，用<b class="kw">地址</b>选从机，线少但较慢。</p></div></details>
-<details><summary>推挽输出和开漏输出有什么区别</summary><div class="in"><p><b class="kw">推挽</b>：高低电平都能<b class="kw">主动输出</b>，驱动能力强，点 LED 用它。<br><b class="kw">开漏</b>：只能<b class="kw">主动拉低</b>，高电平要靠<b class="kw">上拉电阻</b>，能多个设备共用一根线，I²C 用它。</p></div></details>
-<details><summary>为什么按键要消抖，怎么消</summary><div class="in"><p>机械触点按下和松开时会<b class="kw">弹跳</b>，几毫秒内电平来回变，一次按键会被当成好几次。<b class="kw">软件消抖</b>：检测到变化后<b class="kw">延时 10～20ms 再读一次</b>，仍然有效才算。<b class="kw">硬件消抖</b>：并联电容，或用触发器。</p></div></details>
-<details><summary>三种低功耗模式的区别</summary><div class="in"><p><b class="kw">睡眠</b>：只停 CPU，外设还在跑，任何中断能唤醒。<br><b class="kw">停止</b>：时钟基本全停，RAM 内容<b class="kw">保留</b>，外部中断能唤醒。<br><b class="kw">待机</b>：最省电，RAM 内容<b class="kw">丢失</b>，唤醒后相当于<b class="kw">复位</b>。</p></div></details>
-<details><summary>STM32 最小系统包括什么</summary><div class="in"><p><b class="kw">电源电路</b>、<b class="kw">复位电路</b>、<b class="kw">时钟电路</b>，再加<b class="kw">启动配置</b>（BOOT 引脚）和<b class="kw">下载调试接口</b>（SWD）。</p></div></details>
-<div class="box trap"><b>一道题都不会也别空着</b><p>写出缩写的中文，再写“作用”和“用在哪”，通常能拿到一部分分。比如 CCR：捕获比较寄存器，作用是决定占空比，用在 PWM 调光、调速。</p></div>
-<label class="done"><input type="checkbox" data-done="short">这一章学完了<a href="#code">下一章：代码注释题：按键控制 LED</a></label></section>
+<details><summary>1. <span class="t">UART</span> 的波特率怎么设置</summary><div class="in"><p><strong>想</strong>：手电筒聊天，先说好一秒闪多少下。<br><strong>写</strong>：设置串口的<b class="kw">波特率寄存器 <span class="t">BRR</span></b>。用<b class="kw">串口时钟频率</b>和<b class="kw">想要的波特率</b>算出一个数填进去。用 <span class="t">CubeMX</span> 时直接填波特率，软件自动算。通信双方的波特率<b class="kw">必须一样</b>。</p>
+<p>想多拿分：写上 <span class="t">BRR</span> ＝ 串口时钟 ÷ 波特率。例如 72000000 ÷ 115200 ＝ 625。</p></div></details>
+<details><summary>2. <span class="t">UART</span> 的接收和发送缓冲区怎么工作</summary><div class="in"><p><strong>想</strong>：两个信箱，一个收，一个寄。<br><strong>写</strong>：接收时，数据先存进<b class="kw">接收缓冲区</b>，等 <span class="t">CPU</span> 来<b class="kw">读取</b>。发送时，<span class="t">CPU</span> 把数据写进<b class="kw">发送缓冲区</b>，由<b class="kw">硬件自动</b>一位一位发出去。</p>
+<p>想多拿分：收到的数据没有及时读走，新数据又来了，会发生<b class="kw">溢出错误</b>。</p></div></details>
+<details><summary>3. <span class="t">UART</span> 的帧格式</summary><div class="in"><p><strong>想</strong>：打电话。“喂”，说正事，“听清了吗”，“说完了”。<br><strong>写</strong>：依次是<b class="kw">起始位</b>（1 位，低电平，表示开始）、<b class="kw">数据位</b>（通常 8 位，要传的内容）、<b class="kw">校验位</b>（可选，用来查错）、<b class="kw">停止位</b>（1 或 2 位，高电平，表示结束）。</p>
+<p>想多拿分：画一条线，平时高，先掉下来一格，后面 8 格数据，再回到高。</p></div></details>
+<details><summary>4. 定时器有哪些计数模式</summary><div class="in"><p><strong>想</strong>：数数的三种方向。<br><strong>写</strong>：<b class="kw">向上计数</b>（从 0 数到设定值，再回 0）、<b class="kw">向下计数</b>（从设定值数到 0，再回设定值）、<b class="kw">中心对齐</b>（先向上再向下，来回数）。</p>
+<p>想多拿分：设定值就是自动重装值 <span class="t">ARR</span>。</p></div></details>
+<details><summary>5. 怎么设置定时器的预分频器</summary><div class="in"><p><strong>想</strong>：鼓点太快，每隔几拍才数一下。<br><strong>写</strong>：设置<b class="kw">预分频寄存器 <span class="t">PSC</span></b> 的值，<b class="kw">降低计数频率</b>，从而控制数得快慢。</p>
+<p>想多拿分：计数频率 ＝ 定时器时钟 ÷（<span class="t">PSC</span>＋1）。72<span class="t">MHz</span> 想变成 1<span class="t">MHz</span>，<span class="t">PSC</span> 填 71。</p></div></details>
+<details><summary>6. 捕获／比较通道有什么功能</summary><div class="in"><p><strong>想</strong>：掐秒表、到点动一下、调光。<br><strong>写</strong>：<b class="kw">输入捕获</b>，记录信号变化的时刻，用来<b class="kw">测量时间</b>；<b class="kw">输出比较</b>，数到设定值时改变引脚电平；<b class="kw">输出 <span class="t">PWM</span></b> 波形。</p></div></details>
+<details><summary>7. 怎么设置 <span class="t">PWM</span> 的占空比</summary><div class="in"><p><strong>想</strong>：一圈 1000 格，决定亮几格。<br><strong>写</strong>：设置定时器的<b class="kw">捕获／比较寄存器 <span class="t">CCR</span></b>。它决定一个周期里<b class="kw">高电平的时间</b>。</p>
+<p>想多拿分：占空比 ＝ <span class="t">CCR</span> ÷（<span class="t">ARR</span>＋1）。<span class="t">ARR</span> 是 999、<span class="t">CCR</span> 是 250 时，250 ÷ 1000 ＝ 25%。</p></div></details>
+<h3>练一下：合上上面，自己选</h3>
+<div class="q ask"><p>题目问“波特率怎么设置”，答案里一定要有哪个词</p><div class="opts"><button>PSC</button><button data-ok>BRR</button><button>CCR</button></div><div class="why" aria-live="polite" data-why="BRR 管波特率。CCR 管占空比，PSC 管数得快慢。"></div></div>
+<div class="q ask"><p>题目问“占空比怎么设置”，答案里一定要有哪个词</p><div class="opts"><button>NVIC</button><button data-ok>CCR</button><button>BRR</button></div><div class="why" aria-live="polite" data-why="亮几格由 CCR 决定。"></div></div>
+<div class="q ask"><p>题目问“预分频器怎么设置”，答案里一定要有哪个词</p><div class="opts"><button data-ok>PSC</button><button>CCR</button><button>SDA</button></div><div class="why" aria-live="polite" data-why="隔几拍数一下，由 PSC 决定。"></div></div>
+<div class="box ok"><b>三个长得像的，这样分</b><p><span class="t">BRR</span> 管<strong>波特率</strong>，B 和“波”的拼音开头一样。<span class="t">CCR</span> 和 <span class="t">PSC</span> 都属于定时器：一圈里<strong>亮几格</strong>是 <span class="t">CCR</span>，<strong>放慢鼓点</strong>是 <span class="t">PSC</span>。</p></div>
+<h3>选看：老师可能换着问的</h3>
+<p>复习题的问答里没有这些，是我按选择题的考点推的。前 7 道有把握了再看。</p>
+<details><summary><span class="t">HSI</span>、<span class="t">HSE</span>、<span class="t">CSI</span> 有什么区别</summary><div class="in"><p><strong>想</strong>：三个鼓手，里面的、外面的、省电的。<br><strong>写</strong>：<span class="t">HSI</span> 是<b class="kw">内部</b>高速时钟，不用外接零件，精度一般；<span class="t">HSE</span> 是<b class="kw">外部</b>晶振，<b class="kw">精度高</b>，正式产品用它；<span class="t">CSI</span> 也在内部，频率低，<b class="kw">省电</b>。</p></div></details>
+<details><summary><span class="t">CubeMX</span> 有什么作用，怎么用</summary><div class="in"><p><strong>想</strong>：点菜。<br><strong>写</strong>：用图形界面<b class="kw">配置引脚、时钟和外设</b>，<b class="kw">自动生成初始化代码</b>。步骤：选芯片，配引脚，配时钟，配外设和中断，生成代码，然后在 <span class="t">Keil</span> 这类软件里写自己的代码、编译、下载。</p></div></details>
+<details><summary>什么是中断，<span class="t">NVIC</span> 管什么</summary><div class="in"><p><strong>想</strong>：写作业时门铃响了。<br><strong>写</strong>：<span class="t">CPU</span> <b class="kw">暂停当前工作</b>，去处理紧急的事，处理完<b class="kw">回到原处继续</b>。<span class="t">NVIC</span> 管中断的<b class="kw">开关</b>和<b class="kw">优先级</b>，数字越小越优先。</p></div></details>
+<details><summary>查询和中断两种方式读按键，有什么不同</summary><div class="in"><p><strong>想</strong>：隔几秒去门口看一趟，和等门铃。<br><strong>写</strong>：查询是反复读引脚，<b class="kw">简单，但占用 <span class="t">CPU</span></b>，可能漏掉。中断是引脚变化时才通知 <span class="t">CPU</span>，<b class="kw">响应快，省 <span class="t">CPU</span></b>，程序稍复杂。</p></div></details>
+<details><summary><span class="t">DMA</span> 是什么，有什么好处</summary><div class="in"><p><strong>想</strong>：搬运工。<br><strong>写</strong>：直接内存访问。数据在<b class="kw">外设和内存</b>之间直接传，<b class="kw">不需要 <span class="t">CPU</span> 参与</b>，<span class="t">CPU</span> 可以做别的事。</p></div></details>
+<details><summary><span class="t">UART</span>、<span class="t">SPI</span>、<span class="t">I²C</span> 有什么不同</summary><div class="in"><p><strong>想</strong>：有没有打拍子的线，几根线，怎么点名。<br><strong>写</strong>：<span class="t">UART</span> 两根线，<b class="kw">异步</b>，双方约定波特率。<span class="t">SPI</span> 通常四根线，<b class="kw">同步</b>，速度快，用片选线选设备。<span class="t">I²C</span> 两根线，<b class="kw">同步</b>，用<b class="kw">地址</b>选设备。</p></div></details>
+<details><summary>推挽输出和开漏输出有什么区别</summary><div class="in"><p><strong>想</strong>：两只手都能用，和只有一只手。<br><strong>写</strong>：推挽输出高低电平都能<b class="kw">主动输出</b>，常用来点灯。开漏输出只能<b class="kw">主动输出低电平</b>，高电平要靠<b class="kw">上拉电阻</b>，常用于 <span class="t">I²C</span>。</p></div></details>
+<details><summary>为什么按键要消抖，怎么消</summary><div class="in"><p><strong>想</strong>：球掉在地上弹几下。<br><strong>写</strong>：金属触点按下时会<b class="kw">抖动</b>，一次按键会被当成好几次。办法是检测到按下后<b class="kw">延时 10～20<span class="t">ms</span>，再读一次</b>确认。</p></div></details>
+<details><summary>三种低功耗模式有什么区别</summary><div class="in"><p><strong>想</strong>：打盹、睡熟、关机。<br><strong>写</strong>：<b class="kw">睡眠</b>，只停 <span class="t">CPU</span>，容易唤醒；<b class="kw">停止</b>，时钟基本都停，内存内容保留；<b class="kw">待机</b>，很省电，内存内容丢失，唤醒后从头开始。</p></div></details>
+<details><summary><span class="t">STM32</span> 最小系统包括什么</summary><div class="in"><p><strong>想</strong>：吃饭、重来的按钮、心跳。<br><strong>写</strong>：<b class="kw">电源电路</b>、<b class="kw">复位电路</b>、<b class="kw">时钟电路</b>，再加启动配置和下载接口。</p></div></details>
+<div class="box trap"><b>不会也别空着</b><p>写它的中文名，再写“作用是什么”，“用在哪里”。比如 <span class="t">CCR</span>：比较寄存器，决定占空比，用来调灯的亮度。这样常常能拿到一部分分。</p></div>
+<label class="done"><input type="checkbox" data-done="short">这一章学完了<a href="#code">下一章：代码大题：用中文写注释</a></label></section>
 
-<section class="ch" id="code"><h2>6. 代码注释题：按键控制 LED<small>约 45 分钟</small></h2>
-<p>复习题的综合题：给一段代码，在每个 <code>// TODO:</code> 后面写中文注释。<strong>这题不用写程序，只要说清每一行在干什么</strong>，是很好拿分的大题。</p>
-<h3>先看懂它在干什么</h3>
-<p>两个按键，两个灯。<strong>按一下 KEY1，LED1 翻转；按一下 KEY2，LED2 翻转。</strong> 按住不放，只翻一次。</p>
-<div class="tw"><table><thead><tr><th>名字</th><th>引脚</th><th>平时</th><th>动作时</th></tr></thead><tbody><tr><td>KEY1</td><td>PA0</td><td>1（松开）</td><td>0（按下）</td></tr><tr><td>KEY2</td><td>PA1</td><td>1（松开）</td><td>0（按下）</td></tr><tr><td>LED1</td><td>PB0</td><td>1（灭）</td><td>0（亮）</td></tr><tr><td>LED2</td><td>PB1</td><td>1（灭）</td><td>0（亮）</td></tr></tbody></table></div>
-<div class="box must"><b>五步，所有按键题都一样</b><p><strong>读电平 → 判断下降沿 → 延时消抖 → 再读确认 → 翻转 LED，</strong> 然后保存这次状态。</p></div>
-<h3>逐行练：先自己说，再点开</h3>
-<details><summary><code>uint8_t key1_prev_state = 1;</code></summary><div class="in"><p><strong>初始化 KEY1 的上一次状态为 1（高电平，松开）。</strong><br>为什么是 1：按键没按时引脚是高电平。填 0 的话，程序会以为一开始就按着。</p></div></details>
-<details><summary><code>HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);</code></summary><div class="in"><p><strong>把 PB0 置高电平，LED1 初始熄灭（假设低电平点亮）。</strong></p></div></details>
-<details><summary><code>uint8_t key1_current = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0);</code></summary><div class="in"><p><strong>读取 KEY1（PA0）当前的电平，存进 key1_current。</strong></p></div></details>
-<details><summary><code>if (key1_current == GPIO_PIN_RESET &amp;&amp; key1_prev_state == GPIO_PIN_SET)</code></summary><div class="in"><p><strong>判断下降沿：现在是低电平，而且上一次是高电平，说明按键刚被按下。</strong><br>为什么要比较上一次：只看“现在是 0”，按住不放时会一直翻转。</p></div></details>
-<details><summary><code>HAL_Delay(20);</code></summary><div class="in"><p><strong>延时 20ms，软件消抖，避开触点抖动。</strong></p></div></details>
-<details><summary><code>if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET)</code></summary><div class="in"><p><strong>再读一次，仍为低电平，确认按键真的按下，排除干扰。</strong></p></div></details>
-<details><summary><code>HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);</code></summary><div class="in"><p><strong>翻转 PB0 的电平，LED1 亮变灭、灭变亮。</strong></p></div></details>
-<details><summary><code>key1_prev_state = key1_current;</code></summary><div class="in"><p><strong>保存本次状态，作为下一次循环的“上一次状态”。</strong></p></div></details>
-<p>KEY2 那半段一模一样，把 KEY1 换成 KEY2、PA0 换成 PA1、LED1 换成 LED2。</p>
-<h3>完整答案，考前读两遍</h3>
-<div class="cd"><div class="hd"><span>按键翻转 LED（按复习题的逻辑整理）</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k">uint8_t</span> key1_prev_state = <span class="n">1</span>;   <span class="c">// KEY1 上一次状态，初值 1 表示松开</span>
-<span class="k">uint8_t</span> key2_prev_state = <span class="n">1</span>;   <span class="c">// KEY2 上一次状态，初值 1 表示松开</span>
+<section class="ch" id="code"><h2>10. 代码大题：用中文写注释<small>约 35 分钟</small></h2>
+<p>题目给一段英文代码，在每个 <code>// <span class="t">TODO</span>:</code> 后面写一句<strong>中文</strong>，说这一行在干什么。<strong>不用你写代码，把英文翻成中文就有分。</strong></p>
+<p>还没看<a href="#l2">第 3 章</a>的话，先去把那个按键玩一遍，再回来。</p>
+<h3>哪只脚接了什么</h3>
+<div class="tw"><table><thead><tr><th>代码里写的</th><th>接的是</th><th>1 表示</th><th>0 表示</th></tr></thead><tbody><tr><td><code><span class="t">GPIOA</span>, <span class="t">GPIO_PIN_0</span></code></td><td>按键 1</td><td>没按</td><td>按下</td></tr><tr><td><code><span class="t">GPIOA</span>, <span class="t">GPIO_PIN_1</span></code></td><td>按键 2</td><td>没按</td><td>按下</td></tr><tr><td><code><span class="t">GPIOB</span>, <span class="t">GPIO_PIN_0</span></code></td><td>灯 1</td><td>灭</td><td>亮</td></tr><tr><td><code><span class="t">GPIOB</span>, <span class="t">GPIO_PIN_1</span></code></td><td>灯 2</td><td>灭</td><td>亮</td></tr></tbody></table></div>
+<div class="box must"><b>每句注释都这样拼</b><p><strong>对谁 ＋ 做什么 ＋ 为了什么</strong><br>例：读按键 1 的电平，看它按下没有。</p></div>
+<h3>一行一行来</h3>
+<p>先自己用中文说一遍，再点开对照。<strong>“写”那句可以直接抄到卷子上。</strong></p>
+<details><summary>第 1 行　<code><span class="t">uint8_t</span> <span class="t">key1_prev_state</span> = 1;</code></summary><div class="in"><p><strong>怎么认</strong>：<span class="t">prev</span> 是“上一次”，后面等于 1，1 是没按。<br><strong>写</strong>：<b class="kw">记录按键 1 上一次的状态，初值 1 表示松开。</b></p></div></details>
+<details><summary>第 2 行　<code><span class="t">HAL_GPIO_WritePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_0</span>, <span class="t">GPIO_PIN_SET</span>);</code></summary><div class="in"><p><strong>怎么认</strong>：<span class="t">Write</span> 是写，B 组 0 号是灯 1，<span class="t">SET</span> 是 1，给 1 灯灭。<br><strong>写</strong>：<b class="kw"><span class="t">PB0</span> 输出高电平，灯 1 开始时熄灭。</b></p></div></details>
+<details><summary>第 3 行　<code><span class="t">uint8_t</span> <span class="t">key1_current</span> = <span class="t">HAL_GPIO_ReadPin</span>(<span class="t">GPIOA</span>, <span class="t">GPIO_PIN_0</span>);</code></summary><div class="in"><p><strong>怎么认</strong>：<span class="t">Read</span> 是读，A 组 0 号是按键 1，<span class="t">current</span> 是“现在”。<br><strong>写</strong>：<b class="kw">读取按键 1 现在的电平。</b></p></div></details>
+<details><summary>第 4 行　<code><span class="t">if</span> (<span class="t">key1_current</span> == <span class="t">GPIO_PIN_RESET</span> &amp;&amp; <span class="t">key1_prev_state</span> == <span class="t">GPIO_PIN_SET</span>)</code></summary><div class="in"><p><strong>怎么认</strong>：如果“现在是 0”而且“上次是 1”，就是刚按下。<br><strong>写</strong>：<b class="kw">判断按键 1 是不是刚按下（检测下降沿）。</b></p></div></details>
+<details><summary>第 5 行　<code><span class="t">HAL_Delay</span>(20);</code></summary><div class="in"><p><strong>怎么认</strong>：<span class="t">Delay</span> 是等，20 毫秒。<br><strong>写</strong>：<b class="kw">延时 20<span class="t">ms</span>，消除按键抖动。</b></p></div></details>
+<details><summary>第 6 行　<code><span class="t">if</span> (<span class="t">HAL_GPIO_ReadPin</span>(<span class="t">GPIOA</span>, <span class="t">GPIO_PIN_0</span>) == <span class="t">GPIO_PIN_RESET</span>)</code></summary><div class="in"><p><strong>怎么认</strong>：又读一次按键 1，问它是不是 0。<br><strong>写</strong>：<b class="kw">再读一次，确认按键 1 真的按下了。</b></p></div></details>
+<details><summary>第 7 行　<code><span class="t">HAL_GPIO_TogglePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_0</span>);</code></summary><div class="in"><p><strong>怎么认</strong>：<span class="t">Toggle</span> 是翻转，B 组 0 号是灯 1。<br><strong>写</strong>：<b class="kw">翻转灯 1 的状态，亮变灭，灭变亮。</b></p></div></details>
+<details><summary>第 8 行　<code><span class="t">key1_prev_state</span> = <span class="t">key1_current</span>;</code></summary><div class="in"><p><strong>怎么认</strong>：一个等号，把“现在”放进“上次”。<br><strong>写</strong>：<b class="kw">保存这次的状态，下次循环用来比较。</b></p></div></details>
+<p>后面还有一半，是按键 2 和灯 2，<strong>一模一样，把 1 改成 2</strong>。</p>
+<h3>换个样子考考你</h3>
+<div class="q ask"><p><code><span class="t">if</span> (<span class="t">key2_current</span> == <span class="t">GPIO_PIN_RESET</span> &amp;&amp; <span class="t">key2_prev_state</span> == <span class="t">GPIO_PIN_SET</span>)</code> 怎么写注释</p><div class="opts"><button data-ok>判断按键 2 是不是刚按下</button><button>让灯 2 亮起来</button><button>等按键 2 松手</button></div><div class="why" aria-live="polite" data-why="两个条件合起来，就是“现在按了，上次没按”。"></div></div>
+<div class="q ask"><p><code><span class="t">HAL_GPIO_WritePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_1</span>, <span class="t">GPIO_PIN_RESET</span>);</code> 怎么写注释</p><div class="opts"><button>读取按键 2</button><button>PB1 输出高电平，灯 2 熄灭</button><button data-ok>PB1 输出低电平，灯 2 点亮</button></div><div class="why" aria-live="polite" data-why="RESET 是 0，这里的灯给 0 就亮。"></div></div>
+<div class="q ask"><p><code><span class="t">HAL_Delay</span>(500);</code> 怎么写注释</p><div class="opts"><button>循环 500 次</button><button data-ok>延时 500 毫秒，也就是半秒</button><button>延时 500 秒</button></div><div class="why" aria-live="polite" data-why="括号里的单位是毫秒，1000 毫秒是 1 秒。"></div></div>
+<h3>连起来看一遍</h3>
+<p>每一行后面的中文就是答案。</p>
+<div class="cd"><div class="hd"><span>按键让灯翻转（按复习题的逻辑整理）</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k"><span class="t">uint8_t</span></span> <span class="t">key1_prev_state</span> = <span class="n">1</span>;   <span class="c">// 按键 1 上一次的状态，1 表示松开</span>
+<span class="k"><span class="t">uint8_t</span></span> <span class="t">key2_prev_state</span> = <span class="n">1</span>;   <span class="c">// 按键 2 上一次的状态，1 表示松开</span>
 
-<span class="k">int</span> main(<span class="k">void</span>)
+<span class="k">int</span> <span class="t">main</span>(<span class="k">void</span>)
 {
     <span class="c">/* 系统初始化省略 */</span>
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);   <span class="c">// LED1 初始熄灭</span>
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_SET);   <span class="c">// LED2 初始熄灭</span>
+    <span class="t">HAL_GPIO_WritePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_0</span>, <span class="t">GPIO_PIN_SET</span>);   <span class="c">// 灯 1 开始时熄灭</span>
+    <span class="t">HAL_GPIO_WritePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_1</span>, <span class="t">GPIO_PIN_SET</span>);   <span class="c">// 灯 2 开始时熄灭</span>
 
-    <span class="k">while</span> (<span class="n">1</span>)
+    <span class="k"><span class="t">while</span></span> (<span class="n">1</span>)   <span class="c">// 一直重复</span>
     {
-        <span class="k">uint8_t</span> key1_current = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0);   <span class="c">// 读 KEY1 当前电平</span>
-        <span class="k">if</span> (key1_current == GPIO_PIN_RESET &amp;&amp; key1_prev_state == GPIO_PIN_SET) {   <span class="c">// 下降沿：刚按下</span>
-            HAL_Delay(<span class="n">20</span>);   <span class="c">// 延时 20ms，消抖</span>
-            <span class="k">if</span> (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET) {   <span class="c">// 再次确认仍按下</span>
-                HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);   <span class="c">// 翻转 LED1</span>
+        <span class="k"><span class="t">uint8_t</span></span> <span class="t">key1_current</span> = <span class="t">HAL_GPIO_ReadPin</span>(<span class="t">GPIOA</span>, <span class="t">GPIO_PIN_0</span>);   <span class="c">// 读按键 1 现在的电平</span>
+        <span class="k"><span class="t">if</span></span> (<span class="t">key1_current</span> == <span class="t">GPIO_PIN_RESET</span> &amp;&amp; <span class="t">key1_prev_state</span> == <span class="t">GPIO_PIN_SET</span>) {   <span class="c">// 按键 1 刚按下</span>
+            <span class="t">HAL_Delay</span>(<span class="n">20</span>);   <span class="c">// 延时 20<span class="t">ms</span>，消抖</span>
+            <span class="k"><span class="t">if</span></span> (<span class="t">HAL_GPIO_ReadPin</span>(<span class="t">GPIOA</span>, <span class="t">GPIO_PIN_0</span>) == <span class="t">GPIO_PIN_RESET</span>) {   <span class="c">// 再读一次，确认按下</span>
+                <span class="t">HAL_GPIO_TogglePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_0</span>);   <span class="c">// 翻转灯 1</span>
             }
         }
-        key1_prev_state = key1_current;   <span class="c">// 保存状态，供下次比较</span>
+        <span class="t">key1_prev_state</span> = <span class="t">key1_current</span>;   <span class="c">// 保存状态，下次比较用</span>
 
-        <span class="k">uint8_t</span> key2_current = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1);   <span class="c">// 读 KEY2 当前电平</span>
-        <span class="k">if</span> (key2_current == GPIO_PIN_RESET &amp;&amp; key2_prev_state == GPIO_PIN_SET) {   <span class="c">// 下降沿：刚按下</span>
-            HAL_Delay(<span class="n">20</span>);   <span class="c">// 延时 20ms，消抖</span>
-            <span class="k">if</span> (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1) == GPIO_PIN_RESET) {   <span class="c">// 再次确认仍按下</span>
-                HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_1);   <span class="c">// 翻转 LED2</span>
+        <span class="k"><span class="t">uint8_t</span></span> <span class="t">key2_current</span> = <span class="t">HAL_GPIO_ReadPin</span>(<span class="t">GPIOA</span>, <span class="t">GPIO_PIN_1</span>);   <span class="c">// 读按键 2 现在的电平</span>
+        <span class="k"><span class="t">if</span></span> (<span class="t">key2_current</span> == <span class="t">GPIO_PIN_RESET</span> &amp;&amp; <span class="t">key2_prev_state</span> == <span class="t">GPIO_PIN_SET</span>) {   <span class="c">// 按键 2 刚按下</span>
+            <span class="t">HAL_Delay</span>(<span class="n">20</span>);   <span class="c">// 延时 20<span class="t">ms</span>，消抖</span>
+            <span class="k"><span class="t">if</span></span> (<span class="t">HAL_GPIO_ReadPin</span>(<span class="t">GPIOA</span>, <span class="t">GPIO_PIN_1</span>) == <span class="t">GPIO_PIN_RESET</span>) {   <span class="c">// 再读一次，确认按下</span>
+                <span class="t">HAL_GPIO_TogglePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_1</span>);   <span class="c">// 翻转灯 2</span>
             }
         }
-        key2_prev_state = key2_current;   <span class="c">// 保存状态，供下次比较</span>
+        <span class="t">key2_prev_state</span> = <span class="t">key2_current</span>;   <span class="c">// 保存状态，下次比较用</span>
     }
 }</pre></div>
-<h3>老师可能追问</h3>
-<details><summary>去掉 <code>key1_prev_state = key1_current;</code> 会怎样</summary><div class="in"><p>上一次状态永远是 1。按住不放时条件一直成立，<strong>LED 大约每 20ms 翻转一次</strong>，看起来半亮，松手后是亮是灭说不准。</p></div></details>
-<details><summary>去掉 <code>HAL_Delay(20)</code> 会怎样</summary><div class="in"><p>触点抖动时电平来回跳，<strong>按一次可能翻转好几次</strong>，灯的状态不可靠。</p></div></details>
-<details><summary>为什么叫边沿检测，不叫电平检测</summary><div class="in"><p>电平检测只看现在是不是 0。边沿检测看<strong>从 1 变 0 的那一刻</strong>，所以每按一次只动作一次。</p></div></details>
-<details><summary>想改成松开时才翻转，改哪里</summary><div class="in"><p>改成检测上升沿：<strong>现在是 1，而且上一次是 0</strong>。确认那句也改成判断 <code>GPIO_PIN_SET</code>。</p></div></details>
-<details><summary>想改成按住才亮、松开就灭</summary><div class="in"><p>不需要边沿检测，直接按电平输出：</p>
-<div class="cd"><div class="hd"><span>按住才亮</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k">if</span> (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET)
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_RESET);   <span class="c">// 按下，亮</span>
-<span class="k">else</span>
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);     <span class="c">// 松开，灭</span></pre></div></div></details>
-<details><summary>PA0、PB0 在 CubeMX 里应该配成什么</summary><div class="in"><p>PA0、PA1：<strong>GPIO_Input，上拉（Pull-up）</strong>。PB0、PB1：<strong>GPIO_Output，推挽输出</strong>，初始电平高。</p></div></details>
-<div class="box ok"><b>遇到没见过的代码，注释这样写</b><ol class="step"><li>看函数名：<code>Read</code> 读，<code>Write</code> 写，<code>Toggle</code> 翻转，<code>Delay</code> 延时，<code>Start</code> 启动，<code>Transmit</code> 发送，<code>Receive</code> 接收。</li><li>看参数：是哪个引脚、哪个外设、什么值。</li><li>写成“<strong>对谁，做什么，为了什么</strong>”。例：“读取 PA0 电平，判断 KEY1 是否按下”。</li></ol></div>
-<label class="done"><input type="checkbox" data-done="code">这一章学完了<a href="#clock">下一章：时钟树：标红位置和 SYSCLK</a></label></section>
+<div class="box ok"><b>碰到没见过的代码</b><p>英文函数名里找动作词，找到就能写：</p>
+<ul><li><strong><span class="t">Read</span></strong> 读，<strong><span class="t">Write</span></strong> 写，<strong><span class="t">Toggle</span></strong> 翻转，<strong><span class="t">Delay</span></strong> 延时</li><li><strong><span class="t">Start</span></strong> 启动，<strong><span class="t">Stop</span></strong> 停止，<strong><span class="t">Init</span></strong> 初始化（准备工作）</li><li><strong><span class="t">Transmit</span></strong> 发送，<strong><span class="t">Receive</span></strong> 接收，<strong><span class="t">Get</span></strong> 取，<strong><span class="t">Set</span></strong> 设置</li></ul></div>
+<h3>选看：老师可能追问</h3>
+<details><summary>去掉“保存这次的状态”那行会怎样</summary><div class="in"><p>“上次”永远是没按。所以按住不放时，芯片每看一次都以为是刚按下，<strong>灯会反复变</strong>。第 3 章的小工具勾上选项，就能看到这个效果。</p></div></details>
+<details><summary>去掉延时 20<span class="t">ms</span> 会怎样</summary><div class="in"><p>按键弹的那几下，会被当成好几次按键，<strong>按一次灯可能变好几次</strong>。</p></div></details>
+<details><summary>想改成松手时灯才变，改哪里</summary><div class="in"><p>反过来：<strong>现在是 1，上次是 0</strong>。后面确认那句也改成问是不是 1。从 0 变 1 叫<strong>上升沿</strong>。</p></div></details>
+<details><summary>想改成按住才亮，松开就灭</summary><div class="in"><p>不用记“上次”，直接看现在：</p>
+<div class="cd"><div class="hd"><span>按住才亮</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k"><span class="t">if</span></span> (<span class="t">HAL_GPIO_ReadPin</span>(<span class="t">GPIOA</span>, <span class="t">GPIO_PIN_0</span>) == <span class="t">GPIO_PIN_RESET</span>)
+    <span class="t">HAL_GPIO_WritePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_0</span>, <span class="t">GPIO_PIN_RESET</span>);   <span class="c">// 按下，亮</span>
+<span class="k"><span class="t">else</span></span>
+    <span class="t">HAL_GPIO_WritePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_0</span>, <span class="t">GPIO_PIN_SET</span>);     <span class="c">// 松开，灭</span></pre></div></div></details>
+<details><summary>这几只脚在 <span class="t">CubeMX</span> 里设成什么</summary><div class="in"><p>按键的脚：<strong>输入，上拉</strong>。灯的脚：<strong>推挽输出</strong>，开始时给高电平。</p></div></details>
+<label class="done"><input type="checkbox" data-done="code">这一章学完了<a href="#clock">下一章：时钟图：标红的地方是什么意思</a></label></section>
 
-<section class="ch" id="clock"><h2>7. 时钟树：标红位置和 SYSCLK<small>约 45 分钟</small></h2>
-<p>复习题原话是“理解图中的标红位置的意义，掌握 SYSCLK 的配置方法”。<strong>会认 7 个位置，会算一个公式，这题就拿下了。</strong></p>
-<h3>图里的 7 个标红位置</h3>
-<p>这是照复习题的图重画的，数字一样。从左往右，就是时钟走的路。</p>
-<figure><div class="fw"><svg class="cir" viewBox="0 0 860 400" role="img" aria-label="时钟树：HSE 25MHz 经 DIVM1 除 5、DIVN1 乘 80、DIVP1 除 4，得到 SYSCLK 100MHz"><text x="20" y="40" text-anchor="start" class="sm">HSI RC</text><rect class="part" x="20" y="47" width="96" height="34" rx="3"/><text x="68" y="69" text-anchor="middle" class="nm">64 MHz</text><circle class="mk" cx="128" cy="46" r="10"/><text x="128" y="51" text-anchor="middle" class="mkt">2</text><text x="20" y="98" text-anchor="start" class="sm">CSI RC</text><rect class="part" x="20" y="105" width="96" height="34" rx="3"/><text x="68" y="127" text-anchor="middle" class="nm">4 MHz</text><circle class="mk" cx="128" cy="104" r="10"/><text x="128" y="109" text-anchor="middle" class="mkt">3</text><text x="20" y="156" text-anchor="start" class="sm">Input frequency</text><text x="144" y="166" text-anchor="start" class="sm">HSE</text><rect class="part" x="20" y="163" width="96" height="34" rx="3"/><text id="ck-hse" x="68" y="185" text-anchor="middle" class="nm">25 MHz</text><circle class="mk" cx="128" cy="162" r="10"/><text x="128" y="167" text-anchor="middle" class="mkt">1</text><polyline class="w" points="116,64 670,64"/><polyline class="w" points="116,122 500,122 500,100 670,100"/><polyline class="w" points="116,180 530,180 530,136 670,136"/><circle class="dot" cx="206" cy="64" r="3.5"/><polyline class="w" points="206,64 206,276 232,276"/><circle class="dot" cx="186" cy="122" r="3.5"/><polyline class="w" points="186,122 186,306 232,306"/><circle class="dot" cx="166" cy="180" r="3.5"/><polyline class="w" points="166,180 166,336 232,336"/><path class="chip" d="M232 248L276 270V342L232 364z"/><circle class="rad" data-mux="hsi" cx="244" cy="276" r="5"/><circle class="rad" data-mux="csi" cx="244" cy="306" r="5"/><circle class="rad on" data-mux="hse" cx="244" cy="336" r="5"/><text x="254" y="384" text-anchor="middle" class="sm">PLL Source Mux</text><circle class="mk" cx="224" cy="356" r="10"/><text x="224" y="361" text-anchor="middle" class="mkt">4</text><polyline class="w" points="276,306 312,306"/><rect class="part" x="312" y="289" width="60" height="34" rx="3"/><text id="ck-m" x="342" y="311" text-anchor="middle" class="nm">/5</text><text x="342" y="283" text-anchor="middle" class="sm">DIVM1</text><circle class="mk" cx="380" cy="284" r="10"/><text x="380" y="289" text-anchor="middle" class="mkt">5</text><rect class="pll" x="421" y="236" width="217" height="150" rx="4"/><text x="430" y="254" text-anchor="start" class="sm">PLL1</text><polyline class="w" points="372,306 430,306"/><text id="ck-in" x="397" y="328" text-anchor="middle" class="sm">5 MHz</text><rect class="part" x="430" y="289" width="62" height="34" rx="3"/><text id="ck-n" x="461" y="311" text-anchor="middle" class="nm">×80</text><text x="461" y="283" text-anchor="middle" class="sm">DIVN1</text><circle class="mk" cx="500" cy="284" r="10"/><text x="500" y="289" text-anchor="middle" class="mkt">6</text><polyline class="w" points="492,306 556,306"/><text id="ck-vco" x="523" y="328" text-anchor="middle" class="sm">400</text><rect class="part" x="556" y="289" width="58" height="34" rx="3"/><text id="ck-p" x="585" y="311" text-anchor="middle" class="nm">/4</text><text x="585" y="283" text-anchor="middle" class="sm">DIVP1</text><circle class="mk" cx="622" cy="284" r="10"/><text x="622" y="289" text-anchor="middle" class="mkt">7</text><circle class="dot" cx="544" cy="306" r="3.5"/><polyline class="w" points="544,306 544,364 556,364"/><rect class="part" x="556" y="347" width="58" height="34" rx="3"/><text x="585" y="369" text-anchor="middle" class="nm">/2</text><text x="500" y="369" text-anchor="middle" class="sm">DIVQ1</text><polyline class="w" points="614,364 660,364"/><text id="ck-q" x="666" y="369" text-anchor="start" class="sm">200 给外设</text><polyline class="w" points="614,306 652,306 652,172 670,172"/><text id="ck-pll" x="660" y="262" text-anchor="start" class="sm">PLLCLK 100 MHz</text><path class="chip" d="M670 40L716 62V174L670 196z"/><circle class="rad" data-mux="s-hsi" cx="683" cy="64" r="5"/><circle class="rad" data-mux="s-csi" cx="683" cy="100" r="5"/><circle class="rad" data-mux="s-hse" cx="683" cy="136" r="5"/><circle class="rad on" data-mux="s-pll" cx="683" cy="172" r="5"/><text x="694" y="26" text-anchor="middle" class="sm">System Clock Mux</text><polyline class="w" points="716,118 746,118"/><rect class="part" x="746" y="101" width="100" height="34" rx="3"/><text id="ck-sys" x="796" y="123" text-anchor="middle" class="nm">100 MHz</text><text x="796" y="95" text-anchor="middle" class="sm">SYSCLK</text></svg></div><figcaption>红圈 ① 到 ⑦ 对应复习题里标红的 7 处。下面的计算器改数字，这张图会跟着变。</figcaption></figure>
-<div class="tw"><table><thead><tr><th>位置</th><th>图上写着</th><th>意思</th></tr></thead><tbody><tr><td>①</td><td>Input frequency <strong>25</strong></td><td>外部晶振 <strong>HSE</strong> 的频率，要和板子上的晶振一致。可填 4～48MHz</td></tr><tr><td>②</td><td>HSI RC <strong>64</strong></td><td>高速内部时钟，64MHz，芯片自带</td></tr><tr><td>③</td><td>CSI RC <strong>4</strong></td><td>低功耗内部时钟，4MHz，芯片自带</td></tr><tr><td>④</td><td>PLL Source Mux 选 <strong>HSE</strong></td><td>选谁当 PLL 的输入。圆点在 HSE，就用外部晶振</td></tr><tr><td>⑤</td><td>DIVM1 <strong>/5</strong></td><td>进 PLL 前先<strong>分频</strong>：25÷5＝5MHz</td></tr><tr><td>⑥</td><td>DIVN1 <strong>×80</strong></td><td>PLL <strong>倍频</strong>：5×80＝400MHz</td></tr><tr><td>⑦</td><td>DIVP1 <strong>/4</strong></td><td>倍频后再<strong>分频</strong>，得到 PLLCLK：400÷4＝100MHz</td></tr></tbody></table></div>
-<p>右上角的 <strong>System Clock Mux</strong> 选 <strong>PLLCLK</strong>，所以 SYSCLK＝100MHz。选别的就直接用那个时钟，不经过 PLL。</p>
-<div class="box must"><b>一个公式</b><p><strong>SYSCLK ＝ 时钟源 ÷ DIVM × DIVN ÷ DIVP</strong><br>口诀：<strong>先除 M，再乘 N，后除 P。</strong></p></div>
-<h3>复习题的两张图，算给你看</h3>
-<p><strong>图一，100MHz</strong>：25 ÷ 5 ＝ 5，5 × 80 ＝ 400，400 ÷ 4 ＝ <strong>100MHz</strong></p>
-<p><strong>图二，150MHz</strong>：25 ÷ 5 ＝ 5，5 × 60 ＝ 300，300 ÷ 2 ＝ <strong>150MHz</strong></p>
-<p><strong>F103 的经典配置</strong>：HSE 8MHz，PLL ×9，8 × 9 ＝ <strong>72MHz</strong>。F1 的图简单，只有一个倍频。</p>
-<h3>反过来考：给目标频率，填空</h3>
-<p><strong>DIVN ＝ SYSCLK × DIVP ÷（时钟源 ÷ DIVM）</strong></p>
-<p>例：HSE 25MHz，DIVM＝5，DIVP＝2，要 <strong>200MHz</strong>，DIVN 填多少？</p>
-<ol class="step"><li>进 PLL 的频率：25 ÷ 5 ＝ 5MHz</li><li>倍频后要达到：200 × 2 ＝ 400MHz</li><li>DIVN ＝ 400 ÷ 5 ＝ <strong>80</strong></li><li>验算：25 ÷ 5 × 80 ÷ 2 ＝ 200，对</li></ol>
-<div class="tool" id="t-clk"><h4>时钟树计算器：换数字练，上面的图同步变</h4><div class="row"><label>PLL 的时钟源<select data-k="src"><option value="hse">HSE 外部晶振</option><option value="hsi">HSI 64MHz</option><option value="csi">CSI 4MHz</option></select></label><label>HSE 频率（MHz）<input type="number" data-k="hse" value="25" min="4" max="48"></label><label>DIVM<input type="number" data-k="m" value="5" min="1" max="63"></label><label>DIVN<input type="number" data-k="n" value="80" min="4" max="512"></label><label>DIVP<input type="number" data-k="p" value="4" min="1" max="128"></label></div><div class="row" style="margin-top:12px"><label>想要的 SYSCLK（MHz）<input type="number" data-k="want" value="150" min="1"></label><button class="btn" data-k="solve">反推 DIVN</button><button class="btn" data-k="fig1">图一</button><button class="btn" data-k="fig2">图二</button></div><div class="out" aria-live="polite"></div></div>
-<h3>简答：在 CubeMX 里怎么配 SYSCLK</h3>
-<ol class="step"><li>在 <strong>RCC</strong> 里把 HSE 设成 <strong>Crystal/Ceramic Resonator</strong>（外部晶振）</li><li>打开 <strong>Clock Configuration</strong> 页，填 <strong>Input frequency</strong>，和板子晶振一致</li><li><strong>PLL Source Mux</strong> 选 <strong>HSE</strong></li><li>设 <strong>DIVM、DIVN、DIVP</strong>；或者直接在 <strong>HCLK</strong> 框里填目标频率回车，让 CubeMX <strong>自动算</strong></li><li><strong>System Clock Mux</strong> 选 <strong>PLLCLK</strong></li><li>看 SYSCLK 数值对不对，有没有<strong>标红报错</strong>，再生成代码</li></ol>
-<div class="box trap"><b>别漏第 1 步</b><p>RCC 里没开 HSE，时钟页的 HSE 是灰的，选不了。</p></div>
-<h3>代码里怎么知道现在的频率</h3>
-<div class="cd"><div class="hd"><span>读取系统主频</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k">uint32_t</span> sysclk = SystemCoreClock;   <span class="c">// 当前系统主频，单位 Hz</span>
-SystemCoreClockUpdate();             <span class="c">// 改过时钟后，刷新这个变量</span></pre></div>
-<p>也可以用 <code>HAL_RCC_GetSysClockFreq()</code>。72MHz 时读到的是 <code>72000000</code>。</p>
-<h3>会被追问的</h3>
-<details><summary>为什么要用 PLL，不直接用晶振</summary><div class="in"><p>晶振频率低，比如 25MHz。<strong>PLL 能倍频</strong>，把它变成 100MHz 以上，CPU 才跑得快，同时保留晶振的精度。</p></div></details>
-<details><summary>为什么要先分频再倍频</summary><div class="in"><p>PLL 对输入频率有范围要求，先用 DIVM 降到合适的值；分成 5MHz 这样的整数，也方便倍频出想要的频率。</p></div></details>
-<details><summary>Enable CSS 是什么</summary><div class="in"><p><strong>时钟安全系统</strong>。HSE 坏了会自动切换到内部时钟，并产生中断，程序不会死掉。</p></div></details>
-<details><summary>DIVQ1、DIVR1 是干什么的</summary><div class="in"><p>PLL 的另外两路输出，给别的外设用。图里 400÷2＝200MHz，<strong>不影响 SYSCLK</strong>，是干扰项。</p></div></details>
-<details><summary>SYSCLK 和 HCLK 是什么关系</summary><div class="in"><p>SYSCLK 再经过 <strong>AHB 预分频器</strong>得到 HCLK。HCLK 给总线、内存和外设用。F103 常见配置是不分频，两者都是 72MHz。</p></div></details>
-<details><summary>什么时候用 HSI，什么时候用 HSE</summary><div class="in"><p>没有外部晶振、对精度要求不高时用 HSI。要求稳定、用 USB 或以太网、正式产品用 HSE。</p></div></details>
-<label class="done"><input type="checkbox" data-done="clock">这一章学完了<a href="#calc">下一章：计算题：定时、PWM、波特率</a></label></section>
+<section class="ch" id="clock"><h2>11. 时钟图：标红的地方是什么意思<small>约 35 分钟</small></h2>
+<p>复习题给了一张全是英文的图，要你说出<strong>标红位置的意思</strong>，再说<strong>系统时钟怎么配</strong>。图看着吓人，只要跟着线从左走到右。</p>
+<h3>从左往右走一遍</h3>
+<figure><div class="fw"><svg class="cir" viewBox="0 0 860 412" role="img" aria-label="时钟树：HSE 25MHz 经 DIVM1 除 5、DIVN1 乘 80、DIVP1 除 4，得到 SYSCLK 100MHz"><text x="20" y="40" text-anchor="start" class="sm">HSI 内部</text><rect class="part" x="20" y="47" width="96" height="34" rx="3"/><text x="68" y="69" text-anchor="middle" class="nm">64 MHz</text><circle class="mk" cx="128" cy="46" r="10"/><text x="128" y="51" text-anchor="middle" class="mkt">2</text><text x="20" y="98" text-anchor="start" class="sm">CSI 省电</text><rect class="part" x="20" y="105" width="96" height="34" rx="3"/><text x="68" y="127" text-anchor="middle" class="nm">4 MHz</text><circle class="mk" cx="128" cy="104" r="10"/><text x="128" y="109" text-anchor="middle" class="mkt">3</text><text x="20" y="156" text-anchor="start" class="sm">Input frequency</text><text x="144" y="166" text-anchor="start" class="sm">HSE</text><rect class="part" x="20" y="163" width="96" height="34" rx="3"/><text id="ck-hse" x="68" y="185" text-anchor="middle" class="nm">25 MHz</text><circle class="mk" cx="128" cy="162" r="10"/><text x="128" y="167" text-anchor="middle" class="mkt">1</text><polyline class="w" points="116,64 670,64"/><polyline class="w" points="116,122 500,122 500,100 670,100"/><polyline class="w" points="116,180 530,180 530,136 670,136"/><circle class="dot" cx="206" cy="64" r="3.5"/><polyline class="w" points="206,64 206,276 232,276"/><circle class="dot" cx="186" cy="122" r="3.5"/><polyline class="w" points="186,122 186,306 232,306"/><circle class="dot" cx="166" cy="180" r="3.5"/><polyline class="w" points="166,180 166,336 232,336"/><path class="chip" d="M232 248L276 270V342L232 364z"/><circle class="rad" data-mux="hsi" cx="244" cy="276" r="5"/><circle class="rad" data-mux="csi" cx="244" cy="306" r="5"/><circle class="rad on" data-mux="hse" cx="244" cy="336" r="5"/><text x="254" y="384" text-anchor="middle" class="sm">PLL Source Mux</text><text x="254" y="402" text-anchor="middle" class="sm">选谁进变速箱</text><circle class="mk" cx="224" cy="356" r="10"/><text x="224" y="361" text-anchor="middle" class="mkt">4</text><polyline class="w" points="276,306 312,306"/><rect class="part" x="312" y="289" width="60" height="34" rx="3"/><text id="ck-m" x="342" y="311" text-anchor="middle" class="nm">/5</text><text x="342" y="283" text-anchor="middle" class="sm">DIVM1</text><circle class="mk" cx="380" cy="284" r="10"/><text x="380" y="289" text-anchor="middle" class="mkt">5</text><text x="342" y="338" text-anchor="middle" class="nm">先除</text><rect class="pll" x="421" y="236" width="217" height="150" rx="4"/><text x="430" y="254" text-anchor="start" class="sm">PLL1 变速箱</text><polyline class="w" points="372,306 430,306"/><text id="ck-in" x="397" y="328" text-anchor="middle" class="sm">5 MHz</text><rect class="part" x="430" y="289" width="62" height="34" rx="3"/><text id="ck-n" x="461" y="311" text-anchor="middle" class="nm">×80</text><text x="461" y="283" text-anchor="middle" class="sm">DIVN1</text><circle class="mk" cx="500" cy="284" r="10"/><text x="500" y="289" text-anchor="middle" class="mkt">6</text><text x="461" y="338" text-anchor="middle" class="nm">再乘</text><polyline class="w" points="492,306 556,306"/><text id="ck-vco" x="523" y="328" text-anchor="middle" class="sm">400</text><rect class="part" x="556" y="289" width="58" height="34" rx="3"/><text id="ck-p" x="585" y="311" text-anchor="middle" class="nm">/4</text><text x="585" y="283" text-anchor="middle" class="sm">DIVP1</text><circle class="mk" cx="622" cy="284" r="10"/><text x="622" y="289" text-anchor="middle" class="mkt">7</text><text x="585" y="338" text-anchor="middle" class="nm">再除</text><circle class="dot" cx="544" cy="306" r="3.5"/><polyline class="w" points="544,306 544,364 556,364"/><rect class="part" x="556" y="347" width="58" height="34" rx="3"/><text x="585" y="369" text-anchor="middle" class="nm">/2</text><text x="500" y="369" text-anchor="middle" class="sm">DIVQ1</text><polyline class="w" points="614,364 660,364"/><text id="ck-q" x="666" y="369" text-anchor="start" class="sm">200 给外设</text><polyline class="w" points="614,306 652,306 652,172 670,172"/><text id="ck-pll" x="660" y="262" text-anchor="start" class="sm">PLLCLK 100 MHz</text><path class="chip" d="M670 40L716 62V174L670 196z"/><circle class="rad" data-mux="s-hsi" cx="683" cy="64" r="5"/><circle class="rad" data-mux="s-csi" cx="683" cy="100" r="5"/><circle class="rad" data-mux="s-hse" cx="683" cy="136" r="5"/><circle class="rad on" data-mux="s-pll" cx="683" cy="172" r="5"/><text x="694" y="14" text-anchor="middle" class="sm">选芯片用谁</text><text x="694" y="30" text-anchor="middle" class="sm">System Clock Mux</text><polyline class="w" points="716,118 746,118"/><rect class="part" x="746" y="101" width="100" height="34" rx="3"/><text id="ck-sys" x="796" y="123" text-anchor="middle" class="nm">100 MHz</text><text x="796" y="95" text-anchor="middle" class="sm">SYSCLK 系统时钟</text></svg></div><figcaption>我照复习题重画的，数字一样。红圈 1 到 7 是题目标红的 7 处，我在旁边加了中文。</figcaption></figure>
+<p>跟着红圈走：</p>
+<ol class="step"><li>外面的晶振是 <strong>25<span class="t">MHz</span></strong>，这就是 <span class="t">HSE</span>。题目图上写在 <span class="t">Input frequency</span> 下面。</li><li>芯片自带的快鼓手 <span class="t">HSI</span>，<strong>64<span class="t">MHz</span></strong>。这次没用它。</li><li>芯片自带的省电鼓手 <span class="t">CSI</span>，<strong>4<span class="t">MHz</span></strong>。这次也没用它。</li><li>左边的旋钮，小圆点在 <span class="t">HSE</span> 上，表示<strong>让外部晶振进变速箱</strong>。</li><li><span class="t">DIVM1</span>，写着 /5：<strong>先除以 5</strong>，得到 5<span class="t">MHz</span>。</li><li><span class="t">DIVN1</span>，写着 ×80：<strong>再乘 80</strong>，得到 400<span class="t">MHz</span>。</li><li><span class="t">DIVP1</span>，写着 /4：<strong>再除以 4</strong>，得到 <strong>100<span class="t">MHz</span></strong>。</li></ol>
+<p>右边的旋钮选了 <span class="t">PLLCLK</span>，就是用变速箱出来的 100<span class="t">MHz</span>。所以<strong>系统时钟 <span class="t">SYSCLK</span> 是 100<span class="t">MHz</span></strong>。</p>
+<h3>卷子上这样写</h3>
+<div class="tw"><table><thead><tr><th>位置</th><th>写到卷子上</th></tr></thead><tbody><tr><td>1</td><td>外部高速晶振 <span class="t">HSE</span> 的频率，25<span class="t">MHz</span>，要和板子上的晶振一致</td></tr><tr><td>2</td><td>内部高速时钟 <span class="t">HSI</span>，64<span class="t">MHz</span></td></tr><tr><td>3</td><td>内部低功耗时钟 <span class="t">CSI</span>，4<span class="t">MHz</span></td></tr><tr><td>4</td><td>选择 <span class="t">PLL</span> 的输入时钟，这里选 <span class="t">HSE</span></td></tr><tr><td>5</td><td><span class="t">PLL</span> 输入分频，除以 5</td></tr><tr><td>6</td><td><span class="t">PLL</span> 倍频，乘以 80</td></tr><tr><td>7</td><td><span class="t">PLL</span> 输出分频，除以 4</td></tr></tbody></table></div>
+<p>卷子上把“除”叫<strong>分频</strong>，把“乘”叫<strong>倍频</strong>，就这两个新词。</p>
+<div class="q ask"><p>图上 <span class="t">DIVN1</span> 写着 ×80，卷子上怎么说</p><div class="opts"><button>PLL 分频，除以 80</button><button>晶振是 80MHz</button><button data-ok>PLL 倍频，乘以 80</button></div><div class="why" aria-live="polite" data-why="符号是 ×，乘就是倍频。"></div></div>
+<div class="q ask"><p>图上左边那个旋钮是干什么的</p><div class="opts"><button>设置串口速度</button><button>打开中断</button><button data-ok>选哪个时钟进 PLL</button></div><div class="why" aria-live="polite" data-why="几个里选一个，这里选的是外部晶振。"></div></div>
+<h3>复习题的两张图</h3>
+<p><strong>图一</strong>：25 ÷ 5 ＝ 5，5 × 80 ＝ 400，400 ÷ 4 ＝ <strong>100<span class="t">MHz</span></strong></p>
+<p><strong>图二</strong>：25 ÷ 5 ＝ 5，5 × 60 ＝ 300，300 ÷ 2 ＝ <strong>150<span class="t">MHz</span></strong></p>
+<p>合成一行写，就是题目要的公式：</p>
+<div class="box must"><b>除、乘、除</b><p><strong>系统时钟 ＝ 晶振 ÷ <span class="t">DIVM</span> × <span class="t">DIVN</span> ÷ <span class="t">DIVP</span></strong></p></div>
+<p>自己换数字玩，上面的图会跟着变：</p>
+<div class="tool" id="t-clk"><h4>时钟计算器</h4><div class="row"><label>谁进变速箱<select data-k="src"><option value="hse">HSE 外部晶振</option><option value="hsi">HSI 内部 64MHz</option><option value="csi">CSI 内部 4MHz</option></select></label><label>外部晶振（MHz）<input type="number" data-k="hse" value="25" min="4" max="48"></label><label>先除 DIVM<input type="number" data-k="m" value="5" min="1" max="63"></label><label>再乘 DIVN<input type="number" data-k="n" value="80" min="4" max="512"></label><label>再除 DIVP<input type="number" data-k="p" value="4" min="1" max="128"></label></div><div class="row" style="margin-top:12px"><label>想要的系统时钟（MHz）<input type="number" data-k="want" value="150" min="1"></label><button class="btn" data-k="solve">反推该乘多少</button><button class="btn" data-k="fig1">图一</button><button class="btn" data-k="fig2">图二</button></div><div class="out" aria-live="polite"></div></div>
+<h3>倒过来问：想要 200<span class="t">MHz</span>，该乘多少</h3>
+<p>晶振 25，先除 5，后面除 2，想要 <strong>200<span class="t">MHz</span></strong>，中间乘几？<strong>从右往左倒着走</strong>：</p>
+<ol class="step"><li>后面要除 2，所以除之前是 200 × 2 ＝ 400</li><li>前面进来的是 25 ÷ 5 ＝ 5</li><li>5 乘几等于 400？400 ÷ 5 ＝ <strong>80</strong></li></ol>
+<h3>简答：系统时钟怎么配置</h3>
+<p><strong>想</strong>：打开外部鼓手，告诉软件它多快，拨左边旋钮，填三个数，拨右边旋钮。<br><strong>写</strong>：</p>
+<ol class="step"><li>在 <span class="t">RCC</span> 里打开外部晶振 <span class="t">HSE</span></li><li>到时钟配置页，填晶振的频率</li><li><span class="t">PLL</span> 的来源选 <span class="t">HSE</span></li><li>设置分频和倍频：先除，再乘，再除</li><li>系统时钟来源选 <span class="t">PLLCLK</span></li><li>看 <span class="t">SYSCLK</span> 是不是想要的数，有没有标红报错</li></ol>
+<p>也可以直接填目标频率，让 <span class="t">CubeMX</span> 自动算。</p>
+<div class="q ask"><p>右边的旋钮如果改选 <span class="t">HSI</span>（64<span class="t">MHz</span>），系统时钟是多少</p><div class="opts"><button>100MHz</button><button>400MHz</button><button data-ok>64MHz</button></div><div class="why" aria-live="polite" data-why="没选变速箱，中间那几个数就都用不上了，直接就是 64。"></div></div>
+<h3>选看：老师可能追问</h3>
+<details><summary>为什么要用 <span class="t">PLL</span>，不直接用晶振</summary><div class="in"><p>晶振慢，比如 25<span class="t">MHz</span>。<strong><span class="t">PLL</span> 能倍频</strong>，变成 100<span class="t">MHz</span> 以上，芯片才跑得快，而且还保持晶振的准。</p></div></details>
+<details><summary>为什么先除再乘</summary><div class="in"><p>变速箱对进来的频率有要求，太快不行，所以先除小一点。</p></div></details>
+<details><summary>图里的 <span class="t">DIVQ1</span>、<span class="t">DIVR1</span> 是什么</summary><div class="in"><p>变速箱的另外两个出口，给别的部件用。<strong>算系统时钟时不用管</strong>，它们是用来干扰你的。</p></div></details>
+<details><summary><span class="t">Enable CSS</span> 是什么</summary><div class="in"><p><strong>时钟安全系统</strong>。外部晶振坏了，自动换成内部时钟，程序不会死掉。</p></div></details>
+<details><summary><span class="t">SYSCLK</span> 和 <span class="t">HCLK</span> 是什么关系</summary><div class="in"><p><span class="t">HCLK</span> 是从 <span class="t">SYSCLK</span> 再分出来的，给 <span class="t">CPU</span>、内存用。不再分频时，两个一样大。</p></div></details>
+<details><summary>程序里怎么知道现在多快</summary><div class="in"><div class="cd"><div class="hd"><span>读取系统主频</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k"><span class="t">uint32_t</span></span> sysclk = <span class="t">SystemCoreClock</span>;   <span class="c">// 现在一秒跳多少下</span>
+<span class="t">SystemCoreClockUpdate</span>();             <span class="c">// 改过时钟后，刷新这个数</span></pre></div>
+<p>72<span class="t">MHz</span> 时读到的是 72000000。</p></div></details>
+<label class="done"><input type="checkbox" data-done="clock">这一章学完了<a href="#calc">下一章：计算题：不背公式，按步骤想</a></label></section>
 
-<section class="ch" id="calc"><h2>8. 计算题：定时、PWM、波特率<small>约 35 分钟</small></h2>
-<p>复习题只问了“怎么设置”，<strong>改成给数字让你算，也是同一个知识点</strong>。每类背一个公式，按步骤写。</p>
-<h3>定时器：多久溢出一次</h3>
-<div class="box must"><b>公式</b><p><strong>溢出时间 ＝（PSC＋1）×（ARR＋1）÷ 定时器时钟</strong></p></div>
-<p>两个都要加 1，因为是从 0 开始数的。</p>
-<p><strong>例 1</strong>：定时器时钟 72MHz，PSC＝7199，ARR＝9999，多久中断一次？</p>
-<ol class="step"><li>计数频率：72MHz ÷ 7200 ＝ 10kHz，每 0.1ms 数一下</li><li>数 10000 下溢出：10000 × 0.1ms ＝ <strong>1 秒</strong></li></ol>
-<p><strong>例 2</strong>：72MHz，要定时 <strong>1ms</strong>，PSC、ARR 填多少？</p>
-<ol class="step"><li>先让计数频率凑成 1MHz：PSC ＝ 72 − 1 ＝ <strong>71</strong>，这时 1μs 数一下</li><li>1ms ＝ 1000μs，ARR ＝ 1000 − 1 ＝ <strong>999</strong></li></ol>
-<p>答案不唯一，算出来对就行。两个值都不能超过 65535。</p>
-<h3>PWM：频率和占空比</h3>
-<div class="box must"><b>公式</b><p><strong>PWM 频率 ＝ 定时器时钟 ÷（PSC＋1）÷（ARR＋1）</strong><br><strong>占空比 ＝ CCR ÷（ARR＋1）</strong></p></div>
-<p><strong>例 3</strong>：72MHz，PSC＝71，ARR＝999，CCR＝300。</p>
-<ol class="step"><li>频率：72MHz ÷ 72 ÷ 1000 ＝ <strong>1kHz</strong></li><li>占空比：300 ÷ 1000 ＝ <strong>30%</strong></li></ol>
-<p><strong>例 4</strong>：同样的 PSC、ARR，要占空比 75%：CCR ＝ 1000 × 75% ＝ <strong>750</strong>。</p>
-<p>一句话：<strong>频率看 PSC 和 ARR，亮度快慢看 CCR。</strong></p>
-<div class="tool" id="t-tim"><h4>定时和 PWM 计算器</h4><div class="row"><label>定时器时钟（MHz）<input type="number" data-k="f" value="72" min="1"></label><label>PSC<input type="number" data-k="psc" value="71" min="0" max="65535"></label><label>ARR<input type="number" data-k="arr" value="999" min="0" max="65535"></label><label>CCR<input type="number" data-k="ccr" value="300" min="0" max="65535"></label></div><div class="out" aria-live="polite"></div></div>
-<h3>串口：BRR 和一帧时间</h3>
-<div class="box must"><b>公式</b><p><strong>BRR ＝ 串口时钟 ÷ 波特率</strong>（16 倍过采样）<br><strong>1 位的时间 ＝ 1 ÷ 波特率</strong></p></div>
-<p><strong>例 5</strong>：串口时钟 72MHz，波特率 9600：BRR ＝ 72000000 ÷ 9600 ＝ <strong>7500</strong>。</p>
-<p><strong>例 6</strong>：115200 时，BRR ＝ <strong>625</strong>。</p>
-<p><strong>例 7</strong>：9600，8 位数据、无校验、1 位停止，一秒能发多少字节？一帧 1＋8＋1 ＝ 10 位，9600 ÷ 10 ＝ <strong>960 字节</strong>。</p>
+<section class="ch" id="calc"><h2>12. 计算题：不背公式，按步骤想<small>约 25 分钟</small></h2>
+<p>复习题只问了“怎么设置”，没给数字。<strong>万一改成给数字让你算，用的是同一件事。</strong> 每一类我都先带你想，公式放在后面，写卷子时用。</p>
+<h3>定时：多久响一次</h3>
+<p><strong>题</strong>：时钟 72<span class="t">MHz</span>，<span class="t">PSC</span> 是 7199，<span class="t">ARR</span> 是 9999，多久响一次？</p>
+<ol class="step"><li><span class="t">PSC</span> 是 7199，从 0 数起，所以<strong>每 7200 个鼓点数一下</strong></li><li>一秒 72000000 个鼓点，一秒能数：72000000 ÷ 7200 ＝ 10000 下</li><li><span class="t">ARR</span> 是 9999，从 0 数起，所以<strong>数 10000 下响一次</strong></li><li>一秒正好数 10000 下，所以<strong>1 秒响一次</strong></li></ol>
+<div class="box must"><b>写卷子时的公式</b><p><strong>时间 ＝（<span class="t">PSC</span>＋1）×（<span class="t">ARR</span>＋1）÷ 时钟</strong><br>加 1 是因为从 0 开始数。</p></div>
+<p><strong>倒过来问</strong>：时钟 72<span class="t">MHz</span>，想要 1 毫秒响一次，填多少？</p>
+<ol class="step"><li>先让它一秒数 100 万下：每 72 拍数一下，<strong><span class="t">PSC</span> 填 71</strong></li><li>1 毫秒是千分之一秒，1000000 ÷ 1000 ＝ 1000 下，<strong><span class="t">ARR</span> 填 999</strong></li></ol>
+<p>这道题记住“<strong>每 72 拍数一下，一秒 100 万下</strong>”，别的时间都能推出来：20 毫秒就数 20000 下，<span class="t">ARR</span> 填 19999。</p>
+<div class="q ask"><p>还是每 72 拍数一下，想要 2 毫秒响一次，<span class="t">ARR</span> 填</p><div class="opts"><button>2000</button><button>2</button><button data-ok>1999</button></div><div class="why" aria-live="polite" data-why="1 毫秒数 1000 下，2 毫秒数 2000 下，再少 1。"></div></div>
+<h3>调光：占空比</h3>
+<p><strong>题</strong>：<span class="t">ARR</span> 是 999，<span class="t">CCR</span> 是 300，占空比多少？</p>
+<ol class="step"><li><span class="t">ARR</span> 是 999，所以一圈 1000 格</li><li>亮 300 格</li><li>300 ÷ 1000 ＝ <strong>30%</strong></li></ol>
+<p><strong>倒过来</strong>：想要 75%，1000 × 75% ＝ 750，<strong><span class="t">CCR</span> 填 750</strong>。</p>
+<div class="box must"><b>写卷子时的公式</b><p><strong>占空比 ＝ <span class="t">CCR</span> ÷（<span class="t">ARR</span>＋1）</strong></p></div>
+<p>如果还问 <strong><span class="t">PWM</span> 频率</strong>，就是问一秒转几圈：一秒数 100 万下，一圈 1000 下，1000000 ÷ 1000 ＝ 1000 圈，也就是 <strong>1<span class="t">kHz</span></strong>。</p>
+<div class="tool" id="t-tim"><h4>定时和调光计算器</h4><div class="row"><label>时钟（MHz）<input type="number" data-k="f" value="72" min="1"></label><label>PSC 几拍数一下<input type="number" data-k="psc" value="71" min="0" max="65535"></label><label>ARR 数到几<input type="number" data-k="arr" value="999" min="0" max="65535"></label><label>CCR 亮几格<input type="number" data-k="ccr" value="300" min="0" max="65535"></label></div><div class="out" aria-live="polite"></div></div>
+<h3>串口：<span class="t">BRR</span> 填多少</h3>
+<p><strong>题</strong>：串口时钟 72<span class="t">MHz</span>，波特率 9600，<span class="t">BRR</span> 填多少？</p>
+<p>一秒 72000000 个鼓点，要传 9600 位，<strong>每位占几个鼓点</strong>？72000000 ÷ 9600 ＝ <strong>7500</strong>。</p>
+<p>换成 115200：72000000 ÷ 115200 ＝ <strong>625</strong>。</p>
+<p><strong>一秒能传多少个字节</strong>：一个字节要“喂”1 位、正事 8 位、“说完了”1 位，共 10 位。9600 ÷ 10 ＝ <strong>960 个</strong>。</p>
 <div class="tool" id="t-brr"><h4>波特率计算器</h4><div class="row"><label>串口时钟（MHz）<input type="number" data-k="f" value="72" min="1"></label><label>波特率<select data-k="b"><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option selected>115200</option></select></label></div><div class="out" aria-live="polite"></div></div>
-<h3>ADC：读数变电压</h3>
-<p><strong>电压 ＝ 读数 ÷ 4095 × 3.3V</strong>（12 位 ADC，参考电压 3.3V）</p>
-<p><strong>例 8</strong>：读到 2048，电压 ＝ 2048 ÷ 4095 × 3.3 ≈ <strong>1.65V</strong>。</p>
-<div class="box trap"><b>忘了加 1 怎么办</b><p>PSC 和 ARR 忘加 1，结果会差一点点。检查方法：<strong>填 71 就是 72 分频，填 999 就是数 1000 下</strong>，凑成整数才对。</p></div>
-<label class="done"><input type="checkbox" data-done="calc">这一章学完了<a href="#hal">下一章：HAL 常用代码：认得就行</a></label></section>
+<h3>选看：<span class="t">ADC</span> 读数变回电压</h3>
+<p><span class="t">ADC</span> 把 0 到 3.3V 分成 4095 份。读到 2048，差不多是一半，所以电压约 <strong>1.65V</strong>。</p>
+<p>写卷子：电压 ＝ 读数 ÷ 4095 × 3.3V。</p>
+<div class="box trap"><b>总忘记加 1 怎么办</b><p>看着数字<strong>凑整</strong>：71 凑成 72，999 凑成 1000，9999 凑成 10000。凑完是整数，就对了。</p></div>
+<label class="done"><input type="checkbox" data-done="calc">这一章学完了<a href="#quiz">下一章：刷题自测</a></label></section>
 
-<section class="ch" id="hal"><h2>9. HAL 常用代码：认得就行<small>约 30 分钟</small></h2>
-<p>注释题可能换成别的外设。下面每段都很短，<strong>看懂每行在干什么</strong>，能默写带星号的更好。初始化由 CubeMX 生成，这里不写。</p>
-<h3>★ LED 闪烁</h3>
-<div class="cd"><div class="hd"><span>每 500ms 翻转一次</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k">while</span> (<span class="n">1</span>)
-{
-    HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);   <span class="c">// 翻转 PB0，LED 亮灭切换</span>
-    HAL_Delay(<span class="n">500</span>);                          <span class="c">// 延时 500ms</span>
-}</pre></div>
-<h3>★ 外部中断按键</h3>
-<div class="cd"><div class="hd"><span>按键触发 EXTI，翻转 LED</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k">void</span> HAL_GPIO_EXTI_Callback(<span class="k">uint16_t</span> GPIO_Pin)   <span class="c">// 外部中断回调函数</span>
-{
-    <span class="k">if</span> (GPIO_Pin == GPIO_PIN_0)                  <span class="c">// 判断是不是 PA0 触发的</span>
-    {
-        HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);   <span class="c">// 翻转 LED1</span>
-    }
-}</pre></div>
-<p>CubeMX 里：PA0 选 <strong>GPIO_EXTI0</strong>，下降沿触发，上拉；再到 <strong>NVIC</strong> 勾选 EXTI 中断。</p>
-<h3>★ 定时器中断</h3>
-<div class="cd"><div class="hd"><span>每次溢出翻转 LED</span><span><button class="btn" data-copy>复制</button></span></div><pre>HAL_TIM_Base_Start_IT(&amp;htim2);   <span class="c">// 放在 main 里：启动 TIM2，并打开更新中断</span>
-
-<span class="k">void</span> HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)   <span class="c">// 定时器溢出回调函数</span>
-{
-    <span class="k">if</span> (htim-&gt;Instance == TIM2)                  <span class="c">// 确认是 TIM2</span>
-    {
-        HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);   <span class="c">// 翻转 LED</span>
-    }
-}</pre></div>
-<h3>★ PWM 呼吸灯</h3>
-<div class="cd"><div class="hd"><span>占空比慢慢变大，再慢慢变小</span><span><button class="btn" data-copy>复制</button></span></div><pre>HAL_TIM_PWM_Start(&amp;htim3, TIM_CHANNEL_1);   <span class="c">// 启动 TIM3 通道 1 的 PWM 输出</span>
-<span class="k">while</span> (<span class="n">1</span>)
-{
-    <span class="k">for</span> (<span class="k">uint16_t</span> i = <span class="n">0</span>; i &lt; <span class="n">1000</span>; i++) {                  <span class="c">// CCR 从 0 加到 999</span>
-        __HAL_TIM_SET_COMPARE(&amp;htim3, TIM_CHANNEL_1, i);   <span class="c">// 改 CCR，占空比变大</span>
-        HAL_Delay(<span class="n">1</span>);                                      <span class="c">// 停 1ms，让变化看得见</span>
-    }
-    <span class="k">for</span> (<span class="k">uint16_t</span> i = <span class="n">1000</span>; i &gt; <span class="n">0</span>; i--) {                  <span class="c">// CCR 从 1000 减到 1</span>
-        __HAL_TIM_SET_COMPARE(&amp;htim3, TIM_CHANNEL_1, i);   <span class="c">// 占空比变小</span>
-        HAL_Delay(<span class="n">1</span>);
-    }
-}</pre></div>
-<h3>串口发送</h3>
-<div class="cd"><div class="hd"><span>发送一句话</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k">uint8_t</span> msg[] = "Hello\r\n";                              <span class="c">// 要发送的数据</span>
-HAL_UART_Transmit(&amp;huart1, msg, <span class="k">sizeof</span>(msg) - <span class="n">1</span>, <span class="n">100</span>);    <span class="c">// 从 USART1 发出，最多等 100ms</span></pre></div>
-<p><code>sizeof(msg) - 1</code> 去掉字符串末尾看不见的 0。</p>
-<h3>串口中断接收，收到什么发回什么</h3>
-<div class="cd"><div class="hd"><span>串口回显</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k">uint8_t</span> rx;                               <span class="c">// 存放收到的 1 个字节</span>
-HAL_UART_Receive_IT(&amp;huart1, &amp;rx, <span class="n">1</span>);     <span class="c">// 放在 main 里：开启中断接收，收 1 个字节</span>
-
-<span class="k">void</span> HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)   <span class="c">// 接收完成回调函数</span>
-{
-    <span class="k">if</span> (huart-&gt;Instance == USART1)                <span class="c">// 确认是 USART1</span>
-    {
-        HAL_UART_Transmit(&amp;huart1, &amp;rx, <span class="n">1</span>, <span class="n">100</span>);  <span class="c">// 把收到的字节发回去</span>
-        HAL_UART_Receive_IT(&amp;huart1, &amp;rx, <span class="n">1</span>);     <span class="c">// 重新开启接收，否则只能收一次</span>
-    }
-}</pre></div>
-<h3>ADC 读电压</h3>
-<div class="cd"><div class="hd"><span>采样一次</span><span><button class="btn" data-copy>复制</button></span></div><pre>HAL_ADC_Start(&amp;hadc1);                        <span class="c">// 启动 ADC 转换</span>
-HAL_ADC_PollForConversion(&amp;hadc1, <span class="n">10</span>);        <span class="c">// 等转换完成，最多等 10ms</span>
-<span class="k">uint32_t</span> value = HAL_ADC_GetValue(&amp;hadc1);    <span class="c">// 读取转换结果，0～4095</span>
-<span class="k">float</span> volt = value * <span class="n">3</span>.3f / <span class="n">4095</span>;             <span class="c">// 换算成电压</span></pre></div>
-<div class="box must"><b>名字规律</b><p><code>_IT</code> 结尾：用<strong>中断</strong>。<code>_DMA</code> 结尾：用 <strong>DMA</strong>。<code>Callback</code>：<strong>事情做完后自动调用</strong>的函数。<code>htim</code>、<code>huart</code>、<code>hadc</code> 开头的 h 是<strong>句柄</strong>，代表那个外设。</p></div>
-<label class="done"><input type="checkbox" data-done="hal">这一章学完了<a href="#quiz">下一章：刷题自测</a></label></section>
-
-<section class="ch" id="quiz"><h2>10. 刷题自测<small>约 40 分钟</small></h2>
-<p>先做“复习题 20 题”，<strong>做到全对</strong>，再换其他主题。答错的自动进错题本，下次还在。选项顺序每次都会打乱。</p>
+<section class="ch" id="quiz"><h2>13. 刷题自测<small>约 40 分钟</small></h2>
+<p>先把主题选成“复习题 20 题”。<strong>做错很正常</strong>，选完马上告诉你为什么，错的会自动记进错题本。题目里的英文，点一下就有中文。</p>
 <div class="tool"><div class="row"><label>主题<select id="q-topic"><option value="">全部主题</option></select></label><label>范围<select id="q-mode"><option value="all">全部题目</option><option value="new">只做没做过的</option><option value="wrong">只做错题</option></select></label><button class="btn" id="q-shuffle">换一批顺序</button><button class="btn" id="q-clear">清空记录</button></div><div class="out" id="q-stat" aria-live="polite"></div></div>
 <div id="q-list"></div>
 <div class="qbar"><button class="btn main" id="q-more">再来 10 题</button></div>
 <noscript><p>刷题需要打开浏览器的 JavaScript。</p></noscript>
 <label class="done"><input type="checkbox" data-done="quiz">这一章学完了<a href="#mock">下一章：模拟卷</a></label></section>
 
-<section class="ch" id="mock"><h2>11. 模拟卷<small>约 60 分钟</small></h2>
-<p>照复习题的四种题型<strong>我自己出的</strong>，数字和问法都换过，<strong>不是真题</strong>，分值也是我定的。计时 60 分钟，写在纸上，再点开答案打分。</p>
+<section class="ch" id="mock"><h2>14. 模拟卷<small>约 60 分钟</small></h2>
+<p>照复习题的四种题型<strong>我自己出的</strong>，数字和问法都换过，<strong>不是真题</strong>，分值也是我定的。写在纸上，再点开答案。英文看不懂可以点，考场上点不了，所以点过的词回头多看一眼。</p>
 <h3>一、选择题（每题 2 分，共 20 分）</h3>
-<ol class="step"><li>Cortex-M 内核属于哪家的架构？A. Intel　B. ARM　C. Microchip　D. Atmel</li><li>下面哪个<strong>不是</strong> CubeMX 的功能？A. 配时钟树　B. 配引脚　C. 生成初始化代码　D. 把程序烧进芯片</li><li>驱动 LED，引脚一般配成？A. 模拟输入　B. 浮空输入　C. 推挽输出　D. 复用开漏</li><li>引脚电平变化触发中断，用的是？A. EXTI　B. DMA　C. ADC　D. PWM</li><li>改中断优先级在 CubeMX 的哪里？A. GPIO　B. NVIC　C. Clock Configuration　D. DMA</li><li>用两根线、靠地址区分设备的总线是？A. SPI　B. UART　C. I²C　D. CAN</li><li>把电压变成数字的外设是？A. DAC　B. ADC　C. TIM　D. NVIC</li><li>决定 PWM 占空比的寄存器是？A. BRR　B. PSC　C. CCR　D. ODR</li><li>唤醒后程序从头开始执行的低功耗模式是？A. 睡眠　B. 停止　C. 待机　D. 运行</li><li>芯片上电后默认使用的时钟是？A. HSE　B. HSI　C. LSE　D. PLL</li></ol>
+<ol class="step"><li><span class="t">Cortex-M</span> 内核属于哪家的架构？A. <span class="t">Intel</span>　B. <span class="t">ARM</span>　C. <span class="t">Microchip</span>　D. <span class="t">Atmel</span></li><li>下面哪个<strong>不是</strong> <span class="t">CubeMX</span> 的功能？A. 配时钟树　B. 配引脚　C. 生成初始化代码　D. 把程序烧进芯片</li><li>驱动 <span class="t">LED</span>，引脚一般配成？A. 模拟输入　B. 浮空输入　C. 推挽输出　D. 复用开漏</li><li>引脚电平变化触发中断，用的是？A. <span class="t">EXTI</span>　B. <span class="t">DMA</span>　C. <span class="t">ADC</span>　D. <span class="t">PWM</span></li><li>改中断优先级在 <span class="t">CubeMX</span> 的哪里？A. <span class="t">GPIO</span>　B. <span class="t">NVIC</span>　C. <span class="t">Clock Configuration</span>　D. <span class="t">DMA</span></li><li>用两根线、靠地址区分设备的总线是？A. <span class="t">SPI</span>　B. <span class="t">UART</span>　C. <span class="t">I²C</span>　D. <span class="t">CAN</span></li><li>把电压变成数字的外设是？A. <span class="t">DAC</span>　B. <span class="t">ADC</span>　C. <span class="t">TIM</span>　D. <span class="t">NVIC</span></li><li>决定 <span class="t">PWM</span> 占空比的寄存器是？A. <span class="t">BRR</span>　B. <span class="t">PSC</span>　C. <span class="t">CCR</span>　D. <span class="t">ODR</span></li><li>唤醒后程序从头开始执行的低功耗模式是？A. 睡眠　B. 停止　C. 待机　D. 运行</li><li>芯片上电后默认使用的时钟是？A. <span class="t">HSE</span>　B. <span class="t">HSI</span>　C. <span class="t">LSE</span>　D. <span class="t">PLL</span></li></ol>
 <h3>二、问答题（每题 8 分，共 32 分）</h3>
-<ol class="step"><li>写出 UART 一帧数据的组成，说明各部分的作用。</li><li>定时器有哪三种计数模式？PSC 和 ARR 各起什么作用？</li><li>怎样改变 PWM 的占空比？ARR＝999 时，要 40% 的占空比，CCR 填多少？</li><li>HSI 和 HSE 有什么区别，各用在什么场合？</li></ol>
+<ol class="step"><li>写出 <span class="t">UART</span> 一帧数据的组成，说明各部分的作用。</li><li>定时器有哪三种计数模式？<span class="t">PSC</span> 和 <span class="t">ARR</span> 各起什么作用？</li><li>怎样改变 <span class="t">PWM</span> 的占空比？<span class="t">ARR</span>＝999 时，要 40% 的占空比，<span class="t">CCR</span> 填多少？</li><li><span class="t">HSI</span> 和 <span class="t">HSE</span> 有什么区别，各用在什么场合？</li></ol>
 <h3>三、代码注释题（每空 3 分，共 24 分）</h3>
-<p>KEY 接 PA2，按下为低电平；LED 接 PB5，低电平点亮。在每个 TODO 后写注释。</p>
-<div class="cd"><div class="hd"><span>第三题</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k">uint8_t</span> prev = <span class="n">1</span>;                                           <span class="c">// TODO 1</span>
-<span class="k">while</span> (<span class="n">1</span>)
+<p><span class="t">KEY</span> 接 <span class="t">PA2</span>，按下为低电平；<span class="t">LED</span> 接 <span class="t">PB5</span>，低电平点亮。在每个 <span class="t">TODO</span> 后写注释。</p>
+<div class="cd"><div class="hd"><span>第三题</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k"><span class="t">uint8_t</span></span> <span class="t">prev</span> = <span class="n">1</span>;                                           <span class="c">// <span class="t">TODO</span> 1</span>
+<span class="k"><span class="t">while</span></span> (<span class="n">1</span>)
 {
-    <span class="k">uint8_t</span> now = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_2);      <span class="c">// TODO 2</span>
-    <span class="k">if</span> (now == GPIO_PIN_SET &amp;&amp; prev == GPIO_PIN_RESET)      <span class="c">// TODO 3</span>
+    <span class="k"><span class="t">uint8_t</span></span> now = <span class="t">HAL_GPIO_ReadPin</span>(<span class="t">GPIOA</span>, <span class="t">GPIO_PIN_2</span>);      <span class="c">// <span class="t">TODO</span> 2</span>
+    <span class="k"><span class="t">if</span></span> (now == <span class="t">GPIO_PIN_SET</span> &amp;&amp; <span class="t">prev</span> == <span class="t">GPIO_PIN_RESET</span>)      <span class="c">// <span class="t">TODO</span> 3</span>
     {
-        HAL_Delay(<span class="n">20</span>);                                      <span class="c">// TODO 4</span>
-        <span class="k">if</span> (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_2) == GPIO_PIN_SET)   <span class="c">// TODO 5</span>
+        <span class="t">HAL_Delay</span>(<span class="n">20</span>);                                      <span class="c">// <span class="t">TODO</span> 4</span>
+        <span class="k"><span class="t">if</span></span> (<span class="t">HAL_GPIO_ReadPin</span>(<span class="t">GPIOA</span>, <span class="t">GPIO_PIN_2</span>) == <span class="t">GPIO_PIN_SET</span>)   <span class="c">// <span class="t">TODO</span> 5</span>
         {
-            HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_5);          <span class="c">// TODO 6</span>
+            <span class="t">HAL_GPIO_TogglePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_5</span>);          <span class="c">// <span class="t">TODO</span> 6</span>
         }
     }
-    prev = now;                                             <span class="c">// TODO 7</span>
+    <span class="t">prev</span> = now;                                             <span class="c">// <span class="t">TODO</span> 7</span>
 }</pre></div>
-<p>第 8 空：这段程序是在按键<strong>按下时</strong>还是<strong>松开时</strong>翻转 LED？为什么？</p>
+<p>第 8 空：这段程序是在按键<strong>按下时</strong>还是<strong>松开时</strong>翻转 <span class="t">LED</span>？为什么？</p>
 <h3>四、时钟题（共 24 分）</h3>
-<p>时钟图里：Input frequency＝25，PLL Source Mux 选 HSE，DIVM1＝/5，DIVN1＝×96，DIVP1＝/4，System Clock Mux 选 PLLCLK。</p>
-<ol class="step"><li>写出 SYSCLK 的计算过程和结果。（8 分）</li><li>其他不变，要让 SYSCLK 变成 60MHz，DIVP1 改成多少？（4 分）</li><li>DIVM1＝/5、DIVP1＝/2，要得到 160MHz，DIVN1 填多少？（6 分）</li><li>如果 System Clock Mux 改选 HSI（64MHz，不分频），SYSCLK 是多少？为什么？（6 分）</li></ol>
+<p>时钟图里：<span class="t">Input frequency</span>＝25，<span class="t">PLL Source Mux</span> 选 <span class="t">HSE</span>，<span class="t">DIVM1</span>＝/5，<span class="t">DIVN1</span>＝×96，<span class="t">DIVP1</span>＝/4，<span class="t">System Clock Mux</span> 选 <span class="t">PLLCLK</span>。</p>
+<ol class="step"><li>写出 <span class="t">SYSCLK</span> 的计算过程和结果。（8 分）</li><li>其他不变，要让 <span class="t">SYSCLK</span> 变成 60<span class="t">MHz</span>，<span class="t">DIVP1</span> 改成多少？（4 分）</li><li><span class="t">DIVM1</span>＝/5、<span class="t">DIVP1</span>＝/2，要得到 160<span class="t">MHz</span>，<span class="t">DIVN1</span> 填多少？（6 分）</li><li>如果 <span class="t">System Clock Mux</span> 改选 <span class="t">HSI</span>（64<span class="t">MHz</span>，不分频），<span class="t">SYSCLK</span> 是多少？为什么？（6 分）</li></ol>
 <h3>答案</h3>
-<details><summary>点开看答案和给分点</summary><div class="in"><p><strong>一</strong>：1 B，2 D，3 C，4 A，5 B，6 C，7 B，8 C，9 C，10 B。</p>
+<details><summary>点开看答案和给分点</summary><div class="in"><p><strong>一</strong></p>
+<ol class="step"><li>B，内核是 <span class="t">ARM</span> 设计的。</li><li>D，<span class="t">CubeMX</span> 只点菜，不做菜，烧进芯片靠别的软件。</li><li>C，点灯是往外送，选带“输出”的，推挽两只手都有力。</li><li>A，装在引脚上的门铃。</li><li>B，管门铃的人。</li><li>C，两根线、靠地址点名。</li><li>B，A 变 D，电压变数字。</li><li>C，一圈里亮几格。</li><li>C，关机那一种，醒来从头开始。</li><li>B，芯片自带的鼓手先上场，外面的要等你去打开。</li></ol>
 <p><strong>二</strong></p>
-<ol class="step"><li>起始位（低，表示开始）、数据位（常 8 位，要传的内容）、校验位（可选，查错）、停止位（高，1 或 2 位，表示结束）。每部分 2 分。</li><li>向上、向下、中心对齐，每个 1 分。PSC 分频，降低计数频率，2 分。ARR 决定数到多少溢出，也就是周期，3 分。</li><li>改 CCR 的值，4 分。CCR＝1000×40%＝<strong>400</strong>，4 分。</li><li>HSI 是内部 RC，不用外部电路，精度一般，3 分；HSE 要外接晶振，精度高，3 分。HSI 用于简单、低成本场合，HSE 用于正式产品和 USB 等，2 分。</li></ol>
+<ol class="step"><li>起始位（低，表示开始）、数据位（常 8 位，要传的内容）、校验位（可选，查错）、停止位（高，1 或 2 位，表示结束）。每部分 2 分。</li><li>向上、向下、中心对齐，每个 1 分。<span class="t">PSC</span> 分频，降低计数频率，2 分。<span class="t">ARR</span> 决定数到多少重新开始，也就是一圈有多长，3 分。</li><li>改 <span class="t">CCR</span> 的值，4 分。<span class="t">CCR</span>＝1000×40%＝<strong>400</strong>，4 分。</li><li><span class="t">HSI</span> 在芯片内部，不用外接零件，精度一般，3 分；<span class="t">HSE</span> 要外接晶振，精度高，3 分。<span class="t">HSI</span> 用于简单、低成本场合，<span class="t">HSE</span> 用于正式产品和 <span class="t">USB</span> 等，2 分。</li></ol>
 <p><strong>三</strong></p>
-<ol class="step"><li>上一次按键状态，初值 1 表示松开。</li><li>读取 PA2 当前电平。</li><li>检测上升沿：现在高、上次低，说明按键刚松开。</li><li>延时 20ms 消抖。</li><li>再次确认按键确实已松开。</li><li>翻转 PB5，LED 亮灭切换。</li><li>保存本次状态，供下次循环比较。</li><li><strong>松开时</strong>。因为判断的是从 0 变 1 的上升沿，而按键按下是 0、松开是 1。</li></ol>
+<ol class="step"><li>上一次按键状态，初值 1 表示松开。</li><li>读取 <span class="t">PA2</span> 当前电平。</li><li>检测上升沿：现在高、上次低，说明按键刚松开。</li><li>延时 20<span class="t">ms</span> 消抖。</li><li>再次确认按键确实已松开。</li><li>翻转 <span class="t">PB5</span>，<span class="t">LED</span> 亮灭切换。</li><li>保存本次状态，供下次循环比较。</li><li><strong>松开时</strong>。因为判断的是从 0 变 1 的上升沿，而按键按下是 0、松开是 1。</li></ol>
 <p><strong>四</strong></p>
-<ol class="step"><li>25÷5＝5，5×96＝480，480÷4＝<strong>120MHz</strong>。</li><li>480÷60＝<strong>8</strong>，填 /8。</li><li>160×2÷5＝<strong>64</strong>，填 ×64。验算：25÷5×64÷2＝160。</li><li><strong>64MHz</strong>。直接选 HSI 时不经过 PLL，DIVM、DIVN、DIVP 都不起作用。</li></ol></div></details>
-<div class="box ok"><b>怎么看分数</b><p><strong>80 分以上</strong>：复习题这个范围基本稳了，去看错的地方。<br><strong>60～80</strong>：错在哪块，就回哪一章，把点开的内容再盖住说一遍。<br><strong>60 以下</strong>：先保第 4 章和第 6 章，背下来就有分。</p></div>
-<label class="done"><input type="checkbox" data-done="mock">这一章学完了<a href="#exam">下一章：考场上怎么拿分</a></label></section>
+<ol class="step"><li>25÷5＝5，5×96＝480，480÷4＝<strong>120<span class="t">MHz</span></strong>。</li><li>480÷60＝<strong>8</strong>，填 /8。</li><li>160×2÷5＝<strong>64</strong>，填 ×64。验算：25÷5×64÷2＝160。</li><li><strong>64<span class="t">MHz</span></strong>。直接选 <span class="t">HSI</span> 时不经过 <span class="t">PLL</span>，<span class="t">DIVM</span>、<span class="t">DIVN</span>、<span class="t">DIVP</span> 都不起作用。</li></ol></div></details>
+<div class="box ok"><b>怎么看分数</b><p><strong>80 分以上</strong>：复习题这个范围基本稳了，去看错的地方。<br><strong>60～80</strong>：错在哪块，就回哪一章，把小题再做一遍。<br><strong>60 以下</strong>：先回第 3 章和第 4 章，把按键和时钟看懂，这两块对应两道大题。</p></div>
+<label class="done"><input type="checkbox" data-done="mock">这一章学完了<a href="#sheet">下一章：考前一页纸：看左边，想右边</a></label></section>
 
-<section class="ch" id="exam"><h2>12. 考场上怎么拿分<small>约 5 分钟</small></h2>
-<ol class="step"><li>先翻一遍卷子，<strong>会的先做</strong>。顺序建议：选择、代码注释、时钟计算、问答。</li><li>选择题先圈出<strong>“不包括”“不需要”“错误的是”</strong>。</li><li>注释题<strong>每个空都写</strong>。不确定就按函数名直译：读、写、翻转、延时、启动。</li><li>计算题<strong>先写公式，再代数字，写单位</strong>。算错了，公式和步骤也可能有分。</li><li>问答题<strong>分点写</strong>，一个关键词一行。只记得缩写，就写中文名、作用、用在哪。</li><li>时钟图题在图上标 ①②③，<strong>沿着箭头从左往右写</strong>，不容易漏。</li><li>剩五分钟，检查 PSC、ARR 有没有<strong>加 1 或减 1</strong>，学号姓名写没写。</li></ol>
-<div class="box must"><b>进考场前再看一遍</b><ul><li>SYSCLK ＝ 时钟源 ÷ M × N ÷ P</li><li>溢出时间 ＝（PSC＋1）（ARR＋1）÷ 时钟，占空比 ＝ CCR ÷（ARR＋1）</li><li>读电平、判下降沿、消抖、再确认、翻转、存状态</li><li>起始位、数据位、校验位、停止位</li></ul></div>
-<label class="done"><input type="checkbox" data-done="exam">这一章学完了<a href="#source">下一章：内容从哪来，可信到什么程度</a></label></section>
+<section class="ch" id="sheet"><h2>15. 考前一页纸：看左边，想右边<small>约 15 分钟</small></h2>
+<p>这页不是让你抄来背的。<strong>盖住右边，看左边的画面，能说出右边就行。</strong> 说不出的，回那一课看一眼。正好打印一面 A4。</p>
+<h3>画面和卷子上的词</h3>
+<div class="tw"><table><thead><tr><th>画面</th><th>卷子上的词</th><th>课</th></tr></thead><tbody><tr><td>装在引脚上的门铃</td><td><span class="t">EXTI</span>，外部中断</td><td>第 7 章</td></tr><tr><td>管门铃的人，先应谁</td><td><span class="t">NVIC</span>，嵌套向量中断控制器，管中断开关和优先级</td><td>第 7 章</td></tr><tr><td>搬运工</td><td><span class="t">DMA</span>，搬数据不用 <span class="t">CPU</span> 干预</td><td>第 7 章</td></tr><tr><td>A 变 D，电压变数字</td><td><span class="t">ADC</span>，模数转换</td><td>第 7 章</td></tr><tr><td>点菜，不做菜</td><td><span class="t">CubeMX</span>，配置并生成代码，<strong>不能编译下载</strong></td><td>第 7 章</td></tr><tr><td>写在留好的格子里</td><td><span class="t">USER CODE BEGIN</span> 和 <span class="t">END</span> 之间</td><td>第 7 章</td></tr><tr><td>吃饭、重来、心跳</td><td>最小系统：电源、复位、时钟，没有 <span class="t">USB</span></td><td>第 7 章</td></tr><tr><td>打盹、睡熟、关机</td><td>低功耗：睡眠、停止、待机</td><td>第 7 章</td></tr><tr><td>外面的鼓手，准</td><td><span class="t">HSE</span>，<span class="t">F1</span> 常见 8<span class="t">MHz</span></td><td>第 4 章</td></tr><tr><td>里面的鼓手</td><td><span class="t">HSI</span>，芯片自带</td><td>第 4 章</td></tr><tr><td>八九七十二</td><td><span class="t">F1</span> 主频 72<span class="t">MHz</span></td><td>第 4 章</td></tr></tbody></table></div>
+<h3>时钟图：除、乘、除</h3>
+<p>25 ÷ 5 × 80 ÷ 4 ＝ <strong>100<span class="t">MHz</span></strong>　　25 ÷ 5 × 60 ÷ 2 ＝ <strong>150<span class="t">MHz</span></strong><br>系统时钟 ＝ 晶振 ÷ <span class="t">DIVM</span> × <span class="t">DIVN</span> ÷ <span class="t">DIVP</span>。除叫<strong>分频</strong>，乘叫<strong>倍频</strong>。</p>
+<h3>定时器</h3>
+<div class="tw"><table><thead><tr><th>画面</th><th>卷子上的词</th></tr></thead><tbody><tr><td>每隔几拍才数一下</td><td><span class="t">PSC</span> 预分频器，降低计数频率</td></tr><tr><td>数到几响</td><td><span class="t">ARR</span> 自动重装值</td></tr><tr><td>一圈里亮几格</td><td><span class="t">CCR</span>，决定 <span class="t">PWM</span> 占空比</td></tr><tr><td>数上去、数下来、来回</td><td>向上、向下、中心对齐</td></tr><tr><td>掐秒表、到点动一下、调光</td><td>输入捕获、输出比较、输出 <span class="t">PWM</span></td></tr></tbody></table></div>
+<p>时间 ＝（<span class="t">PSC</span>＋1）×（<span class="t">ARR</span>＋1）÷ 时钟　　占空比 ＝ <span class="t">CCR</span> ÷（<span class="t">ARR</span>＋1）</p>
+<h3>串口</h3>
+<div class="tw"><table><thead><tr><th>画面</th><th>卷子上的词</th></tr></thead><tbody><tr><td>说好一秒闪几下</td><td>波特率，写在 <span class="t">BRR</span>，两边一样</td></tr><tr><td>喂、正事、听清了吗、说完了</td><td>起始位 0、数据位 8 位、校验位可选、停止位 1</td></tr><tr><td>两个信箱</td><td>接收缓冲区等 <span class="t">CPU</span> 读，发送缓冲区由硬件发</td></tr><tr><td>有人打拍子</td><td>同步：<span class="t">SPI</span>、<span class="t">I²C</span>（2 根线）。<span class="t">UART</span> 是异步</td></tr></tbody></table></div>
+<h3>按键代码</h3>
+<p>没按是 1，按下是 0。灯给 0 亮，给 1 灭。</p>
+<ul><li>读按键现在的电平，<strong><span class="t">Read</span></strong> 是读</li><li>现在是 0，上次是 1：<strong>刚按下，下降沿</strong></li><li>等 20<span class="t">ms</span>：<strong>消抖</strong>，再读一次确认</li><li><strong><span class="t">Toggle</span></strong> 翻转灯</li><li>把现在记成上次</li></ul>
+<label class="done"><input type="checkbox" data-done="sheet">这一章学完了<a href="#exam">下一章：考场上怎么写</a></label></section>
 
-<section class="ch" id="source"><h2>13. 内容从哪来，可信到什么程度</h2>
-<div class="tw"><table><thead><tr><th>来源</th><th>用在哪</th><th>可信度</th></tr></thead><tbody><tr><td>《单片机复习题2》</td><td>第 4 到 7 章的全部考点和标准答案</td><td>你给的文件。没写老师和日期，<strong>是不是考试范围要你确认</strong></td></tr><tr><td>STM32 通用知识</td><td>第 2、8、9 章，追问和“变过来的问答”</td><td>我补充的，复习题里没有</td></tr><tr><td>模拟卷</td><td>第 11 章</td><td>我自己出的，不是真题</td></tr></tbody></table></div>
+<section class="ch" id="exam"><h2>16. 考场上怎么写<small>约 5 分钟</small></h2>
+<ol class="step"><li>先把卷子翻一遍，<strong>会的先做</strong>。</li><li>选择题看到<strong>“不包括”“不需要”“错误的是”</strong>，先圈出来。</li><li>代码注释<strong>每个空都写</strong>。找动作词：<span class="t">Read</span> 读，<span class="t">Write</span> 写，<span class="t">Toggle</span> 翻转，<span class="t">Delay</span> 延时。</li><li>时钟图<strong>从左往右</strong>，看符号，见除就除，见乘就乘，写上单位 <span class="t">MHz</span>。</li><li>计算题<strong>每一步都写出来</strong>。结果算错了，步骤也可能有分。</li><li>问答题<strong>先想画面，再写</strong>，一句一行。不会的也写中文名、作用、用在哪。</li><li>剩五分钟，看看学号姓名写了没有，有没有空着的题。</li></ol>
+<div class="box ok"><b>脑子一片空白时</b><p>想三个画面，能带出一大半内容：<strong>按键和灯</strong>（1 是没按，0 是按下）、<strong>变速箱</strong>（除、乘、除）、<strong>打电话</strong>（喂、正事、说完了）。</p></div>
+<label class="done"><input type="checkbox" data-done="exam">这一章学完了<a href="#hal">下一章：选看：别的代码长什么样</a></label></section>
+
+<section class="ch" id="hal"><h2>17. 选看：别的代码长什么样<small>约 20 分钟</small></h2>
+<p><strong>时间不够就跳过这章。</strong> 复习题只考了按键那一段，万一注释题换成别的，看过这几段会眼熟。不用默写，看每行后面的中文就行。</p>
+<h3><span class="t">LED</span> 闪烁</h3>
+<div class="cd"><div class="hd"><span>每 500<span class="t">ms</span> 翻转一次</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k"><span class="t">while</span></span> (<span class="n">1</span>)
+{
+    <span class="t">HAL_GPIO_TogglePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_0</span>);   <span class="c">// 翻转 <span class="t">PB0</span>，<span class="t">LED</span> 亮灭切换</span>
+    <span class="t">HAL_Delay</span>(<span class="n">500</span>);                          <span class="c">// 延时 500<span class="t">ms</span></span>
+}</pre></div>
+<h3>外部中断按键</h3>
+<div class="cd"><div class="hd"><span>按键触发 <span class="t">EXTI</span>，翻转 <span class="t">LED</span></span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k">void</span> <span class="t">HAL_GPIO_EXTI_Callback</span>(<span class="k"><span class="t">uint16_t</span></span> GPIO_Pin)   <span class="c">// 外部中断回调函数</span>
+{
+    <span class="k"><span class="t">if</span></span> (GPIO_Pin == <span class="t">GPIO_PIN_0</span>)                  <span class="c">// 判断是不是 <span class="t">PA0</span> 触发的</span>
+    {
+        <span class="t">HAL_GPIO_TogglePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_0</span>);   <span class="c">// 翻转 <span class="t">LED1</span></span>
+    }
+}</pre></div>
+<p><span class="t">CubeMX</span> 里：<span class="t">PA0</span> 选 <strong>GPIO_EXTI0</strong>，下降沿触发，上拉；再到 <strong><span class="t">NVIC</span></strong> 勾选 <span class="t">EXTI</span> 中断。</p>
+<h3>定时器中断</h3>
+<div class="cd"><div class="hd"><span>每次溢出翻转 <span class="t">LED</span></span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="t">HAL_TIM_Base_Start_IT</span>(&amp;<span class="t">htim2</span>);   <span class="c">// 放在 <span class="t">main</span> 里：启动 <span class="t">TIM2</span>，并打开更新中断</span>
+
+<span class="k">void</span> <span class="t">HAL_TIM_PeriodElapsedCallback</span>(TIM_HandleTypeDef *<span class="t">htim</span>)   <span class="c">// 定时器溢出回调函数</span>
+{
+    <span class="k"><span class="t">if</span></span> (<span class="t">htim</span>-&gt;Instance == <span class="t">TIM2</span>)                  <span class="c">// 确认是 <span class="t">TIM2</span></span>
+    {
+        <span class="t">HAL_GPIO_TogglePin</span>(<span class="t">GPIOB</span>, <span class="t">GPIO_PIN_0</span>);   <span class="c">// 翻转 <span class="t">LED</span></span>
+    }
+}</pre></div>
+<h3><span class="t">PWM</span> 呼吸灯</h3>
+<div class="cd"><div class="hd"><span>占空比慢慢变大，再慢慢变小</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="t">HAL_TIM_PWM_Start</span>(&amp;<span class="t">htim3</span>, <span class="t">TIM_CHANNEL_1</span>);   <span class="c">// 启动 <span class="t">TIM3</span> 通道 1 的 <span class="t">PWM</span> 输出</span>
+<span class="k"><span class="t">while</span></span> (<span class="n">1</span>)
+{
+    <span class="k"><span class="t">for</span></span> (<span class="k"><span class="t">uint16_t</span></span> i = <span class="n">0</span>; i &lt; <span class="n">1000</span>; i++) {                  <span class="c">// <span class="t">CCR</span> 从 0 加到 999</span>
+        <span class="t">__HAL_TIM_SET_COMPARE</span>(&amp;<span class="t">htim3</span>, <span class="t">TIM_CHANNEL_1</span>, i);   <span class="c">// 改 <span class="t">CCR</span>，占空比变大</span>
+        <span class="t">HAL_Delay</span>(<span class="n">1</span>);                                      <span class="c">// 停 1<span class="t">ms</span>，让变化看得见</span>
+    }
+    <span class="k"><span class="t">for</span></span> (<span class="k"><span class="t">uint16_t</span></span> i = <span class="n">1000</span>; i &gt; <span class="n">0</span>; i--) {                  <span class="c">// <span class="t">CCR</span> 从 1000 减到 1</span>
+        <span class="t">__HAL_TIM_SET_COMPARE</span>(&amp;<span class="t">htim3</span>, <span class="t">TIM_CHANNEL_1</span>, i);   <span class="c">// 占空比变小</span>
+        <span class="t">HAL_Delay</span>(<span class="n">1</span>);
+    }
+}</pre></div>
+<h3>串口发送</h3>
+<div class="cd"><div class="hd"><span>发送一句话</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k"><span class="t">uint8_t</span></span> msg[] = "Hello\r\n";                              <span class="c">// 要发送的数据</span>
+<span class="t">HAL_UART_Transmit</span>(&amp;<span class="t">huart1</span>, msg, <span class="k">sizeof</span>(msg) - <span class="n">1</span>, <span class="n">100</span>);    <span class="c">// 从 <span class="t">USART1</span> 发出，最多等 100<span class="t">ms</span></span></pre></div>
+<p><code>sizeof(msg) - 1</code> 去掉字符串末尾看不见的 0。</p>
+<h3>串口中断接收，收到什么发回什么</h3>
+<div class="cd"><div class="hd"><span>串口回显</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="k"><span class="t">uint8_t</span></span> rx;                               <span class="c">// 存放收到的 1 个字节</span>
+<span class="t">HAL_UART_Receive_IT</span>(&amp;<span class="t">huart1</span>, &amp;rx, <span class="n">1</span>);     <span class="c">// 放在 <span class="t">main</span> 里：开启中断接收，收 1 个字节</span>
+
+<span class="k">void</span> <span class="t">HAL_UART_RxCpltCallback</span>(UART_HandleTypeDef *<span class="t">huart</span>)   <span class="c">// 接收完成回调函数</span>
+{
+    <span class="k"><span class="t">if</span></span> (<span class="t">huart</span>-&gt;Instance == <span class="t">USART1</span>)                <span class="c">// 确认是 <span class="t">USART1</span></span>
+    {
+        <span class="t">HAL_UART_Transmit</span>(&amp;<span class="t">huart1</span>, &amp;rx, <span class="n">1</span>, <span class="n">100</span>);  <span class="c">// 把收到的字节发回去</span>
+        <span class="t">HAL_UART_Receive_IT</span>(&amp;<span class="t">huart1</span>, &amp;rx, <span class="n">1</span>);     <span class="c">// 重新开启接收，否则只能收一次</span>
+    }
+}</pre></div>
+<h3><span class="t">ADC</span> 读电压</h3>
+<div class="cd"><div class="hd"><span>采样一次</span><span><button class="btn" data-copy>复制</button></span></div><pre><span class="t">HAL_ADC_Start</span>(&amp;<span class="t">hadc1</span>);                        <span class="c">// 启动 <span class="t">ADC</span> 转换</span>
+<span class="t">HAL_ADC_PollForConversion</span>(&amp;<span class="t">hadc1</span>, <span class="n">10</span>);        <span class="c">// 等转换完成，最多等 10<span class="t">ms</span></span>
+<span class="k"><span class="t">uint32_t</span></span> value = <span class="t">HAL_ADC_GetValue</span>(&amp;<span class="t">hadc1</span>);    <span class="c">// 读取转换结果，0～4095</span>
+<span class="k">float</span> volt = value * <span class="n">3</span>.3f / <span class="n">4095</span>;             <span class="c">// 换算成电压</span></pre></div>
+<div class="box must"><b>名字规律</b><p><code>_IT</code> 结尾：用<strong>中断</strong>。<code>_DMA</code> 结尾：用 <strong><span class="t">DMA</span></strong>。<code><span class="t">Callback</span></code>：<strong>事情做完后自动调用</strong>的函数。<code><span class="t">htim</span></code>、<code><span class="t">huart</span></code>、<code><span class="t">hadc</span></code> 开头的 h 是<strong>句柄</strong>，代表那个外设。</p></div>
+<label class="done"><input type="checkbox" data-done="hal">这一章学完了<a href="#words">下一章：英文词典：看不懂就来查</a></label></section>
+
+<section class="ch" id="words"><h2>18. 英文词典：看不懂就来查</h2>
+<p>这一页出现的英文，差不多都在这里。<strong>不用背</strong>，正文里点一下单词也能看到同样的解释。</p>
+<label class="find">查一个词<input type="text" id="w-find" placeholder="比如 PWM，或者 中断" autocomplete="off"></label><h3>芯片和引脚</h3><div class="tw"><table class="words"><thead><tr><th>英文</th><th>中文</th><th>白话</th></tr></thead><tbody><tr><td class="nt"><code>STM32</code></td><td>一种单片机</td><td class="nt">意法半导体公司（ST）做的芯片。32 是说它一次能处理 32 位的数。</td></tr><tr><td class="nt"><code>ARM Cortex-M</code></td><td>内核的名字</td><td class="nt">芯片里负责“想”的那部分，由 ARM 公司设计。看到 STM32 问内核，就选它。</td></tr><tr><td class="nt"><code>CPU</code></td><td>处理器</td><td class="nt">芯片里负责“想”的部分，按程序一步一步干活。</td></tr><tr><td class="nt"><code>RAM</code></td><td>内存</td><td class="nt">临时记东西的地方，断电就忘。</td></tr><tr><td class="nt"><code>F1、F4、H7</code></td><td>STM32 的型号</td><td class="nt">像手机分标准版和高配版。F1 是常见的入门款，H7 是高配。</td></tr><tr><td class="nt"><code>Cortex-M</code></td><td>内核的名字</td><td class="nt">ARM 公司设计的，STM32 里负责“想”的部分。</td></tr><tr><td class="nt"><code>ARM、Intel、Atmel、Microchip</code></td><td>芯片公司的名字</td><td class="nt">STM32 的内核是 ARM 设计的，另外几个是选择题里的错误选项。</td></tr><tr><td class="nt"><code>8051、AVR、PIC</code></td><td>别家的单片机</td><td class="nt">和 STM32 不是一家，选择题里拿来当错误选项。</td></tr><tr><td class="nt"><code>GPIO</code></td><td>通用输入输出</td><td class="nt">就是芯片的普通引脚。输入是听外面，输出是对外说。</td></tr><tr><td class="nt"><code>PA0、PB1 这类</code></td><td>引脚的门牌号</td><td class="nt">字母是组，数字是号。PA0 就是 A 组 0 号脚。</td></tr><tr><td class="nt"><code>GPIOA、GPIOB</code></td><td>引脚的组</td><td class="nt">GPIOA 是 A 组，GPIOB 是 B 组。</td></tr><tr><td class="nt"><code>GPIO_PIN_0</code></td><td>引脚的号</td><td class="nt">后面的数字就是几号脚。</td></tr><tr><td class="nt"><code>GPIO_PIN_SET</code></td><td>高电平，也就是 1</td><td class="nt">脚上有电，约 3.3V。</td></tr><tr><td class="nt"><code>GPIO_PIN_RESET</code></td><td>低电平，也就是 0</td><td class="nt">脚上没电，约 0V。这里的 RESET 不是重启。</td></tr><tr><td class="nt"><code>LED</code></td><td>小灯</td><td class="nt">LED1 是 1 号灯，LED2 是 2 号灯。</td></tr><tr><td class="nt"><code>KEY</code></td><td>按键</td><td class="nt">KEY1 是 1 号按键。</td></tr><tr><td class="nt"><code>Pull-up</code></td><td>上拉</td><td class="nt">用一个小电阻把脚拉到有电，没人按按键时就读到 1。</td></tr><tr><td class="nt"><code>USB</code></td><td>就是手机电脑上的 USB</td><td class="nt">芯片没有它也能运行，所以不属于最小系统。</td></tr><tr><td class="nt"><code>BOOT</code></td><td>启动配置脚</td><td class="nt">决定芯片上电后从哪里开始执行程序。</td></tr><tr><td class="nt"><code>SWD</code></td><td>下载调试接口</td><td class="nt">把程序装进芯片用的那几根线。</td></tr></tbody></table></div><h3>代码里的词</h3><div class="tw"><table class="words"><thead><tr><th>英文</th><th>中文</th><th>白话</th></tr></thead><tbody><tr><td class="nt"><code>HAL</code></td><td>现成的函数库</td><td class="nt">ST 公司写好的一堆函数，你直接用。代码里 HAL_ 开头的都是它，读的时候可以跳过这几个字母。</td></tr><tr><td class="nt"><code>HAL_GPIO_ReadPin</code></td><td>读引脚</td><td class="nt">Read 是读，Pin 是脚。结果是 1 或 0。</td></tr><tr><td class="nt"><code>HAL_GPIO_WritePin</code></td><td>写引脚</td><td class="nt">Write 是写。让某只脚变成 1 或 0。</td></tr><tr><td class="nt"><code>HAL_GPIO_TogglePin</code></td><td>翻转引脚</td><td class="nt">Toggle 是翻转。1 变 0，0 变 1，灯就换一次状态。</td></tr><tr><td class="nt"><code>HAL_Delay</code></td><td>等一会儿</td><td class="nt">Delay 是延时。括号里的数是毫秒，1000 毫秒等于 1 秒。</td></tr><tr><td class="nt"><code>HAL_GPIO_EXTI_Callback</code></td><td>引脚中断来了就执行这里</td><td class="nt">Callback 是“事情发生后自动来叫你”。</td></tr><tr><td class="nt"><code>HAL_TIM_PeriodElapsedCallback</code></td><td>定时时间到了就执行这里</td><td class="nt">定时器数满一圈，芯片自动跑进来执行。</td></tr><tr><td class="nt"><code>HAL_UART_RxCpltCallback</code></td><td>串口收完了就执行这里</td><td class="nt">Rx 是收，Cplt 是完成。</td></tr><tr><td class="nt"><code>HAL_TIM_Base_Start_IT</code></td><td>启动定时器，并打开中断</td><td class="nt">Start 是启动，IT 是中断。</td></tr><tr><td class="nt"><code>HAL_TIM_PWM_Start</code></td><td>启动 PWM 输出</td><td class="nt">Start 是启动。</td></tr><tr><td class="nt"><code>__HAL_TIM_SET_COMPARE</code></td><td>改 CCR 的值</td><td class="nt">也就是改一圈里亮几格，灯变亮或变暗。</td></tr><tr><td class="nt"><code>HAL_UART_Transmit</code></td><td>串口发送</td><td class="nt">Transmit 是发送。</td></tr><tr><td class="nt"><code>HAL_UART_Receive_IT</code></td><td>用中断方式接收串口数据</td><td class="nt">Receive 是接收，IT 是中断。</td></tr><tr><td class="nt"><code>HAL_ADC_Start</code></td><td>开始量电压</td><td class="nt">Start 是启动。</td></tr><tr><td class="nt"><code>HAL_ADC_PollForConversion</code></td><td>等电压量完</td><td class="nt">Conversion 是转换。</td></tr><tr><td class="nt"><code>HAL_ADC_GetValue</code></td><td>取出量到的数</td><td class="nt">Get 是取，Value 是数值。</td></tr><tr><td class="nt"><code>Read</code></td><td>读</td><td class="nt">看看引脚现在是 1 还是 0。</td></tr><tr><td class="nt"><code>Write</code></td><td>写</td><td class="nt">让引脚变成 1 或 0。</td></tr><tr><td class="nt"><code>Toggle</code></td><td>翻转</td><td class="nt">1 变 0，0 变 1。</td></tr><tr><td class="nt"><code>Delay</code></td><td>延时，等一会儿</td><td class="nt">括号里的数是毫秒。</td></tr><tr><td class="nt"><code>SET</code></td><td>1，高电平</td><td class="nt">在 GPIO_PIN_SET 里就是 1。</td></tr><tr><td class="nt"><code>RESET</code></td><td>0，低电平</td><td class="nt">在 GPIO_PIN_RESET 里就是 0。</td></tr><tr><td class="nt"><code>Start、Stop</code></td><td>启动、停止</td><td class="nt">函数名里看到 Start 是开，Stop 是停。</td></tr><tr><td class="nt"><code>Init</code></td><td>初始化</td><td class="nt">用之前的准备工作。</td></tr><tr><td class="nt"><code>Transmit、Receive</code></td><td>发送、接收</td><td class="nt">串口的函数名里常见。</td></tr><tr><td class="nt"><code>Get、Set</code></td><td>取、设置</td><td class="nt">Get 是拿出来，Set 是放进去。</td></tr><tr><td class="nt"><code>Callback</code></td><td>回调函数</td><td class="nt">事情发生后，芯片自动来执行的那段代码。</td></tr><tr><td class="nt"><code>BEGIN、END</code></td><td>开始、结束</td><td class="nt">自己的代码写在这两行中间。</td></tr><tr><td class="nt"><code>uint8_t</code></td><td>存数字的小盒子</td><td class="nt">定义一个变量。数字 8、16、32 表示盒子大小，考试不用细究。</td></tr><tr><td class="nt"><code>main</code></td><td>程序从这里开始</td><td class="nt">芯片上电后，从 main 的大括号里往下执行。</td></tr><tr><td class="nt"><code>while</code></td><td>一直重复</td><td class="nt">while (1) 就是大括号里的事反复做，不停。</td></tr><tr><td class="nt"><code>if</code></td><td>如果</td><td class="nt">括号里的条件成立，才做大括号里的事。</td></tr><tr><td class="nt"><code>else</code></td><td>否则</td><td class="nt">前面的“如果”不成立时做这里。</td></tr><tr><td class="nt"><code>for</code></td><td>重复若干次</td><td class="nt">括号里写着从几数到几。</td></tr><tr><td class="nt"><code>key1_prev_state</code></td><td>上一次的样子</td><td class="nt">prev 是“上一次”，state 是状态。记着上次看按键时是 1 还是 0。</td></tr><tr><td class="nt"><code>key1_current</code></td><td>现在的样子</td><td class="nt">current 是“现在”。刚刚读到的 1 或 0。</td></tr><tr><td class="nt"><code>USER CODE BEGIN / END</code></td><td>你写代码的格子</td><td class="nt">BEGIN 是开始，END 是结束。写在两行中间，CubeMX 重新生成时不会擦掉。</td></tr><tr><td class="nt"><code>TODO</code></td><td>待填</td><td class="nt">题目在这里等你写注释。</td></tr><tr><td class="nt"><code>SystemCoreClock</code></td><td>现在的主频</td><td class="nt">一个变量，存着芯片一秒跳多少下。</td></tr><tr><td class="nt"><code>SystemCoreClockUpdate</code></td><td>刷新主频这个变量</td><td class="nt">Update 是更新。</td></tr><tr><td class="nt"><code>TIM2、htim2</code></td><td>几号定时器</td><td class="nt">TIM 是定时器，后面的数字是编号。</td></tr><tr><td class="nt"><code>TIM_CHANNEL_1</code></td><td>定时器的通道</td><td class="nt">一个定时器能管好几路输出，这是第几路。</td></tr><tr><td class="nt"><code>huart1</code></td><td>几号串口</td><td class="nt">后面的数字是编号。</td></tr><tr><td class="nt"><code>hadc1</code></td><td>几号 ADC</td><td class="nt">后面的数字是编号。</td></tr></tbody></table></div><h3>时钟</h3><div class="tw"><table class="words"><thead><tr><th>英文</th><th>中文</th><th>白话</th></tr></thead><tbody><tr><td class="nt"><code>MHz</code></td><td>一秒多少百万下</td><td class="nt">72MHz 就是一秒跳 7200 万下。</td></tr><tr><td class="nt"><code>kHz</code></td><td>一秒多少千下</td><td class="nt">1kHz 就是一秒 1000 下，1MHz 等于 1000kHz。</td></tr><tr><td class="nt"><code>Hz</code></td><td>一秒多少下</td><td class="nt">频率的单位，读“赫兹”。</td></tr><tr><td class="nt"><code>HSI</code></td><td>内部高速时钟</td><td class="nt">I 想成“里面”。芯片自带的鼓手，不用外接零件，准头一般。</td></tr><tr><td class="nt"><code>HSE</code></td><td>外部高速时钟</td><td class="nt">E 想成“外面”。外接一个晶振，准。</td></tr><tr><td class="nt"><code>CSI</code></td><td>内部省电时钟</td><td class="nt">芯片自带，跳得慢，省电。</td></tr><tr><td class="nt"><code>LSE</code></td><td>外部低速时钟</td><td class="nt">L 是低速。频率 32.768kHz，给日历时钟用。</td></tr><tr><td class="nt"><code>PLL</code></td><td>变速箱</td><td class="nt">正式名字是锁相环。作用是把频率变高，考试叫“倍频”。</td></tr><tr><td class="nt"><code>PLLCLK</code></td><td>变速箱出来的时钟</td><td class="nt">CLK 就是时钟。</td></tr><tr><td class="nt"><code>SYSCLK</code></td><td>系统时钟</td><td class="nt">SYS 是系统，CLK 是时钟。芯片真正用的节拍，题目就是让你算它。</td></tr><tr><td class="nt"><code>HCLK</code></td><td>给 CPU 和内存的时钟</td><td class="nt">从 SYSCLK 再分出来，不分频时两个一样大。</td></tr><tr><td class="nt"><code>DIVM</code></td><td>先除的那个数</td><td class="nt">DIV 是除。进变速箱前先除以它。</td></tr><tr><td class="nt"><code>DIVN</code></td><td>乘的那个数</td><td class="nt">图上写着 ×，在变速箱里乘以它。</td></tr><tr><td class="nt"><code>DIVP</code></td><td>出来后再除的那个数</td><td class="nt">乘完以后除以它，得到 PLLCLK。</td></tr><tr><td class="nt"><code>DIVQ1、DIVR1</code></td><td>变速箱的另外两个出口</td><td class="nt">给别的部件用，算 SYSCLK 时不用管。</td></tr><tr><td class="nt"><code>Input frequency</code></td><td>外部晶振的频率</td><td class="nt">Input 是输入，frequency 是频率。</td></tr><tr><td class="nt"><code>PLL Source Mux</code></td><td>选谁进变速箱</td><td class="nt">Source 是来源，Mux 是“几个里选一个”的开关。</td></tr><tr><td class="nt"><code>System Clock Mux</code></td><td>选谁当系统时钟</td><td class="nt">Mux 是“几个里选一个”的开关。</td></tr><tr><td class="nt"><code>RCC</code></td><td>管时钟和复位的部分</td><td class="nt">在 CubeMX 里，要先到这里把外部晶振打开。</td></tr><tr><td class="nt"><code>Crystal/Ceramic Resonator</code></td><td>外接晶振</td><td class="nt">在 CubeMX 里选它，表示板子上焊了晶振。</td></tr><tr><td class="nt"><code>Clock Configuration</code></td><td>时钟配置页</td><td class="nt">Clock 是时钟，Configuration 是配置。</td></tr><tr><td class="nt"><code>CSS</code></td><td>时钟安全系统</td><td class="nt">外部晶振坏了，自动换成内部时钟。</td></tr><tr><td class="nt"><code>AHB</code></td><td>芯片里的一条主干道</td><td class="nt">CPU 和内存在这条路上传数据。</td></tr></tbody></table></div><h3>定时器</h3><div class="tw"><table class="words"><thead><tr><th>英文</th><th>中文</th><th>白话</th></tr></thead><tbody><tr><td class="nt"><code>PSC</code></td><td>预分频器：几拍算一下</td><td class="nt">节拍太快时，让它每隔几拍才数一下。填的数要比拍数少 1。</td></tr><tr><td class="nt"><code>ARR</code></td><td>自动重装值：数到几响铃</td><td class="nt">数到它就满一圈，从 0 重来。填的数要比下数少 1。</td></tr><tr><td class="nt"><code>CCR</code></td><td>比较值：一圈里亮几格</td><td class="nt">决定占空比，也就是灯有多亮、电机多有劲。</td></tr><tr><td class="nt"><code>PWM</code></td><td>飞快地开开关关</td><td class="nt">正式名字是脉冲宽度调制。用开的时间长短，做出半亮、慢转的效果。</td></tr><tr><td class="nt"><code>ms</code></td><td>毫秒</td><td class="nt">1 秒等于 1000 毫秒。</td></tr><tr><td class="nt"><code>μs</code></td><td>微秒</td><td class="nt">1 毫秒等于 1000 微秒。</td></tr></tbody></table></div><h3>通信</h3><div class="tw"><table class="words"><thead><tr><th>英文</th><th>中文</th><th>白话</th></tr></thead><tbody><tr><td class="nt"><code>UART、USART</code></td><td>串口</td><td class="nt">两块芯片用两根线说话，一根发，一根收。</td></tr><tr><td class="nt"><code>TX</code></td><td>发送脚</td><td class="nt">T 是发。要接到对方的 RX。</td></tr><tr><td class="nt"><code>RX</code></td><td>接收脚</td><td class="nt">R 是收。要接到对方的 TX。</td></tr><tr><td class="nt"><code>ODR、IDR</code></td><td>引脚的输出、输入寄存器</td><td class="nt">存着引脚的 1 和 0，和串口、调光没关系，常当错误选项。</td></tr><tr><td class="nt"><code>CAN</code></td><td>汽车上常用的一种通信</td><td class="nt">这里只当错误选项出现。</td></tr><tr><td class="nt"><code>BRR</code></td><td>波特率寄存器</td><td class="nt">填一个数，决定串口一秒传多少位。</td></tr><tr><td class="nt"><code>SPI</code></td><td>四根线的通信，快</td><td class="nt">有一根线专门打拍子，所以叫同步。</td></tr><tr><td class="nt"><code>I²C</code></td><td>两根线的通信</td><td class="nt">一根打拍子，一根传数据，靠地址点名。</td></tr><tr><td class="nt"><code>SCL</code></td><td>I²C 打拍子的线</td><td class="nt">CL 就是时钟（Clock）。</td></tr><tr><td class="nt"><code>SDA</code></td><td>I²C 传数据的线</td><td class="nt">DA 就是数据（Data）。</td></tr><tr><td class="nt"><code>SCK</code></td><td>SPI 打拍子的线</td><td class="nt">CK 就是时钟（Clock）。</td></tr><tr><td class="nt"><code>MOSI</code></td><td>SPI 主机发、从机收的线</td><td class="nt">M 是主机，O 是出。</td></tr><tr><td class="nt"><code>MISO</code></td><td>SPI 主机收、从机发的线</td><td class="nt">M 是主机，I 是进。</td></tr><tr><td class="nt"><code>CS</code></td><td>片选：点名的线</td><td class="nt">哪块芯片的这根线被拉低，就是在和谁说话。</td></tr><tr><td class="nt"><code>FIFO</code></td><td>排队的信箱</td><td class="nt">先到的数据先出去。</td></tr></tbody></table></div><h3>帮手</h3><div class="tw"><table class="words"><thead><tr><th>英文</th><th>中文</th><th>白话</th></tr></thead><tbody><tr><td class="nt"><code>EXTI</code></td><td>外部中断</td><td class="nt">EXT 想成“外面”。引脚上电平一变，就按响门铃叫 CPU。</td></tr><tr><td class="nt"><code>NVIC</code></td><td>管门铃的人</td><td class="nt">正式名字是嵌套向量中断控制器。开哪个中断、谁先谁后，都归它管。</td></tr><tr><td class="nt"><code>DMA</code></td><td>搬运工</td><td class="nt">正式名字是直接内存访问。搬数据不用 CPU 动手。</td></tr><tr><td class="nt"><code>ADC</code></td><td>电压变数字</td><td class="nt">A 是电压这种连续的量，D 是数字。从左往右念就是 A 变 D。</td></tr><tr><td class="nt"><code>DAC</code></td><td>数字变电压</td><td class="nt">D 是数字，A 是电压。D 变 A，和 ADC 反过来。</td></tr></tbody></table></div><h3>电脑软件</h3><div class="tw"><table class="words"><thead><tr><th>英文</th><th>中文</th><th>白话</th></tr></thead><tbody><tr><td class="nt"><code>CubeMX</code></td><td>点鼠标配置芯片的软件</td><td class="nt">选脚、调时钟，它替你写好开头那部分代码。不能编译，也不能下载。</td></tr><tr><td class="nt"><code>STM32CubeIDE</code></td><td>写代码、编译、下载的软件</td><td class="nt">ST 公司自己出的。</td></tr><tr><td class="nt"><code>Keil</code></td><td>写代码、编译、下载的软件</td><td class="nt">学校里常用。</td></tr><tr><td class="nt"><code>IAR</code></td><td>写代码、编译、下载的软件</td><td class="nt">和 Keil 是同类。</td></tr><tr><td class="nt"><code>IDE</code></td><td>写代码的软件</td><td class="nt">Keil、IAR、STM32CubeIDE 都是。编译和下载靠它。</td></tr></tbody></table></div>
+<label class="done"><input type="checkbox" data-done="words">这一章学完了<a href="#source">下一章：内容从哪来，可信到什么程度</a></label></section>
+
+<section class="ch" id="source"><h2>19. 内容从哪来，可信到什么程度</h2>
+<div class="tw"><table><thead><tr><th>来源</th><th>用在哪</th><th>可信度</th></tr></thead><tbody><tr><td>《单片机复习题2》</td><td>第 8 到 11 章的考点和标准答案</td><td>你给的文件。没写老师和日期，<strong>是不是考试范围要你确认</strong></td></tr><tr><td><span class="t">STM32</span> 通用知识</td><td>第 2 到 7 章的讲解，第 12、17 章，标着“选看”的内容</td><td>我补充的，复习题里没有</td></tr><tr><td>模拟卷</td><td>第 14 章</td><td>我自己出的，不是真题</td></tr></tbody></table></div>
 <p>复习题原文件没有放到网上，这里是换了说法的讲解，图也是重画的。</p>
 <h3>复习题里要留意的几处</h3>
 <p>答题按复习题的答案写。下面几处是我补充的细节，老师追问时有用：</p>
-<ul><li><strong>UART 缓冲区</strong>：复习题说有 FIFO。H7 这类新型号有；F1 没有 FIFO，只有一个数据寄存器加移位寄存器。</li><li><strong>SYSCLK 公式</strong>：复习题写“×倍频÷分频”，漏了前面的 DIVM。图里明明有 /5，<strong>按 ÷M×N÷P 算</strong>才对得上 100 和 150。</li><li><strong>HSE 频率</strong>：选择题答 8MHz，时钟图填 25MHz，两个都对，看板子。</li><li><strong>型号</strong>：选择题讲的是 F1（72MHz），时钟图的 HSI 64、CSI 4 是 H7 一类型号的样子。<strong>别把两边的数字混用</strong>。</li></ul>
+<ul><li><strong><span class="t">UART</span> 缓冲区</strong>：复习题说有 <span class="t">FIFO</span>。<span class="t">H7</span> 这类新型号有；<span class="t">F1</span> 没有 <span class="t">FIFO</span>，只有一个数据寄存器加移位寄存器。</li><li><strong><span class="t">SYSCLK</span> 公式</strong>：复习题写“×倍频÷分频”，漏了前面的 <span class="t">DIVM</span>。图里明明有 /5，<strong>按 ÷M×N÷P 算</strong>才对得上 100 和 150。</li><li><strong><span class="t">HSE</span> 频率</strong>：选择题答 8<span class="t">MHz</span>，时钟图填 25<span class="t">MHz</span>，两个都对，看板子。</li><li><strong>型号</strong>：选择题讲的是 <span class="t">F1</span>（72<span class="t">MHz</span>），时钟图的 <span class="t">HSI</span> 64、<span class="t">CSI</span> 4 是 <span class="t">H7</span> 一类型号的样子。<strong>别把两边的数字混用</strong>。</li></ul>
+<h3>生活例子不能照抄到卷子上</h3>
+<p>鼓手、变速箱、门铃、搬运工、信箱，都是我打的比方，帮你想起来用的。<strong>卷子上要写旁边给的正式说法</strong>，每一章的“写”那几句就是。</p>
 <h3>核对过什么</h3>
-<ul><li>页面里的时钟、定时、波特率算式都由脚本重新算过，两张图的结果和复习题一致。</li><li>C 代码用模拟的 HAL 函数编译过，按键程序模拟过按下、抖动、按住和松开。<strong>没有在真实开发板上跑过。</strong></li></ul>
+<ul><li>页面里的时钟、定时、波特率算式都由脚本重新算过，两张图的结果和复习题一致。</li><li>C 代码用模拟的 <span class="t">HAL</span> 函数编译过，按键程序模拟过按下、抖动、按住和松开。<strong>没有在真实开发板上跑过。</strong></li></ul>
 <h3>51 单片机的内容</h3>
-<p><a href="https://0everey.github.io/jlu-mcu-pass/51.html" target="_blank" rel="noopener">备用页</a>里是 8051 的汇编、C51、定时器初值等。<strong>只有老师明确说考 51 才需要看。</strong></p>
+<p><a href="https://0everey.github.io/jlu-mcu-pass/51.html" target="_blank" rel="noopener">备用页</a>里是 <span class="t">8051</span> 的汇编、C51、定时器初值等。<strong>只有老师明确说考 51 才需要看。</strong></p>
 <label class="done"><input type="checkbox" data-done="source">这一章学完了</label></section>
 <footer>按学生手里的复习题整理，不是官方资料，不保证考题一致。内容有错请到 <a href="https://github.com/0everey/jlu-mcu-pass/issues" target="_blank" rel="noopener">GitHub</a> 指出。</footer>
 </main>
 </div>
 <script>
+// 词典：页面里的英文都从这里取中文解释。每条：[匹配写法（正则）, 词典里显示的名字, 中文, 白话解释, 分组]
+// tools/build.js 用它给正文加可点的下划线，网页里的刷题区也用它
+(function (g) {
+  const T = [
+    // 芯片和引脚
+    ['STM32F103|STM32F1|STM32H7|STM32', 'STM32', '一种单片机', '意法半导体公司（ST）做的芯片。32 是说它一次能处理 32 位的数。', '芯片和引脚'],
+    ['ARM Cortex-M', 'ARM Cortex-M', '内核的名字', '芯片里负责“想”的那部分，由 ARM 公司设计。看到 STM32 问内核，就选它。', '芯片和引脚'],
+    ['CPU', 'CPU', '处理器', '芯片里负责“想”的部分，按程序一步一步干活。', '芯片和引脚'],
+    ['RAM', 'RAM', '内存', '临时记东西的地方，断电就忘。', '芯片和引脚'],
+    ['F1|F4|H7', 'F1、F4、H7', 'STM32 的型号', '像手机分标准版和高配版。F1 是常见的入门款，H7 是高配。', '芯片和引脚'],
+    ['Cortex-M', 'Cortex-M', '内核的名字', 'ARM 公司设计的，STM32 里负责“想”的部分。', '芯片和引脚'],
+    ['Intel|Microchip|Atmel|ARM', 'ARM、Intel、Atmel、Microchip', '芯片公司的名字', 'STM32 的内核是 ARM 设计的，另外几个是选择题里的错误选项。', '芯片和引脚'],
+    ['8051|AVR|PIC', '8051、AVR、PIC', '别家的单片机', '和 STM32 不是一家，选择题里拿来当错误选项。', '芯片和引脚'],
+    ['GPIO', 'GPIO', '通用输入输出', '就是芯片的普通引脚。输入是听外面，输出是对外说。', '芯片和引脚'],
+    ['P([AB])(\\d+)', 'PA0、PB1 这类', '引脚的门牌号', '字母是组，数字是号。PA0 就是 A 组 0 号脚。', '芯片和引脚'],
+    ['GPIO([AB])', 'GPIOA、GPIOB', '引脚的组', 'GPIOA 是 A 组，GPIOB 是 B 组。', '芯片和引脚'],
+    ['GPIO_PIN_(\\d+)', 'GPIO_PIN_0', '引脚的号', '后面的数字就是几号脚。', '芯片和引脚'],
+    ['GPIO_PIN_SET', 'GPIO_PIN_SET', '高电平，也就是 1', '脚上有电，约 3.3V。', '芯片和引脚'],
+    ['GPIO_PIN_RESET', 'GPIO_PIN_RESET', '低电平，也就是 0', '脚上没电，约 0V。这里的 RESET 不是重启。', '芯片和引脚'],
+    ['LED\\d?', 'LED', '小灯', 'LED1 是 1 号灯，LED2 是 2 号灯。', '芯片和引脚'],
+    ['KEY\\d?', 'KEY', '按键', 'KEY1 是 1 号按键。', '芯片和引脚'],
+    ['Pull-up', 'Pull-up', '上拉', '用一个小电阻把脚拉到有电，没人按按键时就读到 1。', '芯片和引脚'],
+    ['USB', 'USB', '就是手机电脑上的 USB', '芯片没有它也能运行，所以不属于最小系统。', '芯片和引脚'],
+    ['BOOT', 'BOOT', '启动配置脚', '决定芯片上电后从哪里开始执行程序。', '芯片和引脚'],
+    ['SWD', 'SWD', '下载调试接口', '把程序装进芯片用的那几根线。', '芯片和引脚'],
+    // 代码
+    ['HAL', 'HAL', '现成的函数库', 'ST 公司写好的一堆函数，你直接用。代码里 HAL_ 开头的都是它，读的时候可以跳过这几个字母。', '代码里的词'],
+    ['HAL_GPIO_ReadPin', 'HAL_GPIO_ReadPin', '读引脚', 'Read 是读，Pin 是脚。结果是 1 或 0。', '代码里的词'],
+    ['HAL_GPIO_WritePin', 'HAL_GPIO_WritePin', '写引脚', 'Write 是写。让某只脚变成 1 或 0。', '代码里的词'],
+    ['HAL_GPIO_TogglePin', 'HAL_GPIO_TogglePin', '翻转引脚', 'Toggle 是翻转。1 变 0，0 变 1，灯就换一次状态。', '代码里的词'],
+    ['HAL_Delay', 'HAL_Delay', '等一会儿', 'Delay 是延时。括号里的数是毫秒，1000 毫秒等于 1 秒。', '代码里的词'],
+    ['HAL_GPIO_EXTI_Callback', 'HAL_GPIO_EXTI_Callback', '引脚中断来了就执行这里', 'Callback 是“事情发生后自动来叫你”。', '代码里的词'],
+    ['HAL_TIM_PeriodElapsedCallback', 'HAL_TIM_PeriodElapsedCallback', '定时时间到了就执行这里', '定时器数满一圈，芯片自动跑进来执行。', '代码里的词'],
+    ['HAL_UART_RxCpltCallback', 'HAL_UART_RxCpltCallback', '串口收完了就执行这里', 'Rx 是收，Cplt 是完成。', '代码里的词'],
+    ['HAL_TIM_Base_Start_IT', 'HAL_TIM_Base_Start_IT', '启动定时器，并打开中断', 'Start 是启动，IT 是中断。', '代码里的词'],
+    ['HAL_TIM_PWM_Start', 'HAL_TIM_PWM_Start', '启动 PWM 输出', 'Start 是启动。', '代码里的词'],
+    ['__HAL_TIM_SET_COMPARE', '__HAL_TIM_SET_COMPARE', '改 CCR 的值', '也就是改一圈里亮几格，灯变亮或变暗。', '代码里的词'],
+    ['HAL_UART_Transmit', 'HAL_UART_Transmit', '串口发送', 'Transmit 是发送。', '代码里的词'],
+    ['HAL_UART_Receive_IT', 'HAL_UART_Receive_IT', '用中断方式接收串口数据', 'Receive 是接收，IT 是中断。', '代码里的词'],
+    ['HAL_ADC_Start', 'HAL_ADC_Start', '开始量电压', 'Start 是启动。', '代码里的词'],
+    ['HAL_ADC_PollForConversion', 'HAL_ADC_PollForConversion', '等电压量完', 'Conversion 是转换。', '代码里的词'],
+    ['HAL_ADC_GetValue', 'HAL_ADC_GetValue', '取出量到的数', 'Get 是取，Value 是数值。', '代码里的词'],
+    ['Read', 'Read', '读', '看看引脚现在是 1 还是 0。', '代码里的词'],
+    ['Write', 'Write', '写', '让引脚变成 1 或 0。', '代码里的词'],
+    ['Toggle', 'Toggle', '翻转', '1 变 0，0 变 1。', '代码里的词'],
+    ['Delay', 'Delay', '延时，等一会儿', '括号里的数是毫秒。', '代码里的词'],
+    ['SET', 'SET', '1，高电平', '在 GPIO_PIN_SET 里就是 1。', '代码里的词'],
+    ['RESET', 'RESET', '0，低电平', '在 GPIO_PIN_RESET 里就是 0。', '代码里的词'],
+    ['Start|Stop', 'Start、Stop', '启动、停止', '函数名里看到 Start 是开，Stop 是停。', '代码里的词'],
+    ['Init', 'Init', '初始化', '用之前的准备工作。', '代码里的词'],
+    ['Transmit|Receive', 'Transmit、Receive', '发送、接收', '串口的函数名里常见。', '代码里的词'],
+    ['Get|Set', 'Get、Set', '取、设置', 'Get 是拿出来，Set 是放进去。', '代码里的词'],
+    ['Callback', 'Callback', '回调函数', '事情发生后，芯片自动来执行的那段代码。', '代码里的词'],
+    ['BEGIN|END', 'BEGIN、END', '开始、结束', '自己的代码写在这两行中间。', '代码里的词'],
+    ['uint8_t|uint16_t|uint32_t', 'uint8_t', '存数字的小盒子', '定义一个变量。数字 8、16、32 表示盒子大小，考试不用细究。', '代码里的词'],
+    ['int main\\(void\\)|main', 'main', '程序从这里开始', '芯片上电后，从 main 的大括号里往下执行。', '代码里的词'],
+    ['while', 'while', '一直重复', 'while (1) 就是大括号里的事反复做，不停。', '代码里的词'],
+    ['if', 'if', '如果', '括号里的条件成立，才做大括号里的事。', '代码里的词'],
+    ['else', 'else', '否则', '前面的“如果”不成立时做这里。', '代码里的词'],
+    ['for', 'for', '重复若干次', '括号里写着从几数到几。', '代码里的词'],
+    ['key(\\d)_prev_state|key_prev|prev', 'key1_prev_state', '上一次的样子', 'prev 是“上一次”，state 是状态。记着上次看按键时是 1 还是 0。', '代码里的词'],
+    ['key(\\d)_current|key_current|current', 'key1_current', '现在的样子', 'current 是“现在”。刚刚读到的 1 或 0。', '代码里的词'],
+    ['USER CODE BEGIN|USER CODE END|USER CODE', 'USER CODE BEGIN / END', '你写代码的格子', 'BEGIN 是开始，END 是结束。写在两行中间，CubeMX 重新生成时不会擦掉。', '代码里的词'],
+    ['TODO', 'TODO', '待填', '题目在这里等你写注释。', '代码里的词'],
+    ['SystemCoreClock', 'SystemCoreClock', '现在的主频', '一个变量，存着芯片一秒跳多少下。', '代码里的词'],
+    ['SystemCoreClockUpdate', 'SystemCoreClockUpdate', '刷新主频这个变量', 'Update 是更新。', '代码里的词'],
+    ['htim\\d?|TIM\\d?', 'TIM2、htim2', '几号定时器', 'TIM 是定时器，后面的数字是编号。', '代码里的词'],
+    ['TIM_CHANNEL_\\d', 'TIM_CHANNEL_1', '定时器的通道', '一个定时器能管好几路输出，这是第几路。', '代码里的词'],
+    ['huart\\d?', 'huart1', '几号串口', '后面的数字是编号。', '代码里的词'],
+    ['hadc\\d?', 'hadc1', '几号 ADC', '后面的数字是编号。', '代码里的词'],
+    // 时钟
+    ['MHz', 'MHz', '一秒多少百万下', '72MHz 就是一秒跳 7200 万下。', '时钟'],
+    ['kHz', 'kHz', '一秒多少千下', '1kHz 就是一秒 1000 下，1MHz 等于 1000kHz。', '时钟'],
+    ['Hz', 'Hz', '一秒多少下', '频率的单位，读“赫兹”。', '时钟'],
+    ['HSI', 'HSI', '内部高速时钟', 'I 想成“里面”。芯片自带的鼓手，不用外接零件，准头一般。', '时钟'],
+    ['HSE', 'HSE', '外部高速时钟', 'E 想成“外面”。外接一个晶振，准。', '时钟'],
+    ['CSI', 'CSI', '内部省电时钟', '芯片自带，跳得慢，省电。', '时钟'],
+    ['LSE', 'LSE', '外部低速时钟', 'L 是低速。频率 32.768kHz，给日历时钟用。', '时钟'],
+    ['PLL', 'PLL', '变速箱', '正式名字是锁相环。作用是把频率变高，考试叫“倍频”。', '时钟'],
+    ['PLLCLK', 'PLLCLK', '变速箱出来的时钟', 'CLK 就是时钟。', '时钟'],
+    ['SYSCLK', 'SYSCLK', '系统时钟', 'SYS 是系统，CLK 是时钟。芯片真正用的节拍，题目就是让你算它。', '时钟'],
+    ['HCLK', 'HCLK', '给 CPU 和内存的时钟', '从 SYSCLK 再分出来，不分频时两个一样大。', '时钟'],
+    ['DIVM1?', 'DIVM', '先除的那个数', 'DIV 是除。进变速箱前先除以它。', '时钟'],
+    ['DIVN1?', 'DIVN', '乘的那个数', '图上写着 ×，在变速箱里乘以它。', '时钟'],
+    ['DIVP1?', 'DIVP', '出来后再除的那个数', '乘完以后除以它，得到 PLLCLK。', '时钟'],
+    ['DIVQ1|DIVR1', 'DIVQ1、DIVR1', '变速箱的另外两个出口', '给别的部件用，算 SYSCLK 时不用管。', '时钟'],
+    ['Input frequency', 'Input frequency', '外部晶振的频率', 'Input 是输入，frequency 是频率。', '时钟'],
+    ['PLL Source Mux', 'PLL Source Mux', '选谁进变速箱', 'Source 是来源，Mux 是“几个里选一个”的开关。', '时钟'],
+    ['System Clock Mux', 'System Clock Mux', '选谁当系统时钟', 'Mux 是“几个里选一个”的开关。', '时钟'],
+    ['RCC', 'RCC', '管时钟和复位的部分', '在 CubeMX 里，要先到这里把外部晶振打开。', '时钟'],
+    ['Crystal/Ceramic Resonator', 'Crystal/Ceramic Resonator', '外接晶振', '在 CubeMX 里选它，表示板子上焊了晶振。', '时钟'],
+    ['Clock Configuration', 'Clock Configuration', '时钟配置页', 'Clock 是时钟，Configuration 是配置。', '时钟'],
+    ['Enable CSS|CSS', 'CSS', '时钟安全系统', '外部晶振坏了，自动换成内部时钟。', '时钟'],
+    ['AHB', 'AHB', '芯片里的一条主干道', 'CPU 和内存在这条路上传数据。', '时钟'],
+    // 定时器
+    ['PSC', 'PSC', '预分频器：几拍算一下', '节拍太快时，让它每隔几拍才数一下。填的数要比拍数少 1。', '定时器'],
+    ['ARR', 'ARR', '自动重装值：数到几响铃', '数到它就满一圈，从 0 重来。填的数要比下数少 1。', '定时器'],
+    ['CCR', 'CCR', '比较值：一圈里亮几格', '决定占空比，也就是灯有多亮、电机多有劲。', '定时器'],
+    ['PWM', 'PWM', '飞快地开开关关', '正式名字是脉冲宽度调制。用开的时间长短，做出半亮、慢转的效果。', '定时器'],
+    ['ms', 'ms', '毫秒', '1 秒等于 1000 毫秒。', '定时器'],
+    ['μs', 'μs', '微秒', '1 毫秒等于 1000 微秒。', '定时器'],
+    // 通信
+    ['UART|USART\\d?', 'UART、USART', '串口', '两块芯片用两根线说话，一根发，一根收。', '通信'],
+    ['TX|USART1_TX', 'TX', '发送脚', 'T 是发。要接到对方的 RX。', '通信'],
+    ['RX', 'RX', '接收脚', 'R 是收。要接到对方的 TX。', '通信'],
+    ['ODR|IDR', 'ODR、IDR', '引脚的输出、输入寄存器', '存着引脚的 1 和 0，和串口、调光没关系，常当错误选项。', '通信'],
+    ['CAN', 'CAN', '汽车上常用的一种通信', '这里只当错误选项出现。', '通信'],
+    ['BRR', 'BRR', '波特率寄存器', '填一个数，决定串口一秒传多少位。', '通信'],
+    ['SPI', 'SPI', '四根线的通信，快', '有一根线专门打拍子，所以叫同步。', '通信'],
+    ['I²C', 'I²C', '两根线的通信', '一根打拍子，一根传数据，靠地址点名。', '通信'],
+    ['SCL', 'SCL', 'I²C 打拍子的线', 'CL 就是时钟（Clock）。', '通信'],
+    ['SDA', 'SDA', 'I²C 传数据的线', 'DA 就是数据（Data）。', '通信'],
+    ['SCK', 'SCK', 'SPI 打拍子的线', 'CK 就是时钟（Clock）。', '通信'],
+    ['MOSI', 'MOSI', 'SPI 主机发、从机收的线', 'M 是主机，O 是出。', '通信'],
+    ['MISO', 'MISO', 'SPI 主机收、从机发的线', 'M 是主机，I 是进。', '通信'],
+    ['CS', 'CS', '片选：点名的线', '哪块芯片的这根线被拉低，就是在和谁说话。', '通信'],
+    ['FIFO', 'FIFO', '排队的信箱', '先到的数据先出去。', '通信'],
+    // 帮手
+    ['EXTI\\d?', 'EXTI', '外部中断', 'EXT 想成“外面”。引脚上电平一变，就按响门铃叫 CPU。', '帮手'],
+    ['NVIC', 'NVIC', '管门铃的人', '正式名字是嵌套向量中断控制器。开哪个中断、谁先谁后，都归它管。', '帮手'],
+    ['DMA', 'DMA', '搬运工', '正式名字是直接内存访问。搬数据不用 CPU 动手。', '帮手'],
+    ['ADC', 'ADC', '电压变数字', 'A 是电压这种连续的量，D 是数字。从左往右念就是 A 变 D。', '帮手'],
+    ['DAC', 'DAC', '数字变电压', 'D 是数字，A 是电压。D 变 A，和 ADC 反过来。', '帮手'],
+    // 软件
+    ['STM32CubeMX|CubeMX', 'CubeMX', '点鼠标配置芯片的软件', '选脚、调时钟，它替你写好开头那部分代码。不能编译，也不能下载。', '电脑软件'],
+    ['STM32CubeIDE|CubeIDE', 'STM32CubeIDE', '写代码、编译、下载的软件', 'ST 公司自己出的。', '电脑软件'],
+    ['Keil MDK|Keil', 'Keil', '写代码、编译、下载的软件', '学校里常用。', '电脑软件'],
+    ['IAR', 'IAR', '写代码、编译、下载的软件', '和 Keil 是同类。', '电脑软件'],
+    ['IDE', 'IDE', '写代码的软件', 'Keil、IAR、STM32CubeIDE 都是。编译和下载靠它。', '电脑软件']
+  ];
+  const all = T.map(t => ({ re: new RegExp('^(?:' + t[0] + ')$'), src: t[0], name: t[1], zh: t[2], say: t[3], group: t[4] }));
+  // 长的写在前面先匹配，免得 PLL 抢走 PLLCLK
+  const alts = all.flatMap(t => t.src.split('|')).sort((a, b) => b.length - a.length).map(s => s.replace(/\((?!\?)(?!void)/g, '(?:'));
+  const word = new RegExp('(?<=\\d)(?:MHz|kHz|Hz|ms|μs)(?![A-Za-z0-9_])|(?<![A-Za-z0-9_./#-])(?:' + alts.join('|') + ')(?![A-Za-z0-9_]|-[A-Za-z])', 'g');
+  const SKIP = /^(a|button|svg|select|option|label|h4|input|script)$/;
+  g.TERMS = all;
+  g.findTerm = w => all.find(t => t.re.test(w));
+  // 给一段 html 里的英文套上可点的标签；链接、按钮、图里的不动
+  g.markTerms = html => {
+    let skip = 0;
+    return html.split(/(<[^>]+>)/).map(p => {
+      if (p[0] === '<') { const m = p.match(/^<(\/?)([a-z0-9]+)/i); if (m && SKIP.test(m[2]) && m[2] !== 'input') skip += m[1] ? -1 : 1; return p; }
+      return skip ? p : p.replace(word, w => `<span class="t">${w}</span>`);
+    }).join('');
+  };
+})(typeof window === 'undefined' ? module.exports : window);
+</script>
+<script>
 // t 主题，q 题面，o 选项（第一个就是正确答案，页面上会打乱），w 解析，v 用来自动核对答案的算式（测试用）
 // orig 是复习题 20 道选择题的考点，题面换了说法；其余是补充的同类题
 (function (g) {
   const TF = a => a ? ['对', '错'] : ['错', '对'];
-  g.TOPICS = { orig: ['复习题 20 题', 'choice'], clk: ['时钟树', 'clock'], key: ['GPIO 和按键代码', 'code'], uart: ['串口和通信', 'short'], tim: ['定时器和 PWM', 'calc'], misc: ['中断、DMA、CubeMX', 'basic'] };
+  g.TOPICS = { orig: ['复习题 20 题', 'choice'], clk: ['时钟', 'l3'], key: ['引脚和按键代码', 'l2'], uart: ['串口和通信', 'l5'], tim: ['定时器和调光', 'l4'], misc: ['中断、搬运工、软件', 'l6'] };
   g.QUIZ = [
     { t: 'orig', q: 'STM32 用的是哪种内核', o: ['ARM Cortex-M', '8051', 'AVR', 'PIC'], w: '8051、AVR、PIC 是别的单片机。' },
-    { t: 'orig', q: 'STM32CubeMX 的核心功能不包括', o: ['直接编译并下载程序', '图形化配置引脚', '生成初始化代码', '配置时钟树'], w: '编译和下载要靠 Keil、IAR 或 STM32CubeIDE。' },
-    { t: 'orig', q: '下面哪个是 GPIO 的输出模式', o: ['推挽输出', '浮空输入', '上拉输入', '模拟输入'], w: '名字里写着“输入”的都不是输出。' },
-    { t: 'orig', q: '外部高速晶振 HSE 通常是多少', o: ['8MHz', '32.768kHz', '72MHz', '1MHz'], w: '32.768kHz 是低速的 LSE，72MHz 是倍频之后的。' },
-    { t: 'orig', q: 'NVIC 的全称是', o: ['嵌套向量中断控制器', '网络虚拟接口控制器', '非易失性存储控制器', '数字输入控制器'], w: 'Nested Vectored Interrupt Controller。' },
-    { t: 'orig', q: '在 CubeMX 里打开 USART 的中断，要去哪里', o: ['NVIC 设置里勾选', '时钟配置页', 'DMA 设置页', '工程管理页'], w: '开中断都在 NVIC。' },
-    { t: 'orig', q: 'DMA 的主要作用是', o: ['让外设和内存传数据，不用 CPU 干预', '提高 CPU 主频', '管理中断优先级', '给芯片供电'], w: '直接内存访问，相当于搬运工。' },
+    { t: 'orig', q: 'STM32CubeMX 的核心功能不包括', o: ['直接编译并下载程序', '图形化配置引脚', '生成初始化代码', '配置时钟树'], w: '它只点菜，不做菜。编译和下载要靠 Keil、IAR 或 STM32CubeIDE。' },
+    { t: 'orig', q: '下面哪个是 GPIO 的输出模式', o: ['推挽输出', '浮空输入', '上拉输入', '模拟输入'], w: '问输出，另外三个名字里都写着“输入”。' },
+    { t: 'orig', q: '外部高速晶振 HSE 通常是多少', o: ['8MHz', '32.768kHz', '72MHz', '1MHz'], w: '八九七十二：晶振 8MHz，乘 9 得到 72MHz。32.768kHz 是给日历时钟用的。' },
+    { t: 'orig', q: 'NVIC 的全称是', o: ['嵌套向量中断控制器', '网络虚拟接口控制器', '非易失性存储控制器', '数字输入控制器'], w: '它就是管门铃的人：开哪个中断、谁先谁后，都归它管。看到“中断”两个字就选。' },
+    { t: 'orig', q: '在 CubeMX 里打开 USART 的中断，要去哪里', o: ['NVIC 设置里勾选', '时钟配置页', 'DMA 设置页', '工程管理页'], w: '中断就是门铃，管门铃的是 NVIC。' },
+    { t: 'orig', q: 'DMA 的主要作用是', o: ['让外设和内存传数据，不用 CPU 干预', '提高 CPU 主频', '管理中断优先级', '给芯片供电'], w: '它是搬运工，搬数据不用 CPU 动手。' },
     { t: 'orig', q: 'CubeMX 生成的工程支持哪些开发环境', o: ['Keil MDK、IAR、STM32CubeIDE 都支持', '只支持 Keil MDK', '只支持 IAR', '只支持 STM32CubeIDE'], w: '三个都行。' },
-    { t: 'orig', q: 'EXTI 是', o: ['外部中断／事件控制器', '扩展定时器接口', '外部存储器接口', '以太网控制器'], w: 'EXT 是外部，I 是中断。' },
-    { t: 'orig', q: 'STM32 输出 PWM 一般用哪个外设', o: ['定时器', 'ADC', 'I²C', '看门狗'], w: '定时器的比较通道输出 PWM。' },
-    { t: 'orig', q: '用 CubeMX 配置 USB 功能时，不需要管的是', o: ['ADC 采样率', 'USB 时钟', 'USB 引脚', 'USB 工作模式'], w: 'ADC 和 USB 不相干。' },
-    { t: 'orig', q: 'STM32 最小系统里不是必须的是', o: ['USB 电路', '电源电路', '复位电路', '时钟电路'], w: '没有 USB 芯片也能运行。' },
-    { t: 'orig', q: 'I²C 总线需要几根信号线', o: ['2 根', '1 根', '3 根', '4 根'], w: 'SCL 时钟，SDA 数据。' },
+    { t: 'orig', q: 'EXTI 是', o: ['外部中断／事件控制器', '扩展定时器接口', '外部存储器接口', '以太网控制器'], w: 'EXT 想成外面，I 是中断。就是装在引脚上的门铃。' },
+    { t: 'orig', q: 'STM32 输出 PWM 一般用哪个外设', o: ['定时器', 'ADC', 'I²C', '看门狗'], w: 'PWM 要飞快地按时间开关，和时间有关的活归定时器。' },
+    { t: 'orig', q: '用 CubeMX 配置 USB 功能时，不需要管的是', o: ['ADC 采样率', 'USB 时钟', 'USB 引脚', 'USB 工作模式'], w: '另外三个名字里都有 USB。ADC 是量电压的，和它没关系。' },
+    { t: 'orig', q: 'STM32 最小系统里不是必须的是', o: ['USB 电路', '电源电路', '复位电路', '时钟电路'], w: '芯片要吃饭（电源）、能重来（复位）、有心跳（时钟）。没有 USB 照样活。' },
+    { t: 'orig', q: 'I²C 总线需要几根信号线', o: ['2 根', '1 根', '3 根', '4 根'], w: '一根打拍子（SCL），一根传数据（SDA）。' },
     { t: 'orig', q: '在 CubeMX 里把 PA9 设为 USART1_TX，正确做法是', o: ['在引脚视图点 PA9，选对应的复用功能', '在时钟树里改 PA9', '在 NVIC 里勾选 PA9', '只能手写代码'], w: '点引脚，弹出的菜单里选 USART1_TX。' },
-    { t: 'orig', q: 'STM32F1 系列（如 F103）通常的主频是', o: ['72MHz', '8MHz', '168MHz', '480MHz'], w: '8MHz×9＝72MHz。168 是 F407 的。', v: () => 8 * 9 + 'MHz' },
-    { t: 'orig', q: '下面哪个是同步串行通信', o: ['SPI', 'UART', 'RS-232', '红外遥控'], w: 'SPI 有时钟线 SCK，收发双方按它对齐。' },
-    { t: 'orig', q: 'ADC 的作用是', o: ['把模拟电压变成数字', '把数字变成模拟电压', '产生时钟', '搬运数据'], w: 'A 是模拟，D 是数字。反过来的是 DAC。' },
-    { t: 'orig', q: '在 CubeMX 里改中断优先级，去哪里', o: ['NVIC 配置界面', '引脚视图', '时钟配置页', '工程管理页'], w: '中断的开关和优先级都在 NVIC。' },
+    { t: 'orig', q: 'STM32F1 系列（如 F103）通常的主频是', o: ['72MHz', '8MHz', '168MHz', '480MHz'], w: '八九七十二：8×9＝72。168 是 F4 那类高配的。', v: () => 8 * 9 + 'MHz' },
+    { t: 'orig', q: '下面哪个是同步串行通信', o: ['SPI', 'UART', 'RS-232', '红外遥控'], w: '同步就是有人打拍子。SPI 有一根专门打拍子的线，叫 SCK。' },
+    { t: 'orig', q: 'ADC 的作用是', o: ['把模拟电压变成数字', '把数字变成模拟电压', '产生时钟', '搬运数据'], w: 'A 是电压，D 是数字，从左往右念就是 A 变 D。反过来的是 DAC。' },
+    { t: 'orig', q: '在 CubeMX 里改中断优先级，去哪里', o: ['NVIC 配置界面', '引脚视图', '时钟配置页', '工程管理页'], w: '谁先谁后，也归管门铃的人。' },
     { t: 'orig', q: '下面哪个不是低功耗模式', o: ['运行模式', '睡眠模式', '停止模式', '待机模式'], w: '运行就是正常工作，不省电。' },
-    { t: 'orig', q: '自己写的代码应该放在', o: ['USER CODE BEGIN 和 END 之间', '文件开头随便哪里', 'HAL 库文件里', '启动文件里'], w: '放在别处，CubeMX 重新生成时会被覆盖。' },
+    { t: 'orig', q: '自己写的代码应该放在', o: ['USER CODE BEGIN 和 END 之间', '文件开头随便哪里', 'HAL 库文件里', '启动文件里'], w: '写在留好的格子里才安全，写在别处，软件重新生成时会擦掉。' },
 
     { t: 'clk', q: 'HSE 25MHz，DIVM1＝/5，DIVN1＝×80，DIVP1＝/4，SYSCLK 选 PLLCLK，结果是', o: ['100MHz', '200MHz', '150MHz', '80MHz'], w: '25÷5×80÷4＝100。', v: () => 25 / 5 * 80 / 4 + 'MHz' },
     { t: 'clk', q: 'HSE 25MHz，DIVM1＝/5，DIVN1＝×60，DIVP1＝/2，SYSCLK 选 PLLCLK，结果是', o: ['150MHz', '300MHz', '100MHz', '75MHz'], w: '25÷5×60÷2＝150。', v: () => 25 / 5 * 60 / 2 + 'MHz' },
-    { t: 'clk', q: 'HSE 25MHz，DIVM＝5，DIVP＝2，要 SYSCLK＝200MHz，DIVN 填', o: ['80', '40', '100', '160'], w: '200×2÷（25÷5）＝80。', v: () => 200 * 2 / (25 / 5) + '' },
+    { t: 'clk', q: 'HSE 25MHz，DIVM＝5，DIVP＝2，要 SYSCLK＝200MHz，DIVN 填', o: ['80', '40', '100', '160'], w: '倒着走：后面要除 2，所以乘完是 400；前面进来是 25÷5＝5；400÷5＝80。', v: () => 200 * 2 / (25 / 5) + '' },
     { t: 'clk', q: 'HSE 8MHz，DIVM＝1，DIVN＝50，DIVP＝4，SYSCLK 是', o: ['100MHz', '400MHz', '200MHz', '50MHz'], w: '8÷1×50÷4＝100。', v: () => 8 / 1 * 50 / 4 + 'MHz' },
     { t: 'clk', q: 'HSI 64MHz 经过 DIVM＝8、DIVN＝50、DIVP＝2，SYSCLK 是', o: ['200MHz', '400MHz', '100MHz', '160MHz'], w: '64÷8×50÷2＝200。', v: () => 64 / 8 * 50 / 2 + 'MHz' },
     { t: 'clk', q: '其他不变，把 DIVP1 从 /4 改成 /2，SYSCLK 会', o: ['变成 2 倍', '变成一半', '不变', '变成 4 倍'], w: '除数小一半，结果大一倍。' },
-    { t: 'clk', q: 'HSI 和 HSE 的主要区别是', o: ['HSI 是内部 RC，HSE 是外部晶振、精度更高', 'HSI 是外部晶振，HSE 是内部 RC', '两个完全一样', 'HSE 只能给串口用'], w: 'I 是 Internal 内部，E 是 External 外部。' },
-    { t: 'clk', q: '时钟图里 PLL Source Mux 的作用是', o: ['选择 PLL 的输入时钟', '决定 SYSCLK 的来源', '设置串口波特率', '开启中断'], w: '决定 SYSCLK 来源的是右边的 System Clock Mux，两个别弄混。' },
-    { t: 'clk', q: 'System Clock Mux 选了 HSI（64MHz，不分频），这时 PLL 里的数字对 SYSCLK 有影响吗', o: ['没有，SYSCLK 就是 64MHz', '有，还要乘 DIVN', '有，还要除 DIVP', '芯片会停止'], w: '没选 PLLCLK，就不经过 PLL。' },
-    { t: 'clk', q: 'PLL 的主要作用是', o: ['倍频，得到更高的频率', '降低功耗', '存储程序', '消除按键抖动'], w: '晶振频率低，靠 PLL 变高。' },
-    { t: 'clk', q: '图里的 DIVN1 表示', o: ['倍频系数', '进 PLL 前的分频', '输出分频', '中断编号'], w: 'M 是前面的除，N 是乘，P 是后面的除。' },
-    { t: 'clk', q: '代码里表示当前系统主频的变量是', o: ['SystemCoreClock', 'HAL_Delay', 'GPIO_PIN_0', 'USER CODE'], w: '单位是 Hz。改过时钟后用 SystemCoreClockUpdate() 刷新。' },
-    { t: 'clk', q: 'CSI 时钟的特点是', o: ['内部低功耗 RC，频率较低', '外部高精度晶振', '专门给显示屏用', '频率超过 PLL'], w: '图里是 4MHz，省电。' },
+    { t: 'clk', q: 'HSI 和 HSE 的主要区别是', o: ['HSI 在芯片内部，HSE 是外部晶振、精度更高', 'HSI 是外部晶振，HSE 在芯片内部', '两个完全一样', 'HSE 只能给串口用'], w: 'I 想成里面，E 想成外面。外面请来的鼓手打得准。' },
+    { t: 'clk', q: '时钟图里 PLL Source Mux 的作用是', o: ['选择 PLL 的输入时钟', '决定 SYSCLK 的来源', '设置串口波特率', '开启中断'], w: '左边的旋钮，选谁进变速箱。右边的旋钮才是选芯片用谁。' },
+    { t: 'clk', q: 'System Clock Mux 选了 HSI（64MHz，不分频），这时 PLL 里的数字对 SYSCLK 有影响吗', o: ['没有，SYSCLK 就是 64MHz', '有，还要乘 DIVN', '有，还要除 DIVP', '芯片会停止'], w: '没走变速箱，里面那些数字就都用不上。' },
+    { t: 'clk', q: 'PLL 的主要作用是', o: ['倍频，得到更高的频率', '降低功耗', '存储程序', '消除按键抖动'], w: '晶振慢，靠变速箱变快。倍频就是乘。' },
+    { t: 'clk', q: '图里的 DIVN1 表示', o: ['倍频系数', '进 PLL 前的分频', '输出分频', '中断编号'], w: '除、乘、除：M 先除，N 乘，P 再除。倍频就是乘。' },
+    { t: 'clk', q: '代码里表示当前系统主频的变量是', o: ['SystemCoreClock', 'HAL_Delay', 'GPIO_PIN_0', 'USER CODE'], w: '名字里有 Clock，就是时钟。72MHz 时它等于 72000000。' },
+    { t: 'clk', q: 'CSI 时钟的特点是', o: ['在芯片内部，频率低，省电', '外部高精度晶振', '专门给显示屏用', '频率超过 PLL'], w: '省电的鼓手，跳得慢，图里是 4MHz。' },
     { t: 'clk', q: '在 CubeMX 里，HCLK 框里直接填目标频率回车，软件会自动算分频和倍频', o: TF(1), w: '算不出来或超出范围会提示、标红。' },
-    { t: 'clk', q: '正式产品要求时钟稳定，通常选 HSE 作 PLL 的时钟源', o: TF(1), w: '晶振精度比内部 RC 高。' },
+    { t: 'clk', q: '正式产品要求时钟稳定，通常选 HSE 作 PLL 的时钟源', o: TF(1), w: '外面的鼓手比芯片自带的准。' },
 
-    { t: 'key', q: '按键接地、引脚上拉，按下时读到', o: ['低电平 0', '高电平 1', '不确定', '1.65V'], w: '按下就接到地。松开时上拉成高电平。' },
-    { t: 'key', q: 'key_current == GPIO_PIN_RESET && key_prev == GPIO_PIN_SET 检测的是', o: ['下降沿，按键刚按下', '上升沿，按键刚松开', '按键一直按着', '按键一直松着'], w: '上次是 1，现在是 0。' },
-    { t: 'key', q: '按键代码里 HAL_Delay(20) 的作用是', o: ['延时 20ms，消除抖动', '让 LED 亮 20ms', '等 20 秒', '启动定时器'], w: '参数单位是毫秒。' },
+    { t: 'key', q: '按键接地、引脚上拉，按下时读到', o: ['低电平 0', '高电平 1', '不确定', '1.65V'], w: '按下就接到地，地是没电，所以是 0。松开时小电阻把它拉到有电，是 1。' },
+    { t: 'key', q: 'key_current == GPIO_PIN_RESET && key_prev == GPIO_PIN_SET 检测的是', o: ['下降沿，按键刚按下', '上升沿，按键刚松开', '按键一直按着', '按键一直松着'], w: 'RESET 是 0，SET 是 1。现在是 0，上次是 1，就是刚按下。' },
+    { t: 'key', q: '按键代码里 HAL_Delay(20) 的作用是', o: ['延时 20ms，消除抖动', '让 LED 亮 20ms', '等 20 秒', '启动定时器'], w: '按键会像球一样弹几下，等 20 毫秒让它停稳。' },
     { t: 'key', q: 'HAL_GPIO_TogglePin 的作用是', o: ['翻转引脚电平', '读取引脚电平', '把引脚置高', '初始化引脚'], w: 'Toggle 就是翻转，0 变 1，1 变 0。' },
-    { t: 'key', q: 'key1_prev_state 初值设为 1，是因为', o: ['按键没按下时是高电平', '按键一开始就按着', 'LED 是高电平点亮', '必须比 0 大'], w: '1 表示松开。' },
-    { t: 'key', q: 'LED 低电平点亮，下面哪句能点亮 PB0 上的灯', o: ['HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_RESET);', 'HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);', 'HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_0);', 'HAL_Delay(0);'], w: 'RESET 是低电平 0。' },
-    { t: 'key', q: '消抖后要再读一次引脚，是为了', o: ['确认按键真的按下，不是干扰', '让 LED 更亮', '降低主频', '清除中断'], w: '抖动或干扰过了 20ms 就会恢复成高电平。' },
-    { t: 'key', q: '循环末尾漏写 key1_prev_state = key1_current; 按住不放时', o: ['LED 会反复翻转', 'LED 只翻转一次', '什么也不发生', '编译报错'], w: '上次状态永远是 1，条件一直成立。' },
-    { t: 'key', q: '读取 PA1 的电平，正确写法是', o: ['HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1)', 'HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_0)', 'HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1)', 'HAL_GPIO_ReadPin(PIN_A, 1)'], w: '先写组 GPIOA，再写号 GPIO_PIN_1。' },
-    { t: 'key', q: '开漏输出要输出高电平，需要', o: ['外接或内部上拉电阻', '下拉电阻', '改成输入模式', '打开 DMA'], w: '开漏只能主动拉低。' },
+    { t: 'key', q: 'key1_prev_state 初值设为 1，是因为', o: ['按键没按下时是高电平', '按键一开始就按着', 'LED 是高电平点亮', '必须比 0 大'], w: '没按是 1。刚开机还没人按过，所以先记成 1。' },
+    { t: 'key', q: 'LED 低电平点亮，下面哪句能点亮 PB0 上的灯', o: ['HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_RESET);', 'HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);', 'HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_0);', 'HAL_Delay(0);'], w: '点灯是写，找 Write。这里给 0 才亮，RESET 是 0。' },
+    { t: 'key', q: '消抖后要再读一次引脚，是为了', o: ['确认按键真的按下，不是干扰', '让 LED 更亮', '降低主频', '清除中断'], w: '如果只是碰了一下，20ms 后就回到 1 了，还是 0 才是真按。' },
+    { t: 'key', q: '循环末尾漏写 key1_prev_state = key1_current; 按住不放时', o: ['LED 会反复翻转', 'LED 只翻转一次', '什么也不发生', '编译报错'], w: '“上次”永远是没按，所以每看一次都以为刚按下。' },
+    { t: 'key', q: '读取 PA1 的电平，正确写法是', o: ['HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1)', 'HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_0)', 'HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1)', 'HAL_GPIO_ReadPin(PIN_A, 1)'], w: '读是 Read。PA1 就是 A 组 1 号。' },
+    { t: 'key', q: '开漏输出要输出高电平，需要', o: ['外接或内部上拉电阻', '下拉电阻', '改成输入模式', '打开 DMA'], w: '开漏只有往下拉的那只手，往上要靠电阻帮忙。' },
     { t: 'key', q: 'if (a = 1) 和 if (a == 1) 意思一样', o: TF(0), w: '一个等号是赋值，两个等号才是比较。' },
 
-    { t: 'uart', q: 'UART 的波特率由哪个寄存器设置', o: ['BRR', 'CCR', 'PSC', 'ODR'], w: 'Baud Rate Register。' },
-    { t: 'uart', q: 'UART 的起始位是', o: ['低电平，1 位', '高电平，1 位', '高电平，2 位', '低电平，8 位'], w: '空闲是高电平，拉低就表示开始。' },
-    { t: 'uart', q: 'UART 的停止位是', o: ['高电平，1 或 2 位', '低电平，1 位', '低电平，8 位', '高阻态'], w: '回到高电平，表示一帧结束。' },
-    { t: 'uart', q: '9600 波特率，8 位数据、无校验、1 位停止，一秒能发多少字节', o: ['960', '1200', '9600', '800'], w: '一帧 10 位，9600÷10＝960。', v: () => 9600 / (1 + 8 + 1) + '' },
-    { t: 'uart', q: '串口时钟 72MHz，波特率 115200，BRR 是（16 倍过采样）', o: ['625', '7500', '1250', '115'], w: '72000000÷115200＝625。', v: () => 72e6 / 115200 + '' },
-    { t: 'uart', q: '串口时钟 72MHz，波特率 9600，BRR 是（16 倍过采样）', o: ['7500', '625', '750', '9600'], w: '72000000÷9600＝7500。', v: () => 72e6 / 9600 + '' },
+    { t: 'uart', q: 'UART 的波特率由哪个寄存器设置', o: ['BRR', 'CCR', 'PSC', 'ODR'], w: 'B 和“波”的拼音开头一样，波特率就是 BRR。' },
+    { t: 'uart', q: 'UART 的起始位是', o: ['低电平，1 位', '高电平，1 位', '高电平，2 位', '低电平，8 位'], w: '没人说话时线是高的，掉下来一格就是“喂”。' },
+    { t: 'uart', q: 'UART 的停止位是', o: ['高电平，1 或 2 位', '低电平，1 位', '低电平，8 位', '高电平，8 位'], w: '回到高的，就是“我说完了”。' },
+    { t: 'uart', q: '9600 波特率，8 位数据、无校验、1 位停止，一秒能发多少字节', o: ['960', '1200', '9600', '800'], w: '“喂”1 位，正事 8 位，“说完了”1 位，共 10 位。9600÷10＝960。', v: () => 9600 / (1 + 8 + 1) + '' },
+    { t: 'uart', q: '串口时钟 72MHz，波特率 115200，BRR 是（16 倍过采样）', o: ['625', '7500', '1250', '115'], w: '串口时钟除以波特率：72000000÷115200＝625。括号里那句不用管。', v: () => 72e6 / 115200 + '' },
+    { t: 'uart', q: '串口时钟 72MHz，波特率 9600，BRR 是（16 倍过采样）', o: ['7500', '625', '750', '9600'], w: '串口时钟除以波特率：72000000÷9600＝7500。括号里那句不用管。', v: () => 72e6 / 9600 + '' },
     { t: 'uart', q: '两块板用 UART 通信，接线应该是', o: ['TX 接对方 RX，RX 接对方 TX，共地', 'TX 接 TX，RX 接 RX', '只接电源', 'TX 和 RX 接在一起'], w: '一方发，另一方收，所以交叉。' },
-    { t: 'uart', q: 'I²C 主机靠什么区分不同从机', o: ['从机地址', '片选线', '波特率', '停止位'], w: '靠片选的是 SPI。' },
-    { t: 'uart', q: 'SPI 比 I²C 多出来的优点是', o: ['全双工，速度快', '只用两根线', '不需要时钟', '不需要主机'], w: '代价是线多，每个从机一根片选。' },
-    { t: 'uart', q: '收到的数据没有及时读走，新数据又来了，会发生', o: ['溢出错误', '校验错误', '自动停机', '波特率变化'], w: '可以用中断或 DMA 及时收走。' },
-    { t: 'uart', q: '校验位是必须有的', o: TF(0), w: '可选，可以不用校验。' },
+    { t: 'uart', q: 'I²C 主机靠什么区分不同从机', o: ['从机地址', '片选线', '波特率', '停止位'], w: 'I²C 靠门牌号（地址）点名，SPI 靠单独一根片选线点名。' },
+    { t: 'uart', q: 'SPI 比 I²C 多出来的优点是', o: ['能同时收发，速度快', '只用两根线', '不需要时钟', '不需要主机'], w: '收和发各走各的线，所以快。代价是线多。' },
+    { t: 'uart', q: '收到的数据没有及时读走，新数据又来了，会发生', o: ['溢出错误', '校验错误', '自动停机', '波特率变化'], w: '信箱满了没人取，新来的就没处放。' },
+    { t: 'uart', q: '校验位是必须有的', o: TF(0), w: '“听清了吗”这句可以不问。' },
 
-    { t: 'tim', q: '决定 PWM 占空比的寄存器是', o: ['CCR', 'PSC', 'BRR', 'IDR'], w: 'PSC 和 ARR 决定频率，CCR 决定占空比。' },
-    { t: 'tim', q: 'ARR＝999，CCR＝250，占空比是', o: ['25%', '75%', '50%', '2.5%'], w: '250÷1000。', v: () => 250 / 1000 * 100 + '%' },
-    { t: 'tim', q: 'ARR＝999，要 60% 占空比，CCR 填', o: ['600', '60', '400', '6000'], w: '1000×60%。', v: () => 1000 * 60 / 100 + '' },
-    { t: 'tim', q: '定时器时钟 72MHz，PSC＝7199，ARR＝9999，溢出时间是', o: ['1 秒', '0.1 秒', '10ms', '72ms'], w: '7200×10000÷72000000＝1。', v: () => 7200 * 10000 / 72e6 + ' 秒' },
-    { t: 'tim', q: '定时器时钟 72MHz，PSC＝71，ARR＝999，PWM 频率是', o: ['1kHz', '72kHz', '100Hz', '1MHz'], w: '72000000÷72÷1000＝1000Hz。', v: () => 72e6 / 72 / 1000 / 1000 + 'kHz' },
-    { t: 'tim', q: '定时器时钟 72MHz，想让计数频率是 1MHz，PSC 填', o: ['71', '72', '99', '7199'], w: '72÷1＝72，再减 1。', v: () => 72 - 1 + '' },
-    { t: 'tim', q: '计数频率 1MHz，要定时 20ms，ARR 填', o: ['19999', '20', '1999', '20000'], w: '20ms＝20000μs，再减 1。', v: () => 20000 - 1 + '' },
-    { t: 'tim', q: '定时器的三种计数模式是', o: ['向上、向下、中心对齐', '快速、慢速、停止', '输入、输出、复用', '睡眠、停止、待机'], w: '中心对齐是先向上再向下。' },
-    { t: 'tim', q: '想测量一个脉冲有多宽，用定时器的', o: ['输入捕获', '输出比较', 'PWM 输出', '看门狗'], w: '捕获两个边沿的时刻，相减就是宽度。' },
-    { t: 'tim', q: '预分频器 PSC 的作用是', o: ['降低计数频率', '提高主频', '设置占空比', '保存按键状态'], w: 'PSC 越大，数得越慢。' },
-    { t: 'tim', q: '只改 CCR，PWM 的频率也会变', o: TF(0), w: '频率由 PSC 和 ARR 决定。' },
+    { t: 'tim', q: '决定 PWM 占空比的寄存器是', o: ['CCR', 'PSC', 'BRR', 'IDR'], w: '一圈里亮几格，就是 CCR。' },
+    { t: 'tim', q: 'ARR＝999，CCR＝250，占空比是', o: ['25%', '75%', '50%', '2.5%'], w: '一圈 1000 格，亮 250 格：250÷1000＝25%。', v: () => 250 / 1000 * 100 + '%' },
+    { t: 'tim', q: 'ARR＝999，要 60% 占空比，CCR 填', o: ['600', '60', '400', '6000'], w: '一圈 1000 格，亮六成：1000×60%＝600。', v: () => 1000 * 60 / 100 + '' },
+    { t: 'tim', q: '定时器时钟 72MHz，PSC＝7199，ARR＝9999，多久溢出一次（响一次）', o: ['1 秒', '0.1 秒', '10ms', '72ms'], w: '凑整成 7200 和 10000。72000000÷7200＝10000，一秒数一万下，数一万下正好 1 秒。', v: () => 7200 * 10000 / 72e6 + ' 秒' },
+    { t: 'tim', q: '定时器时钟 72MHz，PSC＝71，ARR＝999，PWM 频率是', o: ['1kHz', '72kHz', '100Hz', '1MHz'], w: '72000000÷72＝1000000，一秒数一百万下。一圈 1000 下，一秒转 1000 圈，就是 1kHz。', v: () => 72e6 / 72 / 1000 / 1000 + 'kHz' },
+    { t: 'tim', q: '定时器时钟 72MHz，想让计数频率是 1MHz，PSC 填', o: ['71', '72', '99', '7199'], w: '每 72 拍数一下。因为从 0 数起，填的数少 1，就是 71。', v: () => 72 - 1 + '' },
+    { t: 'tim', q: '计数频率 1MHz，要定时 20ms，ARR 填', o: ['19999', '20', '1999', '20000'], w: '一秒数一百万下，20 毫秒数 20000 下，填的数少 1。', v: () => 20000 - 1 + '' },
+    { t: 'tim', q: '定时器的三种计数模式是', o: ['向上、向下、中心对齐', '快速、慢速、停止', '输入、输出、复用', '睡眠、停止、待机'], w: '数上去、数下来、来回数。' },
+    { t: 'tim', q: '想测量一个脉冲有多宽，用定时器的', o: ['输入捕获', '输出比较', 'PWM 输出', '看门狗'], w: '捕获就是掐秒表：开始掐一下，结束掐一下，相减就是宽度。' },
+    { t: 'tim', q: '预分频器 PSC 的作用是', o: ['降低计数频率', '提高主频', '设置占空比', '保存按键状态'], w: '每隔几拍才数一下，所以数得慢。' },
+    { t: 'tim', q: '只改 CCR，PWM 的频率也会变', o: TF(0), w: 'CCR 只改一圈里亮几格，转一圈的时间没变。' },
 
-    { t: 'misc', q: 'STM32 的中断优先级数字', o: ['越小越优先', '越大越优先', '和优先无关', '只能是 0'], w: '抢占优先级为 0 的先处理。' },
-    { t: 'misc', q: 'HAL_UART_Receive_IT 里的 IT 表示', o: ['用中断方式', '用 DMA 方式', '用查询方式', '只收一次就复位'], w: 'IT 是 Interrupt 中断。_DMA 结尾才是 DMA。' },
-    { t: 'misc', q: 'PA0 触发外部中断后，自己的处理代码通常写在', o: ['HAL_GPIO_EXTI_Callback', 'HAL_Delay', 'SystemClock_Config', 'HAL_Init'], w: 'Callback 是事情发生后自动调用的函数。' },
-    { t: 'misc', q: '唤醒后相当于复位、RAM 内容丢失的模式是', o: ['待机模式', '睡眠模式', '停止模式', '运行模式'], w: '待机模式省电效果好，代价是数据丢失。' },
-    { t: 'misc', q: '12 位 ADC，参考电压 3.3V，读数 4095 代表约', o: ['3.3V', '1.65V', '0V', '5V'], w: '4095 是满量程。', v: () => 4095 / 4095 * 3.3 + 'V' },
-    { t: 'misc', q: '下面哪项符合 CubeMX 的使用顺序', o: ['选芯片 → 配引脚 → 配时钟 → 配外设 → 生成代码', '生成代码 → 选芯片 → 配引脚', '下载程序 → 配时钟 → 选芯片', '编译 → 生成代码 → 配引脚'], w: '生成之后再到 IDE 里写代码、编译、下载。' },
+    { t: 'misc', q: 'STM32 的中断优先级数字', o: ['越小越优先', '越大越优先', '和优先无关', '只能是 0'], w: '像排名，第 0 名先处理。' },
+    { t: 'misc', q: 'HAL_UART_Receive_IT 里的 IT 表示', o: ['用中断方式', '用 DMA 方式', '用查询方式', '只收一次就复位'], w: 'IT 是中断，来了数据按门铃。' },
+    { t: 'misc', q: 'PA0 触发外部中断后，自己的处理代码通常写在', o: ['HAL_GPIO_EXTI_Callback', 'HAL_Delay', 'SystemClock_Config', 'HAL_Init'], w: 'EXTI 是外部中断，Callback 是事情发生后自动来执行的那段。' },
+    { t: 'misc', q: '唤醒后相当于复位、RAM 内容丢失的模式是', o: ['待机模式', '睡眠模式', '停止模式', '运行模式'], w: '打盹、睡熟、关机，待机就像关机，醒来从头开始。' },
+    { t: 'misc', q: '12 位 ADC，参考电压 3.3V，读数 4095 代表约', o: ['3.3V', '1.65V', '0V', '5V'], w: '0 到 3.3V 分成 4095 份，读到 4095 就是满的，3.3V。', v: () => 4095 / 4095 * 3.3 + 'V' },
+    { t: 'misc', q: '下面哪项符合 CubeMX 的使用顺序', o: ['选芯片 → 配引脚 → 配时钟 → 配外设 → 生成代码', '生成代码 → 选芯片 → 配引脚', '下载程序 → 配时钟 → 选芯片', '编译 → 生成代码 → 配引脚'], w: '先选芯片，生成代码在后面。点完菜才下单。' },
     { t: 'misc', q: 'STM32 是多少位的单片机', o: ['32 位', '8 位', '16 位', '64 位'], w: '名字里的 32 就是位数。' },
-    { t: 'misc', q: '用中断读按键，比在主循环里反复查询更省 CPU', o: TF(1), w: '没按键时 CPU 可以做别的事。' }
+    { t: 'misc', q: '用中断读按键，比在主循环里反复查询更省 CPU', o: TF(1), w: '有门铃，就不用隔几秒去门口看一趟。' }
   ];
 })(typeof window === 'undefined' ? module.exports : window);
 </script>
@@ -601,7 +970,7 @@ HAL_ADC_PollForConversion(&amp;hadc1, <span class="n">10</span>);        <span c
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const book = document.body.dataset.book === '51' ? '' : '-' + document.body.dataset.book; // 两本书的进度分开存
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
-  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), mark = s => window.markTerms ? markTerms(esc(s)) : esc(s);
 
   /* 目录、进度、主题、打印 */
   const side = $('#side'), menu = $('#menu');
@@ -637,8 +1006,8 @@ HAL_ADC_PollForConversion(&amp;hadc1, <span class="n">10</span>);        <span c
   const stat = () => { const ids = QUIZ.map((_, i) => i), did = ids.filter(i => i in rec), ok = did.filter(i => rec[i]); const by = Object.keys(TOPICS).map(k => { const d = did.filter(i => QUIZ[i].t === k); return d.length ? `${TOPICS[k][0]} ${d.filter(i => rec[i]).length}/${d.length}` : ''; }).filter(Boolean); $('#q-stat').textContent = did.length ? `共 ${QUIZ.length} 题，做过 ${did.length} 题，对 ${ok.length} 题，错题本 ${did.length - ok.length} 题。\n${by.join('　')}` : `共 ${QUIZ.length} 题，还没开始。`; };
   function card(i) {
     const q = QUIZ[i], d = document.createElement('div'); d.className = 'q'; const tf = q.o.length === 2, os = tf ? ['对', '错'] : shuf(q.o.slice());
-    d.innerHTML = `<p>${esc(q.q)}</p><div class="opts">${os.map(o => `<button>${esc(o)}</button>`).join('')}</div><div class="why" aria-live="polite"></div>`;
-    const bs = $$('button', d); bs.forEach((b, n) => b.onclick = () => { const ok = os[n] === q.o[0]; bs.forEach((x, m) => { x.disabled = true; if (os[m] === q.o[0]) x.classList.add('r'); }); if (!ok) b.classList.add('x'); $('.why', d).innerHTML = `<strong>${ok ? '对了。' : '答案是“' + esc(q.o[0]) + '”。'}</strong>${esc(q.w)}${ok ? '' : ` <a href="#${TOPICS[q.t][1]}">回去看${TOPICS[q.t][0]}</a>`}`; rec[i] = ok ? 1 : 0; store.set('jlu-quiz' + book, rec); stat(); });
+    d.innerHTML = `<p>${mark(q.q)}</p><div class="opts">${os.map(o => `<button>${esc(o)}</button>`).join('')}</div><div class="why" aria-live="polite"></div>`;
+    const bs = $$('button', d); bs.forEach((b, n) => b.onclick = () => { const ok = os[n] === q.o[0]; bs.forEach((x, m) => { x.disabled = true; if (os[m] === q.o[0]) x.classList.add('r'); }); if (!ok) b.classList.add('x'); $('.why', d).innerHTML = `<strong>${ok ? '对了。' : '答案是“' + esc(q.o[0]) + '”。'}</strong>${mark(q.w)}${ok ? '' : ` <a href="#${TOPICS[q.t][1]}">回去看${TOPICS[q.t][0]}</a>`}`; rec[i] = ok ? 1 : 0; store.set('jlu-quiz' + book, rec); stat(); });
     return d;
   }
   const more = () => { const b = queue.splice(0, 10); b.forEach(i => ql.append(card(i))); $('#q-more').hidden = !queue.length; };
@@ -655,16 +1024,64 @@ HAL_ADC_PollForConversion(&amp;hadc1, <span class="n">10</span>);        <span c
   const r = (x, d = 3) => +x.toFixed(d), whole = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
   const put = (id, s) => { $('#ck-' + id).textContent = s; };
 
+  /* 点英文出中文 */
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.id = 'tip'; tip.hidden = true; tip.setAttribute('role', 'status'); document.body.append(tip);
+  const exact = w => { let m; // 门牌号这类带数字的，直接说清是哪一个
+    if ((m = w.match(/^P([AB])(\d+)$/))) return `${m[1]} 组 ${m[2]} 号脚`; if ((m = w.match(/^GPIO([AB])$/))) return `${m[1]} 组引脚`; if ((m = w.match(/^GPIO_PIN_(\d+)$/))) return `${m[1]} 号脚`;
+    if ((m = w.match(/^key(\d)_(prev|cur)/))) return `按键 ${m[1]} ${m[2] === 'prev' ? '上一次' : '现在'}的样子`; if ((m = w.match(/^(LED|KEY)(\d)$/))) return m[2] + (m[1] === 'LED' ? ' 号灯' : ' 号按键'); };
+  document.addEventListener('click', e => {
+    const s = e.target.closest('span.t'); if (!s) { if (!e.target.closest('.tip')) tip.hidden = true; return; }
+    if (s.closest('button')) return; e.preventDefault();
+    const w = s.textContent, t = findTerm(w); if (!t) return;
+    tip.innerHTML = '<b></b><strong></strong><span></span>'; tip.children[0].textContent = w; tip.children[1].textContent = exact(w) || t.zh; tip.children[2].textContent = t.say; tip.hidden = false;
+    const b = s.getBoundingClientRect(), W = tip.offsetWidth, H = tip.offsetHeight; tip.style.left = Math.max(10, Math.min(innerWidth - W - 10, b.left)) + 'px'; tip.style.top = (b.bottom + H + 14 > innerHeight ? Math.max(10, b.top - H - 8) : b.bottom + 8) + 'px';
+  });
+  addEventListener('scroll', () => { tip.hidden = true; }, { passive: true }); document.addEventListener('keydown', e => { if (e.key === 'Escape') tip.hidden = true; });
+
+  /* 每课后面的小题 */
+  $$('.ask').forEach(d => { const bs = $$('button', d), why = $('.why', d); bs.forEach(b => b.onclick = () => { const ok = 'ok' in b.dataset; b.classList.add(ok ? 'r' : 'x'); b.disabled = true; if (ok) bs.forEach(x => { x.disabled = true; }); why.innerHTML = '<strong></strong><span></span>'; why.children[0].textContent = ok ? '对了。' : '不是这个，再想想。'; why.children[1].textContent = ok ? why.dataset.why : ''; }); });
+
+  /* 词典查找 */
+  $('#w-find').oninput = e => { const q = e.target.value.trim().toLowerCase(); $$('.words tbody tr').forEach(r => { r.hidden = q && !r.textContent.toLowerCase().includes(q); }); $$('.words').forEach(t => { const none = !$$('tbody tr', t).some(r => !r.hidden); t.parentNode.hidden = none; t.parentNode.previousElementSibling.hidden = none; }); };
+
+  /* 按键和灯：按真程序的六行走，动作放慢 */
+  const kt = $('#t-key'), kq = n => $(`[data-k="${n}"]`, kt), kout = $('.out', kt), lines = $$('.prog li', kt), kbtn = kq('key');
+  let down = false, prev = false, lit = false, count = 0, loop = 0, busy = false;
+  const mark = (...n) => lines.forEach((l, i) => l.classList.toggle('on', n.includes(i + 1)));
+  const lamp = () => { kq('lamp').classList.toggle('on', lit); kq('ls').textContent = lit ? '亮' : '灭'; }, lv = x => x ? '0（按下）' : '1（没按）';
+  const flip = () => { lit = !lit; count++; lamp(); };
+  const press = v => {
+    if (down === v) return; down = v; kbtn.classList.toggle('down', v); kq('now').textContent = lv(v);
+    if (v) { kq('prev').textContent = lv(false); count = 0; flip(); mark(1, 2, 3, 4, 5); kout.textContent = '现在是 0，上次是 1：刚按下，灯变一下。'; clearInterval(loop); loop = setInterval(() => { if (kq('nocmp').checked) { flip(); mark(1, 3, 4, 5); kout.textContent = `没有和上次比，按住时灯一直在变，已经变了 ${count} 次。`; } else { kq('prev').textContent = lv(true); mark(1, 2, 6); kout.textContent = '还按着。现在是 0，上次也是 0：不是刚按下，灯不动。'; } }, 350); }
+    else { clearInterval(loop); kq('prev').textContent = lv(false); mark(1, 2, 6); kout.textContent = '松手了，回到 1。灯保持刚才的样子。再按一次试试。'; }
+  };
+  kbtn.addEventListener('pointerdown', e => { e.preventDefault(); kbtn.focus(); try { kbtn.setPointerCapture(e.pointerId); } catch (x) { } press(true); });
+  ['pointerup', 'pointercancel', 'blur'].forEach(n => kbtn.addEventListener(n, () => press(false)));
+  kbtn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(true); } }); kbtn.addEventListener('keyup', () => press(false)); kbtn.addEventListener('contextmenu', e => e.preventDefault());
+
+  /* 调光 */
+  const pw = $('#t-pwm'), pv = $('[data-k="v"]', pw), pwm = () => { const v = +pv.value; $('[data-k="lamp"]', pw).style.setProperty('--lv', v / 10); $('[data-k="cells"]', pw).innerHTML = [0, 1, 2].map(() => '<span>' + Array.from({ length: 10 }, (_, i) => `<i${i < v ? ' class="on"' : ''}></i>`).join('') + '</span>').join(''); $('.out', pw).innerHTML = `一圈 10 格，亮 ${v} 格：${v} ÷ 10 ＝ <b>${v * 10}%</b>。${v === 0 ? '一直关，灯灭。' : v === 10 ? '一直开，灯全亮。' : '上面画了连着的三圈。'}`; };
+  pv.oninput = pwm; pwm();
+
+  /* 一个字母在线上的样子 */
+  const fr = $('#t-frame'), fc = $('[data-k="c"]', fr), frame = () => {
+    const ch = fc.value, n = ch.charCodeAt(0), o = $('.out', fr), wv = $('[data-k="wave"]', fr); if (!ch) { o.textContent = '输入一个字母或数字。'; wv.innerHTML = ''; return; } if (n > 126 || n < 32) { o.textContent = '这里只能试英文字母、数字和常见符号，汉字要用好几个字节。'; wv.innerHTML = ''; return; }
+    const bits = Array.from({ length: 8 }, (_, i) => n >> i & 1), all = [[1, '空闲'], [0, '喂'], ...bits.map((b, i) => [b, i + 1 + '']), [1, '说完了'], [1, '空闲']];
+    wv.innerHTML = all.map(([b, s], i) => `<span class="${b ? 'hi' : 'lo'}${i && all[i - 1][0] !== b ? ' eg' : ''}${+s ? ' dt' : ''}"><b>${b}</b><small>${s}</small></span>`).join('');
+    o.innerHTML = `“${ch.replace('&', '&amp;').replace('<', '&lt;')}”在电脑里是数字 ${n}，写成 1 和 0 就是 <b>${n.toString(2).padStart(8, '0')}</b>。发的时候从右边那位开始，所以线上看着是倒过来的。上面标 1 到 8 的格子就是这 8 位。`;
+  };
+  fc.oninput = frame; frame();
+
   /* 时钟树：改数字，图跟着变 */
   const ck = $('#t-clk'), k = n => $(`[data-k="${n}"]`, ck), co = $('.out', ck);
   const NAME = { hse: 'HSE', hsi: 'HSI', csi: 'CSI' };
   const read = () => { const src = k('src').value, hse = +k('hse').value; return { src, hse, f: { hse, hsi: 64, csi: 4 }[src], m: +k('m').value, n: +k('n').value, p: +k('p').value }; };
   function clock(note) {
     const c = read();
-    if (!(c.hse >= 4 && c.hse <= 48)) { co.textContent = 'HSE 频率要在 4～48MHz 之间。'; return; }
+    if (!(c.hse >= 4 && c.hse <= 48)) { co.textContent = '外部晶振要在 4～48MHz 之间。'; return; }
     if (![c.m, c.n, c.p].every(x => Number.isInteger(x) && x > 0)) { co.textContent = 'DIVM、DIVN、DIVP 都要填大于 0 的整数。'; return; }
     const a = c.f / c.m, v = a * c.n, s = v / c.p;
-    co.innerHTML = `① ${NAME[c.src]} ${c.f} ÷ ${c.m} ＝ ${r(a)}MHz\n② ${r(a)} × ${c.n} ＝ ${r(v)}MHz\n③ ${r(v)} ÷ ${c.p} ＝ <b>${r(s)}MHz</b>，这就是 SYSCLK${s > 550 ? '\n算式没错，但芯片跑不了这么快，CubeMX 会标红。' : ''}${note ? '\n' + note : ''}`;
+    co.innerHTML = `① ${NAME[c.src]} ${c.f} ÷ ${c.m} ＝ ${r(a)}MHz\n② ${r(a)} × ${c.n} ＝ ${r(v)}MHz\n③ ${r(v)} ÷ ${c.p} ＝ <b>${r(s)}MHz</b>，这就是系统时钟 SYSCLK${s > 550 ? '\n算式没错，但芯片跑不了这么快，软件会标红。' : ''}${note ? '\n' + note : ''}`;
     put('hse', c.hse + ' MHz'); put('m', '/' + c.m); put('n', '×' + c.n); put('p', '/' + c.p);
     put('in', r(a) + ' MHz'); put('vco', r(v)); put('q', r(v / 2) + ' 给外设'); put('pll', `PLLCLK ${r(s)} MHz`); put('sys', r(s) + ' MHz');
     ['hsi', 'csi', 'hse'].forEach(x => $(`[data-mux="${x}"]`).classList.toggle('on', x === c.src));
@@ -689,7 +1106,7 @@ HAL_ADC_PollForConversion(&amp;hadc1, <span class="n">10</span>);        <span c
     const f = tv('f'), p = tv('psc'), a = tv('arr'), c = tv('ccr'), out = $('.out', tm);
     if (!(f > 0) || ![p, a, c].every(x => whole(x, 0, 65535))) { out.textContent = '时钟要大于 0；PSC、ARR、CCR 填 0～65535 的整数。'; return; }
     const cnt = f * 1e6 / (p + 1), t = (a + 1) / cnt, d = Math.min(1, c / (a + 1));
-    out.innerHTML = `计数频率 ＝ ${f}MHz ÷ ${p + 1} ＝ ${freq(cnt)}\n溢出时间 ＝ ${a + 1} ÷ ${freq(cnt)} ＝ <b>${span(t)}</b>，PWM 频率 <b>${freq(1 / t)}</b>\n占空比 ＝ ${c} ÷ ${a + 1} ＝ <b>${r(d * 100, 2)}%</b>${c > a + 1 ? '（CCR 超过周期，一直是高电平）' : ''}`;
+    out.innerHTML = `每 ${p + 1} 拍数一下，一秒数 ${r(cnt)} 下\n数 ${a + 1} 下响一次，也就是 <b>${span(t)}</b>；PWM 频率 <b>${freq(1 / t)}</b>\n一圈 ${a + 1} 格，亮 ${c} 格，占空比 ＝ ${c} ÷ ${a + 1} ＝ <b>${r(d * 100, 2)}%</b>${c > a + 1 ? '（CCR 超过周期，一直是高电平）' : ''}`;
   };
   tm.addEventListener('input', timer); timer();
 

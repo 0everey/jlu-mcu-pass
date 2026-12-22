@@ -1,0 +1,135 @@
+code|代码大题：用中文写注释|35
+题目给一段英文代码，在每个 `// TODO:` 后面写一句**中文**，说这一行在干什么。**不用你写代码，把英文翻成中文就有分。**
+
+还没看[第 3 章](#l2)的话，先去把那个按键玩一遍，再回来。
+
+## 哪只脚接了什么
+
+| 代码里写的 | 接的是 | 1 表示 | 0 表示 |
+|---|---|---|---|
+| `GPIOA, GPIO_PIN_0` | 按键 1 | 没按 | 按下 |
+| `GPIOA, GPIO_PIN_1` | 按键 2 | 没按 | 按下 |
+| `GPIOB, GPIO_PIN_0` | 灯 1 | 灭 | 亮 |
+| `GPIOB, GPIO_PIN_1` | 灯 2 | 灭 | 亮 |
+
+:::must 每句注释都这样拼
+**对谁 ＋ 做什么 ＋ 为了什么**
+例：读按键 1 的电平，看它按下没有。
+:::
+
+## 一行一行来
+
+先自己用中文说一遍，再点开对照。**“写”那句可以直接抄到卷子上。**
+
+??? 第 1 行　`uint8_t key1_prev_state = 1;`
+**怎么认**：prev 是“上一次”，后面等于 1，1 是没按。
+**写**：==记录按键 1 上一次的状态，初值 1 表示松开。==
+???
+??? 第 2 行　`HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);`
+**怎么认**：Write 是写，B 组 0 号是灯 1，SET 是 1，给 1 灯灭。
+**写**：==PB0 输出高电平，灯 1 开始时熄灭。==
+???
+??? 第 3 行　`uint8_t key1_current = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0);`
+**怎么认**：Read 是读，A 组 0 号是按键 1，current 是“现在”。
+**写**：==读取按键 1 现在的电平。==
+???
+??? 第 4 行　`if (key1_current == GPIO_PIN_RESET && key1_prev_state == GPIO_PIN_SET)`
+**怎么认**：如果“现在是 0”而且“上次是 1”，就是刚按下。
+**写**：==判断按键 1 是不是刚按下（检测下降沿）。==
+???
+??? 第 5 行　`HAL_Delay(20);`
+**怎么认**：Delay 是等，20 毫秒。
+**写**：==延时 20ms，消除按键抖动。==
+???
+??? 第 6 行　`if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET)`
+**怎么认**：又读一次按键 1，问它是不是 0。
+**写**：==再读一次，确认按键 1 真的按下了。==
+???
+??? 第 7 行　`HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);`
+**怎么认**：Toggle 是翻转，B 组 0 号是灯 1。
+**写**：==翻转灯 1 的状态，亮变灭，灭变亮。==
+???
+??? 第 8 行　`key1_prev_state = key1_current;`
+**怎么认**：一个等号，把“现在”放进“上次”。
+**写**：==保存这次的状态，下次循环用来比较。==
+???
+
+后面还有一半，是按键 2 和灯 2，**一模一样，把 1 改成 2**。
+
+## 换个样子考考你
+
+{{ask:`if (key2_current == GPIO_PIN_RESET && key2_prev_state == GPIO_PIN_SET)` 怎么写注释|判断按键 2 是不是刚按下|让灯 2 亮起来|等按键 2 松手|两个条件合起来，就是“现在按了，上次没按”。}}
+
+{{ask:`HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_RESET);` 怎么写注释|PB1 输出低电平，灯 2 点亮|读取按键 2|PB1 输出高电平，灯 2 熄灭|RESET 是 0，这里的灯给 0 就亮。}}
+
+{{ask:`HAL_Delay(500);` 怎么写注释|延时 500 毫秒，也就是半秒|延时 500 秒|循环 500 次|括号里的单位是毫秒，1000 毫秒是 1 秒。}}
+
+## 连起来看一遍
+
+每一行后面的中文就是答案。
+
+```c 按键让灯翻转（按复习题的逻辑整理）
+uint8_t key1_prev_state = 1;   // 按键 1 上一次的状态，1 表示松开
+uint8_t key2_prev_state = 1;   // 按键 2 上一次的状态，1 表示松开
+
+int main(void)
+{
+    /* 系统初始化省略 */
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);   // 灯 1 开始时熄灭
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_SET);   // 灯 2 开始时熄灭
+
+    while (1)   // 一直重复
+    {
+        uint8_t key1_current = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0);   // 读按键 1 现在的电平
+        if (key1_current == GPIO_PIN_RESET && key1_prev_state == GPIO_PIN_SET) {   // 按键 1 刚按下
+            HAL_Delay(20);   // 延时 20ms，消抖
+            if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET) {   // 再读一次，确认按下
+                HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);   // 翻转灯 1
+            }
+        }
+        key1_prev_state = key1_current;   // 保存状态，下次比较用
+
+        uint8_t key2_current = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1);   // 读按键 2 现在的电平
+        if (key2_current == GPIO_PIN_RESET && key2_prev_state == GPIO_PIN_SET) {   // 按键 2 刚按下
+            HAL_Delay(20);   // 延时 20ms，消抖
+            if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1) == GPIO_PIN_RESET) {   // 再读一次，确认按下
+                HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_1);   // 翻转灯 2
+            }
+        }
+        key2_prev_state = key2_current;   // 保存状态，下次比较用
+    }
+}
+```
+
+:::ok 碰到没见过的代码
+英文函数名里找动作词，找到就能写：
+
+- **Read** 读，**Write** 写，**Toggle** 翻转，**Delay** 延时
+- **Start** 启动，**Stop** 停止，**Init** 初始化（准备工作）
+- **Transmit** 发送，**Receive** 接收，**Get** 取，**Set** 设置
+:::
+
+## 选看：老师可能追问
+
+??? 去掉“保存这次的状态”那行会怎样
+“上次”永远是没按。所以按住不放时，芯片每看一次都以为是刚按下，**灯会反复变**。第 3 章的小工具勾上选项，就能看到这个效果。
+???
+??? 去掉延时 20ms 会怎样
+按键弹的那几下，会被当成好几次按键，**按一次灯可能变好几次**。
+???
+??? 想改成松手时灯才变，改哪里
+反过来：**现在是 1，上次是 0**。后面确认那句也改成问是不是 1。从 0 变 1 叫**上升沿**。
+???
+??? 想改成按住才亮，松开就灭
+不用记“上次”，直接看现在：
+
+```c 按住才亮
+if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET)
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_RESET);   // 按下，亮
+else
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);     // 松开，灭
+```
+???
+??? 这几只脚在 CubeMX 里设成什么
+按键的脚：**输入，上拉**。灯的脚：**推挽输出**，开始时给高电平。
+???

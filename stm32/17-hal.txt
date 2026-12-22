@@ -1,7 +1,7 @@
-hal|HAL 常用代码：认得就行|30
-注释题可能换成别的外设。下面每段都很短，**看懂每行在干什么**，能默写带星号的更好。初始化由 CubeMX 生成，这里不写。
+hal|选看：别的代码长什么样|20
+**时间不够就跳过这章。** 复习题只考了按键那一段，万一注释题换成别的，看过这几段会眼熟。不用默写，看每行后面的中文就行。
 
-## ★ LED 闪烁
+## LED 闪烁
 
 ```c 每 500ms 翻转一次
 while (1)
@@ -11,7 +11,7 @@ while (1)
 }
 ```
 
-## ★ 外部中断按键
+## 外部中断按键
 
 ```c 按键触发 EXTI，翻转 LED
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)   // 外部中断回调函数
@@ -25,7 +25,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)   // 外部中断回调函数
 
 CubeMX 里：PA0 选 **GPIO_EXTI0**，下降沿触发，上拉；再到 **NVIC** 勾选 EXTI 中断。
 
-## ★ 定时器中断
+## 定时器中断
 
 ```c 每次溢出翻转 LED
 HAL_TIM_Base_Start_IT(&htim2);   // 放在 main 里：启动 TIM2，并打开更新中断
@@ -39,7 +39,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)   // 定时器溢出
 }
 ```
 
-## ★ PWM 呼吸灯
+## PWM 呼吸灯
 
 ```c 占空比慢慢变大，再慢慢变小
 HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);   // 启动 TIM3 通道 1 的 PWM 输出

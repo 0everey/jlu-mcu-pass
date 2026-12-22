@@ -12,6 +12,13 @@ const html = rd('index.html'), ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m
 eq('id 不重复', new Set(ids).size, ids.length);
 [...html.matchAll(/href="#([^"]+)"/g)].forEach(m => eq('站内链接 #' + m[1], ids.includes(m[1]), true));
 Object.values(TOPICS).forEach(t => eq('题库链接 ' + t[1], ids.includes(t[1]), true));
+const { TERMS, findTerm } = require('../assets/terms.js');
+[...html.matchAll(/<span class="t">([^<]+)<\/span>/g)].forEach(m => { if (!findTerm(m[1])) eq('点得开 ' + m[1], false, true); }); [...html.matchAll(/<div class="q ask"><p>([\s\S]*?)<\/p>/g)].forEach(m => eq('小题没有吃掉符号', /<b /.test(m[1]), false)); eq('词典名字不重复', new Set(TERMS.map(t => t.name)).size, TERMS.length);
+[...html.matchAll(/<div class="q ask">[\s\S]*?<\/div>/g)].forEach(m => eq('小题只有一个正确项', (m[0].match(/data-ok/g) || []).length, 1));
+{ // 正文里没有中文解释的英文词：标签、代码块、词典、模拟卷以外都查
+  const seen = {}, body = html.slice(html.indexOf('<main>'), html.indexOf('<footer>')).replace(/<section class="ch" id="(words|mock)"[\s\S]*?<\/section>/g, '').replace(/<svg[\s\S]*?<\/svg>|<pre>[\s\S]*?<\/pre>|<span class="t">[^<]*<\/span>|<script[\s\S]*?<\/script>|<[^>]+>/g, ' ').replace(/&\w+;/g, ' ');
+  for (const m of body.matchAll(/[A-Za-z_][A-Za-z_0-9]{1,}/g)) seen[m[0]] = (seen[m[0]] || 0) + 1; console.log('没做成可点的英文：' + Object.keys(seen).join(' '));
+}
 eq('备用页存在', fs.existsSync(path.join(root, '51.html')), true);
 
 // 正文里所有“a ÷ b × c ＝ d”形式的算式都重算一遍
@@ -71,13 +78,13 @@ static void SystemCoreClockUpdate(void) { SystemCoreClock = 72000000; }
   const run = (name, src) => { const c = path.join(dir, name + '.c'), e = path.join(dir, name + '.exe'); fs.writeFileSync(c, hal + src + '\n' + keys); const g = cp.spawnSync('gcc', ['-std=c99', '-Wall', '-Wno-unused', '-o', e, c], { encoding: 'utf8' }); if (g.status !== 0 || g.stderr.trim()) { eq('编译 ' + name, (g.stderr || '').slice(0, 600), ''); return ''; } ok++; return cp.spawnSync(e, { encoding: 'utf8', timeout: 20000 }).stdout.trim(); };
   const wrap = s => `int main(void) {\n${s}\nreturn 0; }`, loop = s => wrap(`while (1) {\n${s}\n}`);
   const near = (s, want) => { const g = [...s.matchAll(/(\d+):(\d)@(\d+)/g)].map(m => [+m[1], +m[2], +m[3]]); return g.length === want.length && g.every((x, i) => x[0] === want[i][0] && x[1] === want[i][1] && Math.abs(x[2] - want[i][2]) <= 25); };
-  const code = blocks('06-code.txt'), full = code.find(b => b.s.includes('int main')).s;
+  const code = blocks('10-code.txt'), full = code.find(b => b.s.includes('int main')).s;
   let r = run('key', full); eq('按键：每按一次只翻转一次，抖动和干扰不误触 ' + r, near(r, [[0, 0, 225], [1, 0, 1520]]), true);
   r = run('noprev', full.replace(/key1_prev_state = key1_current;/, '')); eq('漏存状态会反复翻转', r.split(' ').length > 20, true);
   r = run('nodelay', full.replace(/HAL_Delay\(20\);/g, '')); eq('不消抖会多次翻转', r.split(' ').length > 3, true);
   run('hold', loop(code.find(b => b.t === '按住才亮').s));
-  r = run('mock', wrap(blocks('11-mock.txt')[0].s).replace(/GPIO_PIN_2/g, 'GPIO_PIN_0')); eq('模拟卷：松开时翻转 ' + r, near(r.split(' ')[0], [[5, 1, 725]]) || near(r, [[5, 1, 725], [5, 0, 925]]), true);
-  const h = blocks('09-hal.txt'), get = t => h.find(b => b.t.includes(t)).s;
+  r = run('mock', wrap(blocks('14-mock.txt')[0].s).replace(/GPIO_PIN_2/g, 'GPIO_PIN_0')); eq('模拟卷：松开时翻转 ' + r, near(r.split(' ')[0], [[5, 1, 725]]) || near(r, [[5, 1, 725], [5, 0, 925]]), true);
+  const h = blocks('17-hal.txt'), get = t => h.find(b => b.t.includes(t)).s;
   r = run('blink', wrap(get('500ms'))); eq('闪烁 ' + r, near(r, [[0, 1, 0], [0, 0, 500], [0, 1, 1000], [0, 0, 1500], [0, 1, 2000], [0, 0, 2500], [0, 1, 3000]]), true);
   run('exti', get('EXTI') + '\nint main(void) { HAL_GPIO_EXTI_Callback(GPIO_PIN_0); return 0; }');
   const split = s => { const i = s.indexOf('\n\nvoid '); return [s.slice(0, i), s.slice(i)]; };
@@ -86,7 +93,7 @@ static void SystemCoreClockUpdate(void) { SystemCoreClock = 72000000; }
   r = run('tx', wrap(get('发送'))); eq('串口发送', r, 'Hello');
   { const [a, b] = split(get('回显')); const [d, ...rest] = a.split('\n'); r = run('echo', d + '\n' + b + '\n' + wrap(rest.join('\n') + "\nhuart1.Instance = USART1; rx = 'A'; HAL_UART_RxCpltCallback(&huart1);")); eq('串口回显', r, 'A'); }
   r = run('adc', wrap(get('采样') + '\nprintf("%.2f", volt);')); eq('ADC 换算', r, '1.65');
-  r = run('clk', wrap(blocks('07-clock.txt')[0].s + '\nprintf("%u", (unsigned)SystemCoreClock);')); eq('主频变量', r, '72000000');
+  r = run('clk', wrap(blocks('11-clock.txt')[0].s + '\nprintf("%u", (unsigned)SystemCoreClock);')); eq('主频变量', r, '72000000');
   fs.readdirSync(dir).forEach(f => fs.unlinkSync(path.join(dir, f))); fs.rmdirSync(dir);
 }
 console.log(`通过 ${ok}，失败 ${bad}`); process.exit(bad ? 1 : 0);

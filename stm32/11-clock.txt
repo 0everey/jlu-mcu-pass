@@ -1,0 +1,101 @@
+clock|时钟图：标红的地方是什么意思|35
+复习题给了一张全是英文的图，要你说出**标红位置的意思**，再说**系统时钟怎么配**。图看着吓人，只要跟着线从左走到右。
+
+## 从左往右走一遍
+
+{{svg:clock|我照复习题重画的，数字一样。红圈 1 到 7 是题目标红的 7 处，我在旁边加了中文。}}
+
+跟着红圈走：
+
+1. 外面的晶振是 **25MHz**，这就是 HSE。题目图上写在 Input frequency 下面。
+2. 芯片自带的快鼓手 HSI，**64MHz**。这次没用它。
+3. 芯片自带的省电鼓手 CSI，**4MHz**。这次也没用它。
+4. 左边的旋钮，小圆点在 HSE 上，表示**让外部晶振进变速箱**。
+5. DIVM1，写着 /5：**先除以 5**，得到 5MHz。
+6. DIVN1，写着 ×80：**再乘 80**，得到 400MHz。
+7. DIVP1，写着 /4：**再除以 4**，得到 **100MHz**。
+
+右边的旋钮选了 PLLCLK，就是用变速箱出来的 100MHz。所以**系统时钟 SYSCLK 是 100MHz**。
+
+## 卷子上这样写
+
+| 位置 | 写到卷子上 |
+|---|---|
+| 1 | 外部高速晶振 HSE 的频率，25MHz，要和板子上的晶振一致 |
+| 2 | 内部高速时钟 HSI，64MHz |
+| 3 | 内部低功耗时钟 CSI，4MHz |
+| 4 | 选择 PLL 的输入时钟，这里选 HSE |
+| 5 | PLL 输入分频，除以 5 |
+| 6 | PLL 倍频，乘以 80 |
+| 7 | PLL 输出分频，除以 4 |
+
+卷子上把“除”叫**分频**，把“乘”叫**倍频**，就这两个新词。
+
+{{ask:图上 DIVN1 写着 ×80，卷子上怎么说|PLL 倍频，乘以 80|PLL 分频，除以 80|晶振是 80MHz|符号是 ×，乘就是倍频。}}
+
+{{ask:图上左边那个旋钮是干什么的|选哪个时钟进 PLL|设置串口速度|打开中断|几个里选一个，这里选的是外部晶振。}}
+
+## 复习题的两张图
+
+**图一**：25 ÷ 5 ＝ 5，5 × 80 ＝ 400，400 ÷ 4 ＝ **100MHz**
+
+**图二**：25 ÷ 5 ＝ 5，5 × 60 ＝ 300，300 ÷ 2 ＝ **150MHz**
+
+合成一行写，就是题目要的公式：
+
+:::must 除、乘、除
+**系统时钟 ＝ 晶振 ÷ DIVM × DIVN ÷ DIVP**
+:::
+
+自己换数字玩，上面的图会跟着变：
+
+<div class="tool" id="t-clk"><h4>时钟计算器</h4><div class="row"><label>谁进变速箱<select data-k="src"><option value="hse">HSE 外部晶振</option><option value="hsi">HSI 内部 64MHz</option><option value="csi">CSI 内部 4MHz</option></select></label><label>外部晶振（MHz）<input type="number" data-k="hse" value="25" min="4" max="48"></label><label>先除 DIVM<input type="number" data-k="m" value="5" min="1" max="63"></label><label>再乘 DIVN<input type="number" data-k="n" value="80" min="4" max="512"></label><label>再除 DIVP<input type="number" data-k="p" value="4" min="1" max="128"></label></div><div class="row" style="margin-top:12px"><label>想要的系统时钟（MHz）<input type="number" data-k="want" value="150" min="1"></label><button class="btn" data-k="solve">反推该乘多少</button><button class="btn" data-k="fig1">图一</button><button class="btn" data-k="fig2">图二</button></div><div class="out" aria-live="polite"></div></div>
+
+## 倒过来问：想要 200MHz，该乘多少
+
+晶振 25，先除 5，后面除 2，想要 **200MHz**，中间乘几？**从右往左倒着走**：
+
+1. 后面要除 2，所以除之前是 200 × 2 ＝ 400
+2. 前面进来的是 25 ÷ 5 ＝ 5
+3. 5 乘几等于 400？400 ÷ 5 ＝ **80**
+
+## 简答：系统时钟怎么配置
+
+**想**：打开外部鼓手，告诉软件它多快，拨左边旋钮，填三个数，拨右边旋钮。
+**写**：
+
+1. 在 RCC 里打开外部晶振 HSE
+2. 到时钟配置页，填晶振的频率
+3. PLL 的来源选 HSE
+4. 设置分频和倍频：先除，再乘，再除
+5. 系统时钟来源选 PLLCLK
+6. 看 SYSCLK 是不是想要的数，有没有标红报错
+
+也可以直接填目标频率，让 CubeMX 自动算。
+
+{{ask:右边的旋钮如果改选 HSI（64MHz），系统时钟是多少|64MHz|100MHz|400MHz|没选变速箱，中间那几个数就都用不上了，直接就是 64。}}
+
+## 选看：老师可能追问
+
+??? 为什么要用 PLL，不直接用晶振
+晶振慢，比如 25MHz。**PLL 能倍频**，变成 100MHz 以上，芯片才跑得快，而且还保持晶振的准。
+???
+??? 为什么先除再乘
+变速箱对进来的频率有要求，太快不行，所以先除小一点。
+???
+??? 图里的 DIVQ1、DIVR1 是什么
+变速箱的另外两个出口，给别的部件用。**算系统时钟时不用管**，它们是用来干扰你的。
+???
+??? Enable CSS 是什么
+**时钟安全系统**。外部晶振坏了，自动换成内部时钟，程序不会死掉。
+???
+??? SYSCLK 和 HCLK 是什么关系
+HCLK 是从 SYSCLK 再分出来的，给 CPU、内存用。不再分频时，两个一样大。
+???
+??? 程序里怎么知道现在多快
+```c 读取系统主频
+uint32_t sysclk = SystemCoreClock;   // 现在一秒跳多少下
+SystemCoreClockUpdate();             // 改过时钟后，刷新这个数
+```
+72MHz 时读到的是 72000000。
+???
